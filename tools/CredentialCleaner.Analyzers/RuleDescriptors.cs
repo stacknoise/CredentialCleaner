@@ -1,5 +1,3 @@
-using Microsoft.CodeAnalysis;
-
 namespace CredentialCleaner.Analyzers;
 
 /// <summary>Einzige Stelle für Kennung und Text der eigenen Coderegeln.</summary>

@@ -7,17 +7,19 @@ public sealed class CodeRuleTests
     private const string TypeLengthRule = "CC0003";
     private const string SuppressionRule = "CC0004";
 
-    private const string FiveLineMethod = """
-        class C
-        {
-            [System.Obsolete]
-            void M()
-            {
-                M();
-                M();
-            }
-        }
-        """;
+    private const char LineFeed = '\n';
+
+    private static readonly string FiveLineMethod = string.Join(
+        LineFeed,
+        "class C",
+        "{",
+        "    [System.Obsolete]",
+        "    void M()",
+        "    {",
+        "        M();",
+        "        M();",
+        "    }",
+        "}");
 
     private static readonly LineLimits Generous = new(100, 100);
     private static readonly LineLimits ExactFit = new(5, 9);

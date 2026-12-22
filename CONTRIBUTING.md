@@ -37,6 +37,7 @@ Außerdem:
 - Datenobjekte sind unveränderliche `record`-Typen.
 - Berechnung und Seiteneffekt stehen nie in derselben Methode.
 - Erwartbare Fehler kommen als `Result<T>` zurück, Ausnahmen bleiben Programmierfehlern vorbehalten.
+- Keine rohen Zeichenketten mit `"""`: PMD CPD kann solche Dateien nicht lesen und die Prüfung schlägt fehl.
 - Von Werkzeugen erzeugter Code ist von den Regeln ausgenommen.
 
 Schwellen stehen in `.editorconfig`, `CodeMetricsConfig.txt` und `tools/quality-gate.sh`. Sie ändern sich nur über einen eigenen Pull Request.

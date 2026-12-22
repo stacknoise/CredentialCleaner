@@ -17,15 +17,15 @@ internal static class MarkdownFormat
     /// <summary>Titel, Komponenten, Text.</summary>
     private static readonly CompositeFormat Section = CompositeFormat.Parse("## {0}: {1}\n\n~~~~text\n{2}\n~~~~");
 
-    private const string Header = """
-        # Verwendungsnachweis
-
-        Diese Komponenten werden mit CredentialCleaner ausgeliefert. Die Datei wird erzeugt, Änderungen von Hand gehen verloren:
-        `dotnet run --project tools/CredentialCleaner.Notices`
-
-        | Komponente | Version | Lizenz | Urheber |
-        | --- | --- | --- | --- |
-        """;
+    private static readonly string Header = string.Join(
+        TextFile.LineFeed,
+        "# Verwendungsnachweis",
+        "",
+        "Diese Komponenten werden mit CredentialCleaner ausgeliefert. Die Datei wird erzeugt, Änderungen von Hand gehen verloren:",
+        "`dotnet run --project tools/CredentialCleaner.Notices`",
+        "",
+        "| Komponente | Version | Lizenz | Urheber |",
+        "| --- | --- | --- | --- |");
 
     public static string Render(IReadOnlyList<ShippedComponent> components)
     {

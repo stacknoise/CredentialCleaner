@@ -1,9 +1,3 @@
-using System.Collections.Immutable;
-using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.CodeAnalysis.Diagnostics;
-
 namespace CredentialCleaner.Analyzers;
 
 /// <summary>Meldet <c>#pragma warning disable</c> und Attribute, die eine Regel unterdrücken.</summary>
