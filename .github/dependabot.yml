@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Must not be newer than the compiler of the SDK in global.json. Update it together with the SDK.
+      - dependency-name: Microsoft.CodeAnalysis.CSharp
   - package-ecosystem: github-actions
     directory: /
     schedule:

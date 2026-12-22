@@ -6,7 +6,7 @@ Commits, Branches, Pull Requests und Issues sind englisch, ebenso die README und
 
 ## Einrichten
 
-Voraussetzungen sind Windows, Git und das .NET-10-SDK.
+Voraussetzungen sind Windows, Git und das .NET-11-SDK.
 
 ```powershell
 git config core.hooksPath .githooks
