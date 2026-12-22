@@ -17,7 +17,7 @@ internal static class CredentialEntryBuilder
     public static readonly DateTimeOffset Old = Now.AddYears(-3);
 
     public static readonly KnownTargets Known = new(
-        ["system/"],
+        ["vendor/", "system/"],
         [new KnownProgram("Sample Suite", "Sample")]);
 
     public static CredentialEntry Entry(

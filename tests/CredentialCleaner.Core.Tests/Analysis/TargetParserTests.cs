@@ -21,6 +21,13 @@ public sealed class TargetParserTests
     }
 
     [Theory]
+    [InlineData(CredentialType.Generic, "git:https://files.example.test", "git:/https///")]
+    [InlineData(CredentialType.Generic, "TERMSRV/files.example.test", "termsrv")]
+    [InlineData(CredentialType.DomainPassword, "files", "")]
+    public void Service_tells_apart_what_the_entry_is_for(CredentialType type, string target, string service) =>
+        Assert.Equal(service, Find(type, target)?.Service);
+
+    [Theory]
     [InlineData(CredentialType.Generic, "SRV01")]
     [InlineData(CredentialType.Generic, "gh:files.example.test:")]
     [InlineData(CredentialType.Generic, "file:///tmp/sample")]

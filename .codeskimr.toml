@@ -8,6 +8,11 @@ namespaces = ["CredentialCleaner.Analyzers", "CredentialCleaner.Notices"]
 may_use = []
 
 [[layers]]
+name = "Inspect"
+namespaces = ["CredentialCleaner.Inspect"]
+may_use = ["Windows", "Storage", "Application", "Analysis", "Domain"]
+
+[[layers]]
 name = "App"
 namespaces = ["CredentialCleaner.App"]
 may_use = ["Windows", "Storage", "Application", "Analysis", "Domain"]

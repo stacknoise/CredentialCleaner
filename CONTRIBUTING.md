@@ -57,6 +57,22 @@ dotnet run --project tools/CredentialCleaner.Notices
 
 Eine unbekannte oder nicht erlaubte Lizenz bricht diesen Schritt ab. Die erlaubten Lizenzen stehen in `tools/licenses/allowed-licenses.json`.
 
+## Ende einer Etappe
+
+Die Mutationstests der Regeln laufen nicht in der CI. Sie brechen unter 80 % ab:
+
+```powershell
+dotnet tool restore
+cd tests/CredentialCleaner.Core.Tests
+dotnet stryker --output ../../artifacts/mutation
+```
+
+Die Befunde für einen echten Anmeldespeicher zeigt ein Entwicklungswerkzeug. Es liest nur, wird nicht ausgeliefert und gehört ausschließlich ins Windows-Testkonto:
+
+```powershell
+dotnet run --project tools/CredentialCleaner.Inspect -- --read-store
+```
+
 ## Testdaten
 
 Tests und Beispiele enthalten nur erfundene Daten. Tests am echten Anmeldespeicher laufen in einem eigenen Windows-Testkonto und fassen nur selbst angelegte Einträge mit eigenem Präfix an.

@@ -52,6 +52,23 @@ public sealed class DuplicateRuleTests
             Entry(Url, userName: string.Empty),
             Entry(Spelled, userName: string.Empty))));
 
+    [Theory]
+    [InlineData(CredentialType.Generic)]
+    [InlineData(CredentialType.Web)]
+    public void A_single_entry_is_no_duplicate(CredentialType type) =>
+        Assert.Empty(_rule.Evaluate(Context(Entry(Url, type))));
+
+    [Fact]
+    public void Entries_of_equal_age_keep_the_first_target()
+    {
+        var kept = Entry(Spelled, lastWritten: Old);
+        var other = Entry(Url, lastWritten: Old);
+
+        var finding = Assert.Single(_rule.Evaluate(Context(other, kept)));
+
+        Assert.Equal((other.Id, kept.Id), (finding.Entry, finding.SameAs));
+    }
+
     [Fact]
     public void Web_duplicates_are_all_hints()
     {
@@ -62,5 +79,6 @@ public sealed class DuplicateRuleTests
 
         Assert.Equal([first.Id, second.Id], findings.Select(finding => finding.Entry));
         Assert.All(findings, finding => Assert.False(finding.IsPreselected));
+        Assert.Equal([second.Id, first.Id], findings.Select(finding => finding.SameAs));
     }
 }

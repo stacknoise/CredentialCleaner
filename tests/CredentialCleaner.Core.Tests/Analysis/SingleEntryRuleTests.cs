@@ -56,7 +56,7 @@ public sealed class SingleEntryRuleTests
     [Fact]
     public void Entry_of_an_installed_program_stays()
     {
-        var context = Context(Entry(ProgramTarget)) with { InstalledPrograms = [InstalledProgram] };
+        var context = Context(Entry(ProgramTarget)) with { InstalledPrograms = [UnrelatedProgram, InstalledProgram] };
 
         Assert.Empty(new OrphanedRule().Evaluate(context));
     }
