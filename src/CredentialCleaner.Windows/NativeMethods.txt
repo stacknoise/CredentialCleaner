@@ -1,0 +1,5 @@
+CredEnumerate
+CredFree
+CREDENTIALW
+CRED_TYPE
+WIN32_ERROR
