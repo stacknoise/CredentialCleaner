@@ -1,0 +1,28 @@
+[
+  {
+    "name": ".NET Runtime",
+    "package": "Microsoft.NETCore.App.Runtime.win-x64",
+    "versionProperty": "ShippedRuntimeVersion",
+    "license": "MIT",
+    "copyright": "© .NET Foundation and Contributors",
+    "url": "https://github.com/dotnet/runtime"
+  },
+  {
+    "name": "C#/WinRT Runtime",
+    "package": "Microsoft.Windows.SDK.NET.Ref",
+    "versionProperty": "WindowsSdkPackageVersion",
+    "license": "MIT",
+    "copyright": "© Microsoft Corporation",
+    "url": "https://github.com/microsoft/CsWinRT",
+    "licenseFile": "tools/licenses/cswinrt.txt"
+  },
+  {
+    "name": "Windows SDK .NET Projection",
+    "package": "Microsoft.Windows.SDK.NET.Ref",
+    "versionProperty": "WindowsSdkPackageVersion",
+    "license": "Microsoft-Windows-SDK",
+    "copyright": "© Microsoft Corporation",
+    "url": "https://aka.ms/WinSDKProjectURL",
+    "licenseFile": "tools/licenses/windows-sdk.txt"
+  }
+]

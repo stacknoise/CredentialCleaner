@@ -1,0 +1,5 @@
+# Names who is responsible. The ruleset does not require a code owner approval.
+/src/CredentialCleaner.Domain/ @stacknoise
+/src/CredentialCleaner.Analysis/ @stacknoise
+/tools/ @stacknoise
+/.github/ @stacknoise
