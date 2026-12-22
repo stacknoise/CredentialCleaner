@@ -4,7 +4,7 @@ namespace CredentialCleaner.Analysis;
 
 /// <summary>
 /// Gleicher Typ, Benutzer und Server. Vorausgewählt wird ein Eintrag nur, wenn es für denselben Dienst
-/// einen neueren gibt. Gleicher Server mit anderem Präfix, Protokoll oder Pfad ist nur ein Hinweis,
+/// einen neueren gibt. Gleicher Server mit anderem Präfix, Protokoll, Pfad, Benutzerteil oder anderer Abfrage ist nur ein Hinweis,
 /// ebenso jedes Duplikat bei Webanmeldeinformationen, denn sie haben kein Datum.
 /// </summary>
 public sealed class DuplicateRule : ICleanupRule

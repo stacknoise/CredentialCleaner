@@ -34,6 +34,8 @@ public sealed class DuplicateRuleTests
     [InlineData("git:https://files.example.test")]
     [InlineData("ftp://files.example.test")]
     [InlineData("https://files.example.test/team")]
+    [InlineData("https://team@files.example.test")]
+    [InlineData("https://files.example.test?tenant=a")]
     public void Another_service_on_the_same_server_is_only_a_hint(string other)
     {
         var newest = Entry(Url, lastWritten: Recent);

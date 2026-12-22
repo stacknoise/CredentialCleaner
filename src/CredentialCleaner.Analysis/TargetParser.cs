@@ -53,7 +53,9 @@ public static partial class TargetParser
             PathSeparator,
             prefix.ToLowerInvariant(),
             url.Scheme,
-            url.AbsolutePath.Trim(PathSeparator));
+            url.AbsolutePath.Trim(PathSeparator),
+            url.UserInfo,
+            url.Query);
 
     private static ServerAddress? FromMatch(Match match, string service) =>
         match.Success
