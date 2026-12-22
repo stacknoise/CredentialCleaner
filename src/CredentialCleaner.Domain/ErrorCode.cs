@@ -5,4 +5,6 @@ public enum ErrorCode
 {
     NotFound,
     AccessDenied,
+    InvalidEntry,
+    StoreUnavailable,
 }

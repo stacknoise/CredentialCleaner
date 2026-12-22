@@ -1,4 +1,13 @@
 [[layers]]
+name = "Tests"
+namespaces = ["CredentialCleaner.Core.Tests", "CredentialCleaner.Analyzers.Tests", "CredentialCleaner.Architecture.Tests", "CredentialCleaner.Tests.Shared"]
+
+[[layers]]
+name = "Tools"
+namespaces = ["CredentialCleaner.Analyzers", "CredentialCleaner.Notices"]
+may_use = []
+
+[[layers]]
 name = "App"
 namespaces = ["CredentialCleaner.App"]
 may_use = ["Windows", "Storage", "Application", "Analysis", "Domain"]

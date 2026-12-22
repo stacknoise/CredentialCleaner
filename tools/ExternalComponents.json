@@ -24,5 +24,14 @@
     "copyright": "© Microsoft Corporation",
     "url": "https://aka.ms/WinSDKProjectURL",
     "licenseFile": "tools/licenses/windows-sdk.txt"
+  },
+  {
+    "name": "Von CsWin32 erzeugter Code",
+    "package": "Microsoft.Windows.CsWin32",
+    "versionProperty": "CsWin32Version",
+    "license": "MIT",
+    "copyright": "© Microsoft Corporation",
+    "url": "https://github.com/microsoft/CsWin32",
+    "licenseFile": "tools/licenses/cswin32.txt"
   }
 ]

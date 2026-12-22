@@ -1,0 +1,16 @@
+{
+  "protectedPrefixes": [
+    "virtualapp/",
+    "WindowsLive:",
+    "MicrosoftAccount:",
+    "SSO_POP_",
+    "Xbl|",
+    "XblGrts"
+  ],
+  "programs": [
+    { "targetPrefix": "Adobe App Info", "programName": "Adobe" },
+    { "targetPrefix": "Adobe App Prefetched Info", "programName": "Adobe" },
+    { "targetPrefix": "Adobe User Info", "programName": "Adobe" },
+    { "targetPrefix": "OneDrive Cached Credential", "programName": "OneDrive" }
+  ]
+}

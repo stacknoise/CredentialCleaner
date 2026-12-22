@@ -137,6 +137,13 @@
       },
       "credentialcleaner.domain": {
         "type": "Project"
+      },
+      "credentialcleaner.storage": {
+        "type": "Project",
+        "dependencies": {
+          "CredentialCleaner.Application": "[0.1.0, )",
+          "CredentialCleaner.Domain": "[0.1.0, )"
+        }
       }
     }
   }

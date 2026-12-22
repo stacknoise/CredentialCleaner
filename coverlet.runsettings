@@ -6,6 +6,8 @@
         <Configuration>
           <Format>cobertura</Format>
           <Include>[CredentialCleaner.Domain]*,[CredentialCleaner.Analysis]*,[CredentialCleaner.Application]*</Include>
+          <!-- Von Werkzeugen erzeugter Code, etwa reguläre Ausdrücke, zählt nicht. -->
+          <ExcludeByAttribute>GeneratedCodeAttribute</ExcludeByAttribute>
           <SkipAutoProps>true</SkipAutoProps>
         </Configuration>
       </DataCollector>

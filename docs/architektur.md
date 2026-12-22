@@ -13,6 +13,8 @@ Sechs Pakete, alle Abhängigkeiten zeigen nach innen. Die Fachlogik kennt weder 
 
 `PackageDependencyTests` prüft diese Tabelle. Dieselben Schichten stehen für CodeSkimr in `.codeskimr.toml`; ändert sich die Tabelle, ändern sich alle drei. Ein Paket `Common` oder `Utils` gibt es nicht: Gemeinsamer Code gehört in das innerste Paket, das ihn fachlich besitzt.
 
+Zusätzlich kennt CodeSkimr die Schichten `Tests` und `Tools`. Kommt ein neuer Namensraum dazu, werden die Schichten im selben Pull Request nachgezogen.
+
 Dazu kommen zwei Werkzeuge, die nicht ausgeliefert werden:
 
 - `tools/CredentialCleaner.Analyzers`: die eigenen Coderegeln, läuft in jedem Build
