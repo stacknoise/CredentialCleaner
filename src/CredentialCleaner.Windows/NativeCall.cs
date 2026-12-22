@@ -16,4 +16,9 @@ internal static class NativeCall
             WIN32_ERROR.ERROR_ACCESS_DENIED => ErrorCode.AccessDenied,
             _ => ErrorCode.StoreUnavailable,
         };
+
+    /// <summary>Ergebnis eines Aufrufs, der Erfolg als Wahrheitswert meldet. Direkt nach dem Aufruf nutzen.</summary>
+    public static Result<T> Check<T>(bool succeeded, T value)
+        where T : notnull =>
+        succeeded ? Result.Success(value) : Result.Failure<T>(ToErrorCode(LastError()));
 }

@@ -75,7 +75,9 @@ dotnet run --project tools/CredentialCleaner.Inspect -- --read-store
 
 ## Testdaten
 
-Tests und Beispiele enthalten nur erfundene Daten. Tests am echten Anmeldespeicher laufen in einem eigenen Windows-Testkonto und fassen nur selbst angelegte Einträge mit eigenem Präfix an.
+Tests und Beispiele enthalten nur erfundene Daten.
+
+Schreibende Tests am Anmeldespeicher stehen in `tests/CredentialCleaner.Windows.StoreTests` und laufen nur auf den Testrechnern von GitHub. Ein gewöhnliches `dotnet test` führt sie nicht aus, und außerhalb von GitHub brechen sie vor dem ersten Zugriff ab. Sie fassen nur selbst angelegte Einträge mit eigenem Präfix an.
 
 ## Verhalten
 

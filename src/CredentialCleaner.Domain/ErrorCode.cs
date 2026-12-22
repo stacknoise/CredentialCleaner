@@ -7,4 +7,9 @@ public enum ErrorCode
     AccessDenied,
     InvalidEntry,
     StoreUnavailable,
+    StorageFailed,
+    ProtectionFailed,
+    BackupMismatch,
+    ProtectedEntry,
+    EntryChanged,
 }

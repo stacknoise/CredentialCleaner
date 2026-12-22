@@ -4,3 +4,5 @@
 
 - Grundgerüst mit sechs Paketen, eigenen Coderegeln, Architekturtests, Themes und CI
 - Analyse: liest die Einträge und bewertet sie nach den Regeln veraltet, nicht erreichbar, Duplikat und verwaist
+- Sichern, Löschen und Wiederherstellen: Vor dem Löschen entsteht eine verschlüsselte und zurückgelesene Sicherung; vorhandene Einträge werden beim Wiederherstellen nur auf Wunsch ersetzt
+- Protokoll und Einstellungen; Sicherungen und Protokolleinträge verfallen nach 90 Tagen, die Frist ist einstellbar

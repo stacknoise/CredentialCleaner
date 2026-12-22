@@ -1,6 +1,6 @@
 [[layers]]
 name = "Tests"
-namespaces = ["CredentialCleaner.Core.Tests", "CredentialCleaner.Analyzers.Tests", "CredentialCleaner.Architecture.Tests", "CredentialCleaner.Tests.Shared"]
+namespaces = ["CredentialCleaner.Core.Tests", "CredentialCleaner.Analyzers.Tests", "CredentialCleaner.Architecture.Tests", "CredentialCleaner.Tests.Shared", "CredentialCleaner.Tests.Contracts", "CredentialCleaner.App.Tests", "CredentialCleaner.Windows.Tests", "CredentialCleaner.Windows.StoreTests"]
 
 [[layers]]
 name = "Tools"

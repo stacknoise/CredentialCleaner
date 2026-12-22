@@ -1,5 +1,14 @@
 CredEnumerate
+CredRead
+CredWrite
+CredDelete
 CredFree
 CREDENTIALW
+CREDENTIAL_ATTRIBUTEW
 CRED_TYPE
+CryptProtectData
+CryptUnprotectData
+CRYPTPROTECT_UI_FORBIDDEN
+CRYPT_INTEGER_BLOB
+LocalFree
 WIN32_ERROR

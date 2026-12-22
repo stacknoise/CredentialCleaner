@@ -14,6 +14,6 @@ Steht `snapshot.stale` auf `true`, zuerst `rescan` aufrufen. Eine leere Liste be
 
 ## Grenzen
 
-- Tests am echten Anmeldespeicher nur im eigenen Windows-Testkonto ausführen, nie im Konto des Entwicklers.
+- Schreibende Tests am Anmeldespeicher (`CredentialCleaner.Windows.StoreTests`) laufen nur auf den Testrechnern von GitHub, nie auf einem Entwicklungsrechner.
 - Keine echten Ziele, Benutzernamen, lokalen Pfade oder Rechnernamen einchecken.
 - Vor jedem Push `bash tools/quality-gate.sh`.

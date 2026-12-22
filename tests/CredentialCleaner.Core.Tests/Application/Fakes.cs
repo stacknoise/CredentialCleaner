@@ -4,15 +4,20 @@ using CredentialCleaner.Domain;
 
 namespace CredentialCleaner.Core.Tests.Application;
 
-internal sealed class InMemoryCredentialStore(params CredentialEntry[] entries) : ICredentialStore
-{
-    public Result<ImmutableArray<CredentialEntry>> ReadAll() => Result.Success(ImmutableArray.Create(entries));
-}
-
 internal sealed class FailingCredentialStore : ICredentialStore
 {
-    public Result<ImmutableArray<CredentialEntry>> ReadAll() =>
-        Result.Failure<ImmutableArray<CredentialEntry>>(ErrorCode.AccessDenied);
+    public bool CanHold(CredentialType type) => true;
+
+    public Result<ImmutableArray<CredentialEntry>> ReadAll() => Fail<ImmutableArray<CredentialEntry>>();
+
+    public Result<StoredCredential> Export(CredentialId id) => Fail<StoredCredential>();
+
+    public Result<CredentialId> Write(StoredCredential credential) => Fail<CredentialId>();
+
+    public Result<CredentialId> Delete(Removal removal) => Fail<CredentialId>();
+
+    private static Result<T> Fail<T>()
+        where T : notnull => Result.Failure<T>(ErrorCode.AccessDenied);
 }
 
 internal sealed class RecordingHostResolver(params string[] unresolved) : IHostResolver

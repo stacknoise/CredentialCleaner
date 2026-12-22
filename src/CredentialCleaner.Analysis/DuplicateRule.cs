@@ -5,7 +5,7 @@ namespace CredentialCleaner.Analysis;
 /// <summary>
 /// Gleicher Typ, Benutzer und Server. Vorausgewählt wird ein Eintrag nur, wenn es für denselben Dienst
 /// einen neueren gibt. Gleicher Server mit anderem Präfix, Protokoll, Pfad, Benutzerteil oder anderer Abfrage ist nur ein Hinweis,
-/// ebenso jedes Duplikat bei Webanmeldeinformationen, denn sie haben kein Datum.
+/// ebenso jedes Duplikat, bei dem ein Datum fehlt, etwa bei Webanmeldeinformationen.
 /// </summary>
 public sealed class DuplicateRule : ICleanupRule
 {
@@ -26,7 +26,7 @@ public sealed class DuplicateRule : ICleanupRule
                 candidate.Server.Port,
                 User: candidate.Entry.Id.UserName.ToUpperInvariant()))
             .Where(group => group.Count() > KeptEntries)
-            .SelectMany(group => group.Key.Type is CredentialType.Web
+            .SelectMany(group => group.Any(candidate => candidate.Entry.LastWritten is null)
                 ? Hint(group.Select(candidate => candidate.Entry))
                 : Suggest(group.Select(candidate => (candidate.Entry, candidate.Server!.Service))));
     }
