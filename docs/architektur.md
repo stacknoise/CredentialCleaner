@@ -21,6 +21,12 @@ Dazu kommen drei Werkzeuge, die nicht ausgeliefert werden:
 - `tools/CredentialCleaner.Notices`: erzeugt den Verwendungsnachweis
 - `tools/CredentialCleaner.Inspect`: zeigt die Befunde ohne Oberfläche, nur für die Entwicklung
 
+## Änderungen am Speicher
+
+Der Anmeldespeicher ist doppelt umhüllt: `AuditedCredentialStore` protokolliert jede Änderung, `DatePreservingCredentialStore` merkt sich das ursprüngliche Änderungsdatum wiederhergestellter Einträge. Ohne dieses Datum gälte ein alter Eintrag nach dem Zurückschreiben als der neueste.
+
+Gelöscht wird erst, wenn die Sicherung geschrieben, zurückgelesen und entschlüsselbar ist. Die Daten liegen als JSON-Dateien in einem Ordner, den die App beim Start vorgibt. Kennwörter, Kommentar, Alias und Zusatzfelder stehen nur mit DPAPI verschlüsselt darin, Ziele und Benutzernamen im Klartext.
+
 ## Themes
 
 Farbwerte stehen nur unter `src/CredentialCleaner.App/Themes`. Alle anderen Dateien verwenden die Schlüssel über `ThemeResource`. Tests prüfen das, die Vollständigkeit der drei Themes und einen Kontrast von mindestens 4,5:1.

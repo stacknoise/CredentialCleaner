@@ -6,17 +6,33 @@ namespace CredentialCleaner.Application;
 /// <summary>Zeigt mehrere Speicher als einen. Scheitert einer, scheitert das Lesen.</summary>
 public sealed class CompositeCredentialStore(ImmutableArray<ICredentialStore> stores) : ICredentialStore
 {
-    public Result<ImmutableArray<CredentialEntry>> ReadAll() =>
-        stores.Aggregate(
-            Result.Success(ImmutableArray<CredentialEntry>.Empty),
-            (all, store) => Append(all, store.ReadAll()));
+    public bool CanHold(CredentialType type) => stores.Any(store => store.CanHold(type));
 
-    private static Result<ImmutableArray<CredentialEntry>> Append(
-        Result<ImmutableArray<CredentialEntry>> first,
-        Result<ImmutableArray<CredentialEntry>> second) =>
-        first.Match(
-            head => second.Match(
-                tail => Result.Success(head.AddRange(tail)),
-                Result.Failure<ImmutableArray<CredentialEntry>>),
-            Result.Failure<ImmutableArray<CredentialEntry>>);
+    public Result<ImmutableArray<CredentialEntry>> ReadAll() =>
+        stores.Select(store => store.ReadAll())
+            .Combine()
+            .Map(lists => lists.SelectMany(list => list).ToImmutableArray());
+
+    public Result<StoredCredential> Export(CredentialId id)
+    {
+        ArgumentNullException.ThrowIfNull(id);
+        return Find(id.Type).Then(store => store.Export(id));
+    }
+
+    public Result<CredentialId> Write(StoredCredential credential)
+    {
+        ArgumentNullException.ThrowIfNull(credential);
+        return Find(credential.Entry.Id.Type).Then(store => store.Write(credential));
+    }
+
+    public Result<CredentialId> Delete(Removal removal)
+    {
+        ArgumentNullException.ThrowIfNull(removal);
+        return Find(removal.Entry.Type).Then(store => store.Delete(removal));
+    }
+
+    private Result<ICredentialStore> Find(CredentialType type) =>
+        stores.FirstOrDefault(store => store.CanHold(type)) is { } found
+            ? Result.Success(found)
+            : Result.Failure<ICredentialStore>(ErrorCode.StoreUnavailable);
 }

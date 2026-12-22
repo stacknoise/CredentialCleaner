@@ -1,0 +1,4 @@
+CredMarshalCredential
+CredFree
+CRED_MARSHAL_TYPE
+CERT_CREDENTIAL_INFO
