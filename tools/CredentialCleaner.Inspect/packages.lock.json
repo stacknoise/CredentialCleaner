@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0-windows10.0.26100": {
+      "credentialcleaner.analysis": {
+        "type": "Project",
+        "dependencies": {
+          "CredentialCleaner.Domain": "[0.1.0, )"
+        }
+      },
+      "credentialcleaner.application": {
+        "type": "Project",
+        "dependencies": {
+          "CredentialCleaner.Analysis": "[0.1.0, )",
+          "CredentialCleaner.Domain": "[0.1.0, )"
+        }
+      },
+      "credentialcleaner.domain": {
+        "type": "Project"
+      },
+      "credentialcleaner.storage": {
+        "type": "Project",
+        "dependencies": {
+          "CredentialCleaner.Application": "[0.1.0, )",
+          "CredentialCleaner.Domain": "[0.1.0, )"
+        }
+      },
+      "credentialcleaner.windows": {
+        "type": "Project",
+        "dependencies": {
+          "CredentialCleaner.Application": "[0.1.0, )",
+          "CredentialCleaner.Domain": "[0.1.0, )"
+        }
+      }
+    }
+  }
+}
