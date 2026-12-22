@@ -108,13 +108,9 @@ public sealed class RestoreCredentialsTests
     [Fact]
     public async Task Existing_password_is_not_replaced_by_an_empty_one()
     {
-        var entry = Entry(Target, CredentialType.DomainPassword);
-        var scenario = new Scenario(entry);
-        var sealedEntry = Value(scenario.Sealer.Seal(new StoredCredential(entry, new CredentialSecrets())));
-        var backup = new Backup(Guid.NewGuid(), Now, [sealedEntry]);
-        Value(scenario.Backups.Save(backup));
+        var (scenario, entry, backup) = WithoutPassword();
 
-        var outcome = Assert.Single(Value(await ReplaceAsync(scenario, backup.Id, entry.Id)).Outcomes);
+        var outcome = Assert.Single(Value(await ReplaceAsync(scenario, backup, entry.Id)).Outcomes);
 
         Assert.Equal(RestoreStatus.NeedsPassword, outcome.Status);
         var kept = Value(scenario.Inner.Export(entry.Id)).Secrets.Password;
@@ -133,6 +129,17 @@ public sealed class RestoreCredentialsTests
 
         Assert.Equal(RestoreStatus.Restored, outcome.Status);
         Assert.Null(Assert.Single(scenario.Entries()).LastWritten);
+    }
+
+    /// <summary>Ein Windows-Kennworteintrag, dessen Sicherung kein Kennwort enthält.</summary>
+    private static (Scenario Scenario, CredentialEntry Entry, Guid Backup) WithoutPassword()
+    {
+        var entry = Entry(Target, CredentialType.DomainPassword);
+        var scenario = new Scenario(entry);
+        var sealedEntry = Value(scenario.Sealer.Seal(new StoredCredential(entry, new CredentialSecrets())));
+        var backup = new Backup(Guid.NewGuid(), Now, [sealedEntry]);
+        Value(scenario.Backups.Save(backup));
+        return (scenario, entry, backup.Id);
     }
 
     [Fact]
@@ -164,14 +171,10 @@ public sealed class RestoreCredentialsTests
     [Fact]
     public async Task Windows_password_entry_without_password_is_marked()
     {
-        var entry = Entry(Target, CredentialType.DomainPassword);
-        var scenario = new Scenario(entry);
-        var sealedEntry = Value(scenario.Sealer.Seal(new StoredCredential(entry, new CredentialSecrets())));
-        var backup = new Backup(Guid.NewGuid(), Now, [sealedEntry]);
-        Value(scenario.Backups.Save(backup));
+        var (scenario, entry, backup) = WithoutPassword();
         Value(scenario.Inner.Delete(new Removal(entry.Id, [])));
 
-        var outcome = Assert.Single(await scenario.RestoreAsync(backup.Id, new RestoreItem(entry.Id)));
+        var outcome = Assert.Single(await scenario.RestoreAsync(backup, new RestoreItem(entry.Id)));
 
         Assert.Equal(RestoreStatus.RestoredWithoutPassword, outcome.Status);
     }
