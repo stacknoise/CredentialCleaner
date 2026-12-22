@@ -63,8 +63,76 @@ public sealed class RestoreCredentialsTests
         var outcome = Assert.Single(await scenario.RestoreAsync(backup, item));
 
         Assert.Equal(expected, outcome.Status);
-        var saved = Value(scenario.Store.Export(_entry.Id)).Secrets.Password;
-        Assert.Equal(password ?? Target, System.Text.Encoding.Unicode.GetString(saved));
+        var saved = Value(scenario.Store.Export(_entry.Id));
+        Assert.Equal(password ?? Target, System.Text.Encoding.Unicode.GetString(saved.Secrets.Password));
+        Assert.Equal(password is null ? Old : Now, saved.Entry.LastWritten);
+    }
+
+    private static async Task<(Scenario Scenario, Guid Backup)> OccupiedAsync(CredentialEntry entry)
+    {
+        var scenario = new Scenario(entry);
+        var backup = await RemoveAsync(scenario, entry);
+        var other = Entry(Target, userName: OtherUser);
+        Value(scenario.Inner.Write(new StoredCredential(other, InMemoryCredentialStore.SecretsOf(other.Id))));
+        return (scenario, backup);
+    }
+
+    private static async Task<Result<RestoreReport>> ReplaceAsync(Scenario scenario, Guid backup, CredentialId id) =>
+        await scenario.Restore.ExecuteAsync(
+            new RestoreRequest(backup, [new RestoreItem(id, ConflictDecision.Replace)]),
+            CancellationToken.None);
+
+    [Fact]
+    public async Task Replaced_entry_is_backed_up_first()
+    {
+        var (scenario, backup) = await OccupiedAsync(_entry);
+
+        var report = Value(await ReplaceAsync(scenario, backup, _entry.Id));
+
+        var saved = scenario.Backups.Saved[report.ReplacedBackupId!.Value];
+        Assert.Equal(OtherUser, Assert.Single(saved.Entries).Id.UserName);
+    }
+
+    [Fact]
+    public async Task Nothing_is_replaced_without_a_backup_of_it()
+    {
+        var (scenario, backup) = await OccupiedAsync(_entry);
+        scenario.Backups.SaveError = ErrorCode.StorageFailed;
+
+        var result = await ReplaceAsync(scenario, backup, _entry.Id);
+
+        Assert.Equal(ErrorCode.StorageFailed, result.FindError());
+        Assert.Equal(OtherUser, Assert.Single(scenario.Entries()).Id.UserName);
+    }
+
+    [Fact]
+    public async Task Existing_password_is_not_replaced_by_an_empty_one()
+    {
+        var entry = Entry(Target, CredentialType.DomainPassword);
+        var scenario = new Scenario(entry);
+        var sealedEntry = Value(scenario.Sealer.Seal(new StoredCredential(entry, new CredentialSecrets())));
+        var backup = new Backup(Guid.NewGuid(), Now, [sealedEntry]);
+        Value(scenario.Backups.Save(backup));
+
+        var outcome = Assert.Single(Value(await ReplaceAsync(scenario, backup.Id, entry.Id)).Outcomes);
+
+        Assert.Equal(RestoreStatus.NeedsPassword, outcome.Status);
+        var kept = Value(scenario.Inner.Export(entry.Id)).Secrets.Password;
+        Assert.Equal(InMemoryCredentialStore.SecretsOf(entry.Id).Password, kept);
+    }
+
+    [Fact]
+    public async Task Damaged_log_and_dates_do_not_block_restoring()
+    {
+        var scenario = new Scenario(_entry);
+        var backup = await RemoveAsync(scenario, _entry);
+        scenario.Log.ReadError = ErrorCode.StorageFailed;
+        scenario.Dates.ReadError = ErrorCode.StorageFailed;
+
+        var outcome = Assert.Single(await scenario.RestoreAsync(backup, new RestoreItem(_entry.Id)));
+
+        Assert.Equal(RestoreStatus.Restored, outcome.Status);
+        Assert.Null(Assert.Single(scenario.Entries()).LastWritten);
     }
 
     [Fact]

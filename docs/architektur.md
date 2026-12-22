@@ -25,7 +25,7 @@ Dazu kommen drei Werkzeuge, die nicht ausgeliefert werden:
 
 Der Anmeldespeicher ist doppelt umhüllt: `AuditedCredentialStore` protokolliert jede Änderung, `DatePreservingCredentialStore` merkt sich das ursprüngliche Änderungsdatum wiederhergestellter Einträge. Ohne dieses Datum gälte ein alter Eintrag nach dem Zurückschreiben als der neueste.
 
-Gelöscht wird erst, wenn die Sicherung geschrieben, zurückgelesen und entschlüsselbar ist. Die Daten liegen als JSON-Dateien in einem Ordner, den die App beim Start vorgibt. Kennwörter, Kommentar, Alias und Zusatzfelder stehen nur mit DPAPI verschlüsselt darin, Ziele und Benutzernamen im Klartext.
+Gelöscht wird erst, wenn die Sicherung geschrieben, zurückgelesen und entschlüsselbar ist. Dasselbe gilt für Einträge, die beim Wiederherstellen ersetzt werden. Die Daten liegen als JSON-Dateien in einem Ordner, den die App beim Start vorgibt. Kennwörter, Kommentar, Alias und Zusatzfelder stehen nur mit DPAPI verschlüsselt darin, Ziele und Benutzernamen im Klartext.
 
 ## Themes
 

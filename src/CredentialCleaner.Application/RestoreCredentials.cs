@@ -17,6 +17,9 @@ public enum RestoreStatus
     RestoredWithoutPassword,
     NeedsDecision,
     Kept,
+
+    /// <summary>Die Sicherung enthält kein Kennwort, Ersetzen würde das vorhandene löschen.</summary>
+    NeedsPassword,
     Failed,
 }
 
@@ -30,25 +33,48 @@ public sealed record RestoreRequest(Guid BackupId, ImmutableArray<RestoreItem> I
 
 public sealed record RestoreOutcome(CredentialId Entry, RestoreStatus Status, ErrorCode? Error = null);
 
+/// <summary>Ergebnis je Eintrag. <paramref name="ReplacedBackupId"/> nennt die Sicherung der ersetzten Einträge.</summary>
+public sealed record RestoreReport(Guid? ReplacedBackupId, ImmutableArray<RestoreOutcome> Outcomes);
+
 /// <summary>Stellt ausgewählte Einträge aus einer Sicherung wieder her.</summary>
 public sealed class RestoreCredentials(
     ICredentialStore store,
     IBackupRepository backups,
-    BackupSealer sealer,
-    IAuditLog log)
+    BackupWriter backupWriter,
+    BackupSealer sealer)
 {
-    public Task<Result<ImmutableArray<RestoreOutcome>>> ExecuteAsync(
-        RestoreRequest request,
-        CancellationToken cancellationToken)
+    public Task<Result<RestoreReport>> ExecuteAsync(RestoreRequest request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         cancellationToken.ThrowIfCancellationRequested();
-        return Task.FromResult(log.Read()
-            .Then(_ => backups.Load(request.BackupId))
-            .Then(backup => store.ReadAll().Map(current => request.Items
-                .Select(item => Restore(item, backup, current))
-                .ToImmutableArray())));
+        return Task.FromResult(backups.Load(request.BackupId)
+            .Then(backup => store.ReadAll().Then(current => Run(request, backup, current))));
     }
+
+    /// <summary>Was ersetzt wird, wird vorher gesichert. Scheitert das, wird nichts geschrieben.</summary>
+    private Result<RestoreReport> Run(RestoreRequest request, Backup backup, ImmutableArray<CredentialEntry> current)
+    {
+        var replaced = Replaced(request, backup, current);
+        var safeguard = replaced.IsEmpty
+            ? Result.Success(new SafeguardId(null))
+            : backupWriter.Write(replaced).Map(id => new SafeguardId(id));
+        return safeguard.Map(saved => new RestoreReport(
+            saved.Value,
+            [.. request.Items.Select(item => Restore(item, backup, current))]));
+    }
+
+    private static ImmutableArray<CredentialId> Replaced(
+        RestoreRequest request,
+        Backup backup,
+        ImmutableArray<CredentialEntry> current) =>
+    [
+        .. request.Items
+            .Where(item => item.Decision is ConflictDecision.Replace)
+            .Where(item => backup.Entries.Any(saved => saved.Id == item.Entry))
+            .SelectMany(item => current.Where(entry => CredentialIdentity.SameSlot(entry.Id, item.Entry)))
+            .Select(entry => entry.Id)
+            .Distinct(),
+    ];
 
     private RestoreOutcome Restore(RestoreItem item, Backup backup, ImmutableArray<CredentialEntry> current)
     {
@@ -60,7 +86,7 @@ public sealed class RestoreCredentials(
         var exists = current.Any(entry => CredentialIdentity.SameSlot(entry.Id, item.Entry));
         return exists && item.Decision is not ConflictDecision.Replace
             ? new RestoreOutcome(item.Entry, Unchanged(item.Decision))
-            : sealer.Open(saved).Then(credential => Write(credential, item.Password)).Match(
+            : sealer.Open(saved).Then(credential => Write(credential, item.Password, exists)).Match(
                 status => new RestoreOutcome(item.Entry, status),
                 error => new RestoreOutcome(item.Entry, RestoreStatus.Failed, error));
     }
@@ -68,12 +94,16 @@ public sealed class RestoreCredentials(
     private static RestoreStatus Unchanged(ConflictDecision? decision) =>
         decision is null ? RestoreStatus.NeedsDecision : RestoreStatus.Kept;
 
-    private Result<RestoreStatus> Write(StoredCredential credential, string? password)
+    private Result<RestoreStatus> Write(StoredCredential credential, string? password, bool replaces)
     {
         var complete = WithPassword(credential, password);
         try
         {
-            return store.Write(complete).Map(_ => Describe(complete));
+            var lacksPassword = LacksPassword(complete);
+            return replaces && lacksPassword
+                ? Result.Success(RestoreStatus.NeedsPassword)
+                : store.Write(complete).Map(_ =>
+                    lacksPassword ? RestoreStatus.RestoredWithoutPassword : RestoreStatus.Restored);
         }
         finally
         {
@@ -82,14 +112,21 @@ public sealed class RestoreCredentials(
         }
     }
 
-    /// <summary>Windows erwartet Kennwörter in UTF-16.</summary>
+    /// <summary>
+    /// Windows erwartet Kennwörter in UTF-16. Ein neu eingegebenes Kennwort ist frisch, das alte Datum
+    /// gilt dafür nicht.
+    /// </summary>
     private static StoredCredential WithPassword(StoredCredential credential, string? password) =>
         string.IsNullOrEmpty(password)
             ? credential
-            : credential with { Secrets = credential.Secrets with { Password = Encoding.Unicode.GetBytes(password) } };
+            : new StoredCredential(
+                CredentialEntry.Create(credential.Entry.Id, lastWritten: null)
+                    .Match(undated => undated, _ => credential.Entry),
+                credential.Secrets with { Password = Encoding.Unicode.GetBytes(password) });
 
-    private static RestoreStatus Describe(StoredCredential written) =>
-        written.Entry.Id.Type.Restorability() is Restorability.WithoutPassword && written.Secrets.Password.Length == default
-            ? RestoreStatus.RestoredWithoutPassword
-            : RestoreStatus.Restored;
+    private static bool LacksPassword(StoredCredential credential) =>
+        credential.Entry.Id.Type.Restorability() is Restorability.WithoutPassword
+            && credential.Secrets.Password.Length == default;
+
+    private sealed record SafeguardId(Guid? Value);
 }

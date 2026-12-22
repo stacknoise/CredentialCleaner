@@ -11,13 +11,17 @@ public sealed class DatePreservingCredentialStore(ICredentialStore inner, IWritt
 {
     public bool CanHold(CredentialType type) => inner.CanHold(type);
 
-    public Result<ImmutableArray<CredentialEntry>> ReadAll() =>
-        inner.ReadAll().Then(entries => dates.Read()
-            .Map(known => entries.Select(entry => Restore(entry, known)).ToImmutableArray()));
+    public Result<ImmutableArray<CredentialEntry>> ReadAll()
+    {
+        var adjust = Adjustment();
+        return inner.ReadAll().Map(entries => entries.Select(adjust).ToImmutableArray());
+    }
 
-    public Result<StoredCredential> Export(CredentialId id) =>
-        inner.Export(id).Then(credential => dates.Read()
-            .Map(known => credential with { Entry = Restore(credential.Entry, known) }));
+    public Result<StoredCredential> Export(CredentialId id)
+    {
+        var adjust = Adjustment();
+        return inner.Export(id).Map(credential => credential with { Entry = adjust(credential.Entry) });
+    }
 
     public Result<CredentialId> Write(StoredCredential credential)
     {
@@ -31,10 +35,22 @@ public sealed class DatePreservingCredentialStore(ICredentialStore inner, IWritt
 
     public Result<CredentialId> Delete(Removal removal) => inner.Delete(removal);
 
+    /// <summary>
+    /// Sind die gemerkten Daten unlesbar, blockiert das weder Sicherung noch Wiederherstellung. Kein Datum
+    /// gilt dann als verlässlich: Ohne Datum wird nichts als veraltet gemeldet oder als Duplikat vorausgewählt.
+    /// </summary>
+    private Func<CredentialEntry, CredentialEntry> Adjustment() =>
+        dates.Read().Match<Func<CredentialEntry, CredentialEntry>>(
+            known => entry => Restore(entry, known),
+            _ => entry => Redate(entry, original: null));
+
     private static CredentialEntry Restore(CredentialEntry entry, ImmutableArray<WrittenDate> known) =>
         known.LastOrDefault(date => date.Entry == entry.Id && date.Written == entry.LastWritten) is { } match
-            ? CredentialEntry.Create(entry.Id, match.Original).Match(restored => restored, _ => entry)
+            ? Redate(entry, match.Original)
             : entry;
+
+    private static CredentialEntry Redate(CredentialEntry entry, DateTimeOffset? original) =>
+        CredentialEntry.Create(entry.Id, original).Match(dated => dated, _ => entry);
 
     /// <summary>Scheitert das Merken, ist der Eintrag trotzdem wiederhergestellt, nur mit neuem Datum.</summary>
     private void Remember(CredentialId id, DateTimeOffset? original)

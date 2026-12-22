@@ -13,9 +13,9 @@ internal sealed class Scenario
         var clock = new FixedClock();
         Store = new AuditedCredentialStore(new DatePreservingCredentialStore(Inner, Dates), Log, clock);
         Sealer = new BackupSealer(new ReversingProtector());
-        CleanUp = new CleanUpCredentials(
-            Store, new BackupWriter(Store, Backups, Sealer, clock), Log, new FixedFacts(), clock);
-        Restore = new RestoreCredentials(Store, Backups, Sealer, Log);
+        var writer = new BackupWriter(Store, Backups, Sealer, clock);
+        CleanUp = new CleanUpCredentials(Store, writer, Log, new FixedFacts(), clock);
+        Restore = new RestoreCredentials(Store, Backups, writer, Sealer);
     }
 
     public InMemoryCredentialStore Inner { get; }
@@ -47,7 +47,7 @@ internal sealed class Scenario
             CancellationToken.None);
 
     public async Task<ImmutableArray<RestoreOutcome>> RestoreAsync(Guid backupId, params RestoreItem[] items) =>
-        Value(await Restore.ExecuteAsync(new RestoreRequest(backupId, [.. items]), CancellationToken.None));
+        Value(await Restore.ExecuteAsync(new RestoreRequest(backupId, [.. items]), CancellationToken.None)).Outcomes;
 
     public ImmutableArray<CredentialEntry> Entries() => Value(Store.ReadAll());
 }

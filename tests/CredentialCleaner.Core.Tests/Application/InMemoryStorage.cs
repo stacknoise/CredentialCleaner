@@ -68,7 +68,12 @@ internal sealed class InMemoryDates : IWrittenDates
 {
     private readonly List<WrittenDate> _known = [];
 
-    public Result<ImmutableArray<WrittenDate>> Read() => Result.Success(_known.ToImmutableArray());
+    public ErrorCode? ReadError { get; set; }
+
+    public Result<ImmutableArray<WrittenDate>> Read() =>
+        ReadError is { } error
+            ? Result.Failure<ImmutableArray<WrittenDate>>(error)
+            : Result.Success(_known.ToImmutableArray());
 
     public Result<WrittenDate> Record(WrittenDate written)
     {

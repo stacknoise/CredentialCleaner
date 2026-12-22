@@ -12,6 +12,9 @@ public sealed class RepositoryTests : IDisposable
     private const string Excluded = "Keep.Example.Test";
     private const string Formula = "=cmd";
     private const string Broken = "not json";
+    private const string EmptyObject = "{}";
+    private const string BackupPrefix = "backup-";
+    private const string BackupExtension = ".json";
     private const string Defused = "\"'" + Formula + "\"";
 
     private static readonly byte[] Payload = [1, 2];
@@ -46,6 +49,18 @@ public sealed class RepositoryTests : IDisposable
         Value(repository.Delete(backup.Id));
         Assert.Equal(ErrorCode.NotFound, repository.Load(backup.Id).FindError());
         Assert.Equal(ErrorCode.NotFound, repository.Delete(backup.Id).FindError());
+    }
+
+    [Fact]
+    public void Backup_without_entries_counts_as_damaged()
+    {
+        var repository = new BackupRepository(_folder.FullName);
+        var id = Guid.NewGuid();
+        var folder = _folder.CreateSubdirectory(BackupFolder);
+        File.WriteAllText(Path.Combine(folder.FullName, BackupPrefix + id + BackupExtension), EmptyObject);
+
+        Assert.Equal(ErrorCode.StorageFailed, repository.Load(id).FindError());
+        Assert.Empty(Value(repository.List()));
     }
 
     [Fact]
