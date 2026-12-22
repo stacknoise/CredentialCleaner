@@ -1,0 +1,24 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="PageBackgroundBrush" Color="#F4F0E8" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFDF8" />
+  <SolidColorBrush x:Key="BorderBrush" Color="#E0D8C8" />
+  <SolidColorBrush x:Key="TextBrush" Color="#25211B" />
+  <SolidColorBrush x:Key="MutedTextBrush" Color="#685F52" />
+  <SolidColorBrush x:Key="AccentBrush" Color="#1E6A50" />
+  <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="SelectedRowBrush" Color="#EFF6F2" />
+  <SolidColorBrush x:Key="FindingOutdatedForegroundBrush" Color="#6B4300" />
+  <SolidColorBrush x:Key="FindingOutdatedBackgroundBrush" Color="#F7E5BF" />
+  <SolidColorBrush x:Key="FindingUnreachableForegroundBrush" Color="#862B16" />
+  <SolidColorBrush x:Key="FindingUnreachableBackgroundBrush" Color="#F5D9CF" />
+  <SolidColorBrush x:Key="FindingDuplicateForegroundBrush" Color="#1C4878" />
+  <SolidColorBrush x:Key="FindingDuplicateBackgroundBrush" Color="#DCE6F2" />
+  <SolidColorBrush x:Key="FindingOrphanedForegroundBrush" Color="#59307E" />
+  <SolidColorBrush x:Key="FindingOrphanedBackgroundBrush" Color="#E9DDF0" />
+  <SolidColorBrush x:Key="StatusProtectedForegroundBrush" Color="#463F35" />
+  <SolidColorBrush x:Key="StatusProtectedBackgroundBrush" Color="#EBE4D7" />
+  <SolidColorBrush x:Key="StatusCleanForegroundBrush" Color="#235C35" />
+  <SolidColorBrush x:Key="StatusCleanBackgroundBrush" Color="#DCEEDF" />
+</ResourceDictionary>

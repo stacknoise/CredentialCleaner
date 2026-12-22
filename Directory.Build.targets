@@ -1,0 +1,10 @@
+<Project>
+  <!-- Alle Projekte außer dem Analyzer selbst werden mit den eigenen Coderegeln geprüft. -->
+  <ItemGroup Condition="'$(ReferencesCodeRulesDirectly)' != 'true'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)tools/CredentialCleaner.Analyzers/CredentialCleaner.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishDir" />
+  </ItemGroup>
+</Project>

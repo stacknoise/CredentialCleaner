@@ -1,0 +1,23 @@
+# Architektur
+
+Sechs Pakete, alle Abhängigkeiten zeigen nach innen. Die Fachlogik kennt weder Windows noch Dateien noch die Oberfläche.
+
+| Paket | Aufgabe | Darf kennen |
+| --- | --- | --- |
+| `Domain` | Einträge, Befunde, `Result<T>` | nichts |
+| `Analysis` | Regeln als reine Funktionen | `Domain` |
+| `Application` | Anwendungsfälle und Schnittstellen für alles Externe | `Domain`, `Analysis` |
+| `Windows` | Anmeldespeicher, DPAPI, Namensauflösung | `Domain`, `Application` |
+| `Storage` | Sicherungen, Protokoll und Einstellungen als Dateien | `Domain`, `Application` |
+| `App` | Oberfläche mit WinUI 3, baut beim Start alles zusammen | alle |
+
+`PackageDependencyTests` prüft diese Tabelle. Ein Paket `Common` oder `Utils` gibt es nicht: Gemeinsamer Code gehört in das innerste Paket, das ihn fachlich besitzt.
+
+Dazu kommen zwei Werkzeuge, die nicht ausgeliefert werden:
+
+- `tools/CredentialCleaner.Analyzers`: die eigenen Coderegeln, läuft in jedem Build
+- `tools/CredentialCleaner.Notices`: erzeugt den Verwendungsnachweis
+
+## Themes
+
+Farbwerte stehen nur unter `src/CredentialCleaner.App/Themes`. Alle anderen Dateien verwenden die Schlüssel über `ThemeResource`. Tests prüfen das, die Vollständigkeit der drei Themes und einen Kontrast von mindestens 4,5:1.

@@ -1,0 +1,11 @@
+* text=auto
+
+.githooks/* text eol=lf
+*.sh text eol=lf
+
+*.ico binary
+*.jpg binary
+*.png binary
+*.otf binary
+*.ttf binary
+*.woff2 binary
