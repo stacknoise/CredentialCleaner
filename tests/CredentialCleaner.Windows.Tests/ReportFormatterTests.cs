@@ -18,13 +18,8 @@ public sealed class ReportFormatterTests
     [Fact]
     public void Findings_selection_and_protection_are_shown()
     {
-        var entry = Create(Target);
-        var finding = new Finding(entry.Id, RuleId.Duplicate, IsPreselected: true, Create(Kept).Id);
         var report = new AnalysisReport(
-        [
-            new AssessedEntry(entry, IsProtected: false, [finding]),
-            new AssessedEntry(Create(Kept), IsProtected: true, []),
-        ]);
+            [PreselectedDuplicate(), new AssessedEntry(Create(Kept), IsProtected: true, [])]);
 
         var lines = ReportFormatter.Format(report).ReplaceLineEndings().Split(Environment.NewLine);
 
@@ -48,9 +43,7 @@ public sealed class ReportFormatterTests
     [Fact]
     public void Summary_counts_without_naming_entries()
     {
-        var entry = Create(Target);
-        var finding = new Finding(entry.Id, RuleId.Duplicate, IsPreselected: true, Create(Kept).Id);
-        var report = new AnalysisReport([new AssessedEntry(entry, IsProtected: false, [finding])]);
+        var report = new AnalysisReport([PreselectedDuplicate()]);
 
         var summary = ReportSummary.Format(report);
 
@@ -58,6 +51,13 @@ public sealed class ReportFormatterTests
         Assert.DoesNotContain(Target, summary, StringComparison.Ordinal);
         Assert.DoesNotContain(Kept, summary, StringComparison.Ordinal);
         Assert.DoesNotContain(User, summary, StringComparison.Ordinal);
+    }
+
+    private static AssessedEntry PreselectedDuplicate()
+    {
+        var entry = Create(Target);
+        var finding = new Finding(entry.Id, RuleId.Duplicate, IsPreselected: true, Create(Kept).Id);
+        return new AssessedEntry(entry, IsProtected: false, [finding]);
     }
 
     private static CredentialEntry Create(string target) =>
