@@ -1,0 +1,30 @@
+[[layers]]
+name = "App"
+namespaces = ["CredentialCleaner.App"]
+may_use = ["Windows", "Storage", "Application", "Analysis", "Domain"]
+
+[[layers]]
+name = "Windows"
+namespaces = ["CredentialCleaner.Windows"]
+may_use = ["Application", "Domain"]
+
+[[layers]]
+name = "Storage"
+namespaces = ["CredentialCleaner.Storage"]
+may_use = ["Application", "Domain"]
+
+[[layers]]
+name = "Application"
+namespaces = ["CredentialCleaner.Application"]
+may_use = ["Analysis", "Domain"]
+
+[[layers]]
+name = "Analysis"
+namespaces = ["CredentialCleaner.Analysis"]
+may_use = ["Domain"]
+
+[[layers]]
+name = "Domain"
+namespaces = ["CredentialCleaner.Domain"]
+may_use = []
+

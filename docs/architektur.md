@@ -11,7 +11,7 @@ Sechs Pakete, alle Abhängigkeiten zeigen nach innen. Die Fachlogik kennt weder 
 | `Storage` | Sicherungen, Protokoll und Einstellungen als Dateien | `Domain`, `Application` |
 | `App` | Oberfläche mit WinUI 3, baut beim Start alles zusammen | alle |
 
-`PackageDependencyTests` prüft diese Tabelle. Ein Paket `Common` oder `Utils` gibt es nicht: Gemeinsamer Code gehört in das innerste Paket, das ihn fachlich besitzt.
+`PackageDependencyTests` prüft diese Tabelle. Dieselben Schichten stehen für CodeSkimr in `.codeskimr.toml`; ändert sich die Tabelle, ändern sich alle drei. Ein Paket `Common` oder `Utils` gibt es nicht: Gemeinsamer Code gehört in das innerste Paket, das ihn fachlich besitzt.
 
 Dazu kommen zwei Werkzeuge, die nicht ausgeliefert werden:
 
