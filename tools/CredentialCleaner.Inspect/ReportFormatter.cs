@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 using CredentialCleaner.Domain;
 
 namespace CredentialCleaner.Inspect;
 
 /// <summary>Macht aus dem Ergebnis der Analyse lesbaren Text.</summary>
-internal static class ReportFormatter
+internal static partial class ReportFormatter
 {
     private const string Separator = " | ";
     private const string DateFormat = "yyyy-MM-dd";
@@ -15,6 +16,8 @@ internal static class ReportFormatter
     private const string NotSelected = "[ ] ";
     private const string SameAs = " wie ";
     private const string CountLabel = " Einträge, vorausgewählt: ";
+    private const string HiddenUser = "***@";
+    private const string Unprintable = "?";
 
     public static string Format(AnalysisReport report)
     {
@@ -39,8 +42,8 @@ internal static class ReportFormatter
             Separator,
             [
                 entry.Id.Type.ToString(),
-                entry.Id.Target,
-                entry.Id.UserName,
+                Safe(entry.Id.Target),
+                Safe(entry.Id.UserName),
                 entry.LastWritten?.ToString(DateFormat, CultureInfo.InvariantCulture) ?? NoDate,
                 .. assessed.IsProtected ? [Protected] : details,
             ]);
@@ -48,6 +51,18 @@ internal static class ReportFormatter
 
     private static string Describe(Finding finding) =>
         finding.SameAs is { } other
-            ? finding.Rule + SameAs + other.Target
+            ? finding.Rule + SameAs + Safe(other.Target)
             : finding.Rule.ToString();
+
+    /// <summary>
+    /// Im Benutzerteil einer Adresse kann ein Geheimnis stehen, und Steuerzeichen könnten Zeilen vortäuschen.
+    /// </summary>
+    private static string Safe(string value) =>
+        ControlCharacter().Replace(UserPart().Replace(value, HiddenUser), Unprintable);
+
+    [GeneratedRegex(@"(?<=://)[^/?#]*@", RegexOptions.CultureInvariant)]
+    private static partial Regex UserPart();
+
+    [GeneratedRegex(@"\p{C}", RegexOptions.CultureInvariant)]
+    private static partial Regex ControlCharacter();
 }

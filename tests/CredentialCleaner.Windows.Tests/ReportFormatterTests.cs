@@ -33,6 +33,17 @@ public sealed class ReportFormatterTests
         Assert.EndsWith(Summary, lines.Last());
     }
 
+    [Theory]
+    [InlineData("git:https://secret-token@files.example.test/a", "git:https://***@files.example.test/a")]
+    [InlineData("https://user:secret@files.example.test", "https://***@files.example.test")]
+    [InlineData("first\nsecond\u001b[2J", "first?second?[2J")]
+    public void Secrets_and_control_characters_are_not_printed(string target, string shown)
+    {
+        var report = new AnalysisReport([new AssessedEntry(Create(target), IsProtected: false, [])]);
+
+        Assert.Contains(shown, ReportFormatter.Format(report), StringComparison.Ordinal);
+    }
+
     private static CredentialEntry Create(string target) =>
         CredentialEntry
             .Create(new CredentialId(CredentialType.Generic, target, User), lastWritten: null)
