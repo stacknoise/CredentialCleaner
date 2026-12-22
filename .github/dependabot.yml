@@ -5,7 +5,8 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # Must not be newer than the compiler of the SDK in global.json. Update it together with the SDK.
+      # Darf nicht neuer sein als der Compiler des SDK aus global.json, daher nur zusammen mit dem SDK anheben.
+      # Bekannte schwere Sicherheitslücken meldet weiterhin NuGetAudit beim Wiederherstellen.
       - dependency-name: Microsoft.CodeAnalysis.CSharp
   - package-ecosystem: github-actions
     directory: /
