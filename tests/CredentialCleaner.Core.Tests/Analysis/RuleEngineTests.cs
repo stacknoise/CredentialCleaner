@@ -7,7 +7,7 @@ namespace CredentialCleaner.Core.Tests.Analysis;
 public sealed class RuleEngineTests
 {
     private const string SystemTarget = "SYSTEM/device";
-    private const string OwnException = "git:https://files.example.test";
+    private const string OwnException = "https://files.example.test/";
 
     private readonly RuleEngine _engine = RuleEngine.CreateDefault();
 

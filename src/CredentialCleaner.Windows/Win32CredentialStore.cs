@@ -41,12 +41,11 @@ public sealed class Win32CredentialStore : ICredentialStore
 
     private static unsafe ImmutableArray<CredentialEntry> Read(CREDENTIALW** credentials, int count)
     {
+        EraseAll(credentials, count);
         var entries = ImmutableArray.CreateBuilder<CredentialEntry>(count);
         for (var index = default(int); index < count; index++)
         {
-            var credential = credentials[index];
-            Erase(credential);
-            Map(credential).Match(
+            Map(credentials[index]).Match(
                 entry =>
                 {
                     entries.Add(entry);
@@ -58,10 +57,29 @@ public sealed class Win32CredentialStore : ICredentialStore
         return entries.ToImmutable();
     }
 
+    /// <summary>Erst alles überschreiben, damit auch bei einem späteren Fehler nichts stehen bleibt.</summary>
+    private static unsafe void EraseAll(CREDENTIALW** credentials, int count)
+    {
+        for (var index = default(int); index < count; index++)
+        {
+            Erase(credentials[index]);
+        }
+    }
+
     /// <summary>Die Liste liefert Kennwörter mit. Sie werden sofort überschrieben, nie kopiert.</summary>
-    private static unsafe void Erase(CREDENTIALW* credential) =>
-        CryptographicOperations.ZeroMemory(
-            new Span<byte>(credential->CredentialBlob, checked((int)credential->CredentialBlobSize)));
+    private static unsafe void Erase(CREDENTIALW* credential)
+    {
+        Erase(credential->CredentialBlob, credential->CredentialBlobSize);
+
+        // Manche Programme legen Geheimnisse auch in den Attributen ab.
+        for (var index = default(uint); index < credential->AttributeCount; index++)
+        {
+            Erase(credential->Attributes[index].Value, credential->Attributes[index].ValueSize);
+        }
+    }
+
+    private static unsafe void Erase(byte* secret, uint length) =>
+        CryptographicOperations.ZeroMemory(new Span<byte>(secret, checked((int)length)));
 
     private static unsafe Result<CredentialEntry> Map(CREDENTIALW* credential) =>
         CredentialMapper.Map(

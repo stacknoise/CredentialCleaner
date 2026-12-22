@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Security;
 using CredentialCleaner.Application;
 using Microsoft.Win32;
 
@@ -17,8 +18,21 @@ public sealed class RegistryInstalledPrograms : IInstalledPrograms
         (RegistryHive.CurrentUser, RegistryView.Default),
     ];
 
-    public ImmutableArray<string> ReadNames() =>
-        [.. Locations.SelectMany(location => Read(location.Hive, location.View)).Distinct()];
+    /// <summary>
+    /// Eine unvollständige Liste ließe installierte Programme als entfernt erscheinen.
+    /// Schlägt das Lesen fehl, ist sie deshalb leer.
+    /// </summary>
+    public ImmutableArray<string> ReadNames()
+    {
+        try
+        {
+            return [.. Locations.SelectMany(location => Read(location.Hive, location.View)).Distinct()];
+        }
+        catch (Exception exception) when (exception is SecurityException or UnauthorizedAccessException or IOException)
+        {
+            return [];
+        }
+    }
 
     private static List<string> Read(RegistryHive hive, RegistryView view)
     {

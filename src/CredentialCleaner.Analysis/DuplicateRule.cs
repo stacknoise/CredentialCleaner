@@ -3,8 +3,9 @@ using CredentialCleaner.Domain;
 namespace CredentialCleaner.Analysis;
 
 /// <summary>
-/// Gleicher Typ, Benutzer und Server. Der neueste Eintrag bleibt, die älteren werden vorausgewählt.
-/// Webanmeldeinformationen haben kein Datum, dort sind alle nur ein Hinweis.
+/// Gleicher Typ, Benutzer und Server. Vorausgewählt wird ein Eintrag nur, wenn es für denselben Dienst
+/// einen neueren gibt. Gleicher Server mit anderem Präfix, Protokoll oder Pfad ist nur ein Hinweis,
+/// ebenso jedes Duplikat bei Webanmeldeinformationen, denn sie haben kein Datum.
 /// </summary>
 public sealed class DuplicateRule : ICleanupRule
 {
@@ -19,24 +20,38 @@ public sealed class DuplicateRule : ICleanupRule
             .Where(entry => !string.IsNullOrWhiteSpace(entry.Id.UserName))
             .Select(entry => (Entry: entry, Server: TargetParser.FindServer(entry.Id)))
             .Where(candidate => candidate.Server is not null)
-            .GroupBy(
-                candidate => (candidate.Entry.Id.Type, candidate.Server, User: candidate.Entry.Id.UserName.ToUpperInvariant()),
-                candidate => candidate.Entry)
+            .GroupBy(candidate => (
+                candidate.Entry.Id.Type,
+                candidate.Server!.Host,
+                candidate.Server.Port,
+                User: candidate.Entry.Id.UserName.ToUpperInvariant()))
             .Where(group => group.Count() > KeptEntries)
-            .SelectMany(group => group.Key.Type is CredentialType.Web ? Hint(group) : Suggest(group));
+            .SelectMany(group => group.Key.Type is CredentialType.Web
+                ? Hint(group.Select(candidate => candidate.Entry))
+                : Suggest(group.Select(candidate => (candidate.Entry, candidate.Server!.Service))));
     }
 
     private IEnumerable<Finding> Hint(IEnumerable<CredentialEntry> group) =>
         group.Select(entry => new Finding(
-            entry.Id, Id, IsPreselected: false, group.First(other => other.Id != entry.Id).Id));
+            entry.Id,
+            Id,
+            IsPreselected: false,
+            group.Where(other => other.Id != entry.Id).Select(other => other.Id).FirstOrDefault()));
 
-    private IEnumerable<Finding> Suggest(IEnumerable<CredentialEntry> group)
+    private IEnumerable<Finding> Suggest(IEnumerable<(CredentialEntry Entry, string Service)> group)
     {
         var newestFirst = group
-            .OrderByDescending(entry => entry.LastWritten)
-            .ThenBy(entry => entry.Id.Target, StringComparer.Ordinal)
+            .OrderByDescending(candidate => candidate.Entry.LastWritten)
+            .ThenBy(candidate => candidate.Entry.Id.Target, StringComparer.Ordinal)
             .ToList();
-        var kept = newestFirst.First().Id;
-        return newestFirst.Skip(KeptEntries).Select(entry => new Finding(entry.Id, Id, IsPreselected: true, kept));
+        return newestFirst.Skip(KeptEntries).Select(older => Compare(
+            older.Entry,
+            newestFirst.First(candidate => candidate.Service == older.Service).Entry,
+            newestFirst.First().Entry));
     }
+
+    private Finding Compare(CredentialEntry entry, CredentialEntry newestOfService, CredentialEntry newest) =>
+        entry.Id == newestOfService.Id
+            ? new Finding(entry.Id, Id, IsPreselected: false, newest.Id)
+            : new Finding(entry.Id, Id, IsPreselected: true, newestOfService.Id);
 }

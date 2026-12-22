@@ -14,7 +14,9 @@ internal static class CredentialMapper
             : Result.Failure<CredentialEntry>(ErrorCode.InvalidEntry);
 
     private static DateTimeOffset? ToTimestamp(long fileTime) =>
-        fileTime > default(long) ? DateTimeOffset.FromFileTime(fileTime).ToUniversalTime() : null;
+        fileTime > default(long) && fileTime <= DateTimeOffset.MaxValue.ToFileTime()
+            ? DateTimeOffset.FromFileTime(fileTime).ToUniversalTime()
+            : null;
 
     private static CredentialType? ToCredentialType(CRED_TYPE type) =>
         type switch

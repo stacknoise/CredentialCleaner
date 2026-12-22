@@ -6,7 +6,7 @@ namespace CredentialCleaner.Core.Tests.Analysis;
 
 public sealed class DuplicateRuleTests
 {
-    private const string Spelled = "git:https://FILES.example.test/";
+    private const string Spelled = "HTTPS://FILES.example.test:443/";
     private const string Elsewhere = "https://other.example.test";
 
     private readonly DuplicateRule _rule = new();
@@ -28,6 +28,21 @@ public sealed class DuplicateRuleTests
     [InlineData(Spelled, CredentialType.Generic, OtherUser)]
     public void Different_server_type_or_user_is_no_duplicate(string target, CredentialType type, string user) =>
         Assert.Empty(_rule.Evaluate(Context(Entry(Url), Entry(target, type, user))));
+
+    [Theory]
+    [InlineData("TERMSRV/files.example.test")]
+    [InlineData("git:https://files.example.test")]
+    [InlineData("ftp://files.example.test")]
+    [InlineData("https://files.example.test/team")]
+    public void Another_service_on_the_same_server_is_only_a_hint(string other)
+    {
+        var newest = Entry(Url, lastWritten: Recent);
+
+        var finding = Assert.Single(_rule.Evaluate(Context(Entry(other, lastWritten: Old), newest)));
+
+        Assert.False(finding.IsPreselected);
+        Assert.Equal(newest.Id, finding.SameAs);
+    }
 
     [Fact]
     public void Entries_without_user_name_are_not_compared() =>

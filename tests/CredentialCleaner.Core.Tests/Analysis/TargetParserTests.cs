@@ -13,8 +13,12 @@ public sealed class TargetParserTests
     [InlineData(CredentialType.DomainPassword, "termsrv/SRV01:3390", "srv01", 3390)]
     [InlineData(CredentialType.DomainPassword, "SRV01", "srv01", null)]
     [InlineData(CredentialType.Web, "https://files.example.test/", "files.example.test", null)]
-    public void Server_is_read_from_the_target(CredentialType type, string target, string host, int? port) =>
-        Assert.Equal(new ServerAddress(host, port), Find(type, target));
+    public void Server_is_read_from_the_target(CredentialType type, string target, string host, int? port)
+    {
+        var server = Find(type, target);
+
+        Assert.Equal((host, port), (server?.Host, server?.Port));
+    }
 
     [Theory]
     [InlineData(CredentialType.Generic, "SRV01")]
@@ -22,6 +26,7 @@ public sealed class TargetParserTests
     [InlineData(CredentialType.Generic, "file:///tmp/sample")]
     [InlineData(CredentialType.DomainPassword, "*.example.test")]
     [InlineData(CredentialType.DomainExtended, "Domain:target=sample")]
+    [InlineData(CredentialType.Generic, "https://xn--\u00fc.test")]
     public void Target_without_server_yields_nothing(CredentialType type, string target) =>
         Assert.Null(Find(type, target));
 
