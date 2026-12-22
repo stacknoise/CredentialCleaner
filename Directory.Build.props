@@ -34,7 +34,7 @@
     <WindowsSdkPackageVersion>10.0.26100.57</WindowsSdkPackageVersion>
   </PropertyGroup>
 
-  <!-- NuGetAudit bricht den Restore bei anfälligen Paketen, auch bei indirekten. -->
+  <!-- NuGetAudit bricht den Restore bei Paketen mit Lücken hoher oder kritischer Schwere, auch bei indirekten. -->
   <PropertyGroup>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <NuGetAudit>true</NuGetAudit>

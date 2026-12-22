@@ -14,7 +14,7 @@ dotnet build
 dotnet test
 ```
 
-Der erste Befehl sorgt dafür, dass vor jedem Push dieselben Prüfungen laufen wie in der CI: `bash tools/quality-gate.sh`. Den Aufbau des Codes beschreibt [docs/architektur.md](docs/architektur.md).
+Der erste Befehl sorgt dafür, dass vor jedem Push `bash tools/quality-gate.sh` läuft. Die CI prüft dasselbe und zusätzlich auf doppelten Code und Geheimnisse. Den Aufbau des Codes beschreibt [docs/architektur.md](docs/architektur.md).
 
 ## Coderegeln
 
@@ -24,8 +24,8 @@ Sie gelten für Produktiv- und Testcode. Ausnahmen per Kommentar oder Attribut g
 | --- | --- |
 | Keine Zahlen, Zeichenketten oder Zeichen in Methodenrümpfen, erlaubt sind `true`, `false`, `null` und `nameof` | CC0001 |
 | Methoden höchstens 20 Zeilen, von der Signatur bis zur letzten Zeile | CC0002 |
-| Typen höchstens 200 Zeilen | CC0003 |
-| Keine Regel im Code unterdrücken | CC0004 |
+| Typen höchstens 200 Zeilen, alle Teile zusammen | CC0003 |
+| Keine Regel und keine Nullprüfung im Code abschalten | CC0004 |
 | Zyklomatische Komplexität höchstens 10 | CA1502 |
 | Kein doppelter Code ab 50 Token | PMD CPD |
 | Paketgrenzen | Architekturtests |
@@ -40,7 +40,7 @@ Außerdem:
 - Keine rohen Zeichenketten mit `"""`: PMD CPD kann solche Dateien nicht lesen und die Prüfung schlägt fehl.
 - Von Werkzeugen erzeugter Code ist von den Regeln ausgenommen.
 
-Schwellen stehen in `.editorconfig`, `CodeMetricsConfig.txt` und `tools/quality-gate.sh`. Sie ändern sich nur über einen eigenen Pull Request.
+Schwellen stehen in `.editorconfig`, `CodeMetricsConfig.txt` und `tools/quality-gate.sh`, die für doppelten Code in `.github/workflows/ci.yml`. Sie ändern sich nur über einen eigenen Pull Request.
 
 ## Ablauf
 

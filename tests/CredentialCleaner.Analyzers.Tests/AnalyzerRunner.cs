@@ -9,6 +9,7 @@ namespace CredentialCleaner.Analyzers.Tests;
 internal static class AnalyzerRunner
 {
     private const string AssemblyName = "Sample";
+    private const string SourcePath = "C:/repo/src/Sample.cs";
     private const string TrustedAssembliesKey = "TRUSTED_PLATFORM_ASSEMBLIES";
 
     private static readonly ImmutableArray<DiagnosticAnalyzer> Analyzers =
@@ -17,11 +18,11 @@ internal static class AnalyzerRunner
     private static readonly ImmutableArray<MetadataReference> References =
         [.. ReadTrustedAssemblies().Select(path => MetadataReference.CreateFromFile(path))];
 
-    public static async Task<string[]> FindViolationsAsync(string source, LineLimits limits)
+    public static async Task<string[]> FindViolationsAsync(string source, LineLimits limits, string path = SourcePath)
     {
         var compilation = CSharpCompilation.Create(
             AssemblyName,
-            [CSharpSyntaxTree.ParseText(source)],
+            [CSharpSyntaxTree.ParseText(source, path: path)],
             References,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         var options = new AnalyzerOptions([], new LineLimitOptionsProvider(limits));

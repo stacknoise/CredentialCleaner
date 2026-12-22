@@ -1,6 +1,6 @@
 namespace CredentialCleaner.Analyzers;
 
-/// <summary>Meldet <c>#pragma warning disable</c> und Attribute, die eine Regel unterdrücken.</summary>
+/// <summary>Meldet Direktiven und Attribute, die eine Regel oder die Nullprüfung abschalten.</summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class SuppressionInCodeAnalyzer : DiagnosticAnalyzer
 {
@@ -13,28 +13,43 @@ public sealed class SuppressionInCodeAnalyzer : DiagnosticAnalyzer
 
     public override void Initialize(AnalysisContext context)
     {
-        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+        context.ConfigureGeneratedCodeAnalysis(
+            GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
         context.EnableConcurrentExecution();
-        context.RegisterSyntaxTreeAction(ReportPragmas);
+        context.RegisterSyntaxTreeAction(ReportDirectives);
         context.RegisterSyntaxNodeAction(ReportAttribute, SyntaxKind.Attribute);
     }
 
-    private static void ReportPragmas(SyntaxTreeAnalysisContext context)
+    private static void ReportDirectives(SyntaxTreeAnalysisContext context)
     {
-        var pragmas = context.Tree.GetRoot(context.CancellationToken)
-            .DescendantNodes(descendIntoTrivia: true)
-            .OfType<PragmaWarningDirectiveTriviaSyntax>()
-            .Where(pragma => pragma.DisableOrRestoreKeyword.IsKind(SyntaxKind.DisableKeyword));
-        foreach (var pragma in pragmas)
+        if (!HandWrittenCode.Includes(context.Tree, context.Options, context.IsGeneratedCode))
         {
-            context.ReportDiagnostic(Diagnostic.Create(RuleDescriptors.SuppressionInCode, pragma.GetLocation()));
+            return;
+        }
+
+        var directives = context.Tree.GetRoot(context.CancellationToken)
+            .DescendantNodes(descendIntoTrivia: true)
+            .OfType<DirectiveTriviaSyntax>()
+            .Where(DisablesCheck);
+        foreach (var directive in directives)
+        {
+            context.ReportDiagnostic(Diagnostic.Create(RuleDescriptors.SuppressionInCode, directive.GetLocation()));
         }
     }
+
+    private static bool DisablesCheck(DirectiveTriviaSyntax directive) => directive switch
+    {
+        PragmaWarningDirectiveTriviaSyntax pragma => pragma.DisableOrRestoreKeyword.IsKind(SyntaxKind.DisableKeyword),
+        NullableDirectiveTriviaSyntax nullable => nullable.SettingToken.IsKind(SyntaxKind.DisableKeyword),
+        _ => false,
+    };
 
     private static void ReportAttribute(SyntaxNodeAnalysisContext context)
     {
         var type = context.SemanticModel.GetTypeInfo(context.Node, context.CancellationToken).Type;
-        if (type is not null && SuppressionAttributes.Contains(type.ToDisplayString()))
+        if (type is not null
+            && SuppressionAttributes.Contains(type.ToDisplayString())
+            && HandWrittenCode.Includes(context.Node.SyntaxTree, context.Options, context.IsGeneratedCode))
         {
             context.ReportDiagnostic(Diagnostic.Create(RuleDescriptors.SuppressionInCode, context.Node.GetLocation()));
         }

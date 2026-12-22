@@ -5,7 +5,7 @@ namespace CredentialCleaner.Analyzers;
 
 /// <summary>
 /// Meldet zu lange Methoden und Typen. Gezählt wird von der Signatur bis zur letzten Zeile,
-/// ohne Attribute und Dokumentationskommentar.
+/// ohne Attribute und Dokumentationskommentar. Teile eines partiellen Typs zählen zusammen.
 /// </summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class LengthAnalyzer : DiagnosticAnalyzer
@@ -24,36 +24,57 @@ public sealed class LengthAnalyzer : DiagnosticAnalyzer
         SyntaxKind.ConversionOperatorDeclaration,
         SyntaxKind.LocalFunctionStatement,
         SyntaxKind.PropertyDeclaration,
-        SyntaxKind.IndexerDeclaration);
-
-    private static readonly ImmutableArray<SyntaxKind> TypeKinds = ImmutableArray.Create(
-        SyntaxKind.ClassDeclaration,
-        SyntaxKind.StructDeclaration,
-        SyntaxKind.RecordDeclaration,
-        SyntaxKind.RecordStructDeclaration,
-        SyntaxKind.InterfaceDeclaration);
+        SyntaxKind.IndexerDeclaration,
+        SyntaxKind.AddAccessorDeclaration,
+        SyntaxKind.RemoveAccessorDeclaration,
+        SyntaxKind.SimpleLambdaExpression,
+        SyntaxKind.ParenthesizedLambdaExpression,
+        SyntaxKind.AnonymousMethodExpression);
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
         ImmutableArray.Create(RuleDescriptors.MethodTooLong, RuleDescriptors.TypeTooLong);
 
     public override void Initialize(AnalysisContext context)
     {
-        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+        context.ConfigureGeneratedCodeAnalysis(
+            GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
         context.EnableConcurrentExecution();
-        context.RegisterSyntaxNodeAction(
-            node => ReportIfTooLong(node, RuleDescriptors.MethodTooLong, MaxMethodLinesKey), MethodKinds);
-        context.RegisterSyntaxNodeAction(
-            node => ReportIfTooLong(node, RuleDescriptors.TypeTooLong, MaxTypeLinesKey), TypeKinds);
+        context.RegisterSyntaxNodeAction(ReportLongMethod, MethodKinds);
+        context.RegisterSymbolAction(ReportLongType, SymbolKind.NamedType);
     }
 
-    private static void ReportIfTooLong(SyntaxNodeAnalysisContext context, DiagnosticDescriptor rule, string limitKey)
+    private static void ReportLongMethod(SyntaxNodeAnalysisContext context)
     {
-        var declaration = WithoutAttributes(context.Node);
-        var lines = CountLines(declaration);
-        var limit = ReadLimit(context, limitKey);
+        if (!HandWrittenCode.Includes(context.Node.SyntaxTree, context.Options, context.IsGeneratedCode))
+        {
+            return;
+        }
+
+        var method = WithoutAttributes(context.Node);
+        var limit = ReadLimit(context.Options, context.Node.SyntaxTree, MaxMethodLinesKey);
+        if (CountLines(method) > limit)
+        {
+            context.ReportDiagnostic(
+                Diagnostic.Create(RuleDescriptors.MethodTooLong, method, CountLines(method), limit));
+        }
+    }
+
+    private static void ReportLongType(SymbolAnalysisContext context)
+    {
+        var parts = context.Symbol.DeclaringSyntaxReferences
+            .Where(part => HandWrittenCode.Includes(part.SyntaxTree, context.Options, isMarkedAsGenerated: true))
+            .Select(part => WithoutAttributes(part.GetSyntax(context.CancellationToken)))
+            .ToImmutableArray();
+        if (parts.IsEmpty)
+        {
+            return;
+        }
+
+        var lines = parts.Sum(CountLines);
+        var limit = ReadLimit(context.Options, parts.First().SourceTree!, MaxTypeLinesKey);
         if (lines > limit)
         {
-            context.ReportDiagnostic(Diagnostic.Create(rule, declaration, lines, limit));
+            context.ReportDiagnostic(Diagnostic.Create(RuleDescriptors.TypeTooLong, parts.First(), lines, limit));
         }
     }
 
@@ -70,10 +91,9 @@ public sealed class LengthAnalyzer : DiagnosticAnalyzer
     }
 
     /// <summary>Fehlt die Schwelle in der .editorconfig, gilt 0. Dann fällt jeder Code auf statt keiner.</summary>
-    private static int ReadLimit(SyntaxNodeAnalysisContext context, string key)
+    private static int ReadLimit(AnalyzerOptions options, SyntaxTree tree, string key)
     {
-        var options = context.Options.AnalyzerConfigOptionsProvider.GetOptions(context.Node.SyntaxTree);
-        options.TryGetValue(key, out var configured);
+        options.AnalyzerConfigOptionsProvider.GetOptions(tree).TryGetValue(key, out var configured);
         int.TryParse(configured, NumberStyles.None, CultureInfo.InvariantCulture, out var limit);
         return limit;
     }

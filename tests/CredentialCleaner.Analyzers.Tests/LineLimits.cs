@@ -6,7 +6,23 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace CredentialCleaner.Analyzers.Tests;
 
 /// <summary>Schwellen, wie sie sonst aus der .editorconfig kommen.</summary>
-internal sealed record LineLimits(int Method, int Type);
+internal sealed record LineLimits(int Method, int Type)
+{
+    private const string EditorConfig = ".editorconfig";
+    private const char Assignment = '=';
+
+    public const string MethodKey = "credentialcleaner_max_method_lines";
+    public const string TypeKey = "credentialcleaner_max_type_lines";
+
+    /// <summary>Die Schwellen, die auch für den Build gelten.</summary>
+    public static LineLimits FromRepository() => new(ReadLimit(MethodKey), ReadLimit(TypeKey));
+
+    private static int ReadLimit(string key) =>
+        int.Parse(
+            File.ReadLines(RepositoryPath.Of(EditorConfig)).Single(line => line.StartsWith(key, StringComparison.Ordinal))
+                .Split(Assignment).Last(),
+            CultureInfo.InvariantCulture);
+}
 
 internal sealed class LineLimitOptionsProvider(LineLimits limits) : AnalyzerConfigOptionsProvider
 {
@@ -21,15 +37,12 @@ internal sealed class LineLimitOptionsProvider(LineLimits limits) : AnalyzerConf
 
 internal sealed class LineLimitOptions(LineLimits limits) : AnalyzerConfigOptions
 {
-    private const string MethodKey = "credentialcleaner_max_method_lines";
-    private const string TypeKey = "credentialcleaner_max_type_lines";
-
     public override bool TryGetValue(string key, [NotNullWhen(true)] out string? value)
     {
         value = key switch
         {
-            MethodKey => limits.Method.ToString(CultureInfo.InvariantCulture),
-            TypeKey => limits.Type.ToString(CultureInfo.InvariantCulture),
+            LineLimits.MethodKey => limits.Method.ToString(CultureInfo.InvariantCulture),
+            LineLimits.TypeKey => limits.Type.ToString(CultureInfo.InvariantCulture),
             _ => null,
         };
         return value is not null;

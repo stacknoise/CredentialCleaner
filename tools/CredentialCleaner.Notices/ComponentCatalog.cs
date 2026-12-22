@@ -8,6 +8,7 @@ namespace CredentialCleaner.Notices;
 internal static class ComponentCatalog
 {
     private const string DotNet = "dotnet";
+    private const string LicenseNotAllowed = "Nicht erlaubte Lizenz in ExternalComponents.json: ";
     private const string LicenseCheckFailed = "nuget-license meldet eine unbekannte oder nicht erlaubte Lizenz: ";
 
     private static readonly string[] LicenseCheckArguments =
@@ -25,6 +26,7 @@ internal static class ComponentCatalog
     {
         var packages = Parse<LicensedPackage>(await CheckLicensesAsync()).Select(FromPackage);
         var external = Parse<ExternalComponent>(await File.ReadAllTextAsync(RepositoryPaths.ExternalComponents))
+            .Select(RequireAllowedLicense)
             .Select(FromExternal);
         return [.. packages.Concat(external).OrderBy(component => component.Name, StringComparer.Ordinal)];
     }
@@ -39,6 +41,11 @@ internal static class ComponentCatalog
             ? output
             : throw new InvalidOperationException(LicenseCheckFailed + output);
     }
+
+    private static ExternalComponent RequireAllowedLicense(ExternalComponent component) =>
+        Parse<string>(File.ReadAllText(RepositoryPaths.AllowedLicenses)).Contains(component.License)
+            ? component
+            : throw new InvalidOperationException(LicenseNotAllowed + component);
 
     private static ShippedComponent FromPackage(LicensedPackage package)
     {

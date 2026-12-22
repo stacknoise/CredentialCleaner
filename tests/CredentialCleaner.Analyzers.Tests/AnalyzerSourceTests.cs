@@ -7,7 +7,7 @@ public sealed class AnalyzerSourceTests
     private const string SourcePattern = "*.cs";
 
     private static readonly string SourceDirectory = RepositoryPath.Of(AnalyzerProject);
-    private static readonly LineLimits ProjectLimits = new(20, 200);
+    private static readonly LineLimits ProjectLimits = LineLimits.FromRepository();
 
     public static TheoryData<string> SourceFiles =>
         [.. Directory.EnumerateFiles(SourceDirectory, SourcePattern).Select(path => Path.GetFileName(path))];

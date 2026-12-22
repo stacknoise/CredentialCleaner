@@ -8,21 +8,20 @@ permissions:
   contents: read
 
 jobs:
-  release:
-    name: Build and publish
+  build:
+    name: Build
     runs-on: windows-latest
     timeout-minutes: 45
-    permissions:
-      contents: write
-      id-token: write
-      attestations: write
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Require a commit on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
@@ -37,14 +36,36 @@ jobs:
           (cd artifacts/publish && 7z a -tzip "../${archive}" .)
           checksum="$(sha256sum "artifacts/${archive}" | cut -d ' ' -f 1)"
           printf '%s\n\nSHA-256 von `%s`:\n\n```text\n%s\n```\n' "$(cat docs/installation.md)" "$archive" "$checksum" > artifacts/release-notes.md
-          echo "ARCHIVE=artifacts/${archive}" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          if-no-files-found: error
+          path: |
+            artifacts/*.zip
+            artifacts/release-notes.md
+            THIRD-PARTY-NOTICES.md
+
+  publish:
+    name: Attest and publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ env.ARCHIVE }}
+          subject-path: artifacts/*.zip
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$ARCHIVE" THIRD-PARTY-NOTICES.md \
+          gh release create "$GITHUB_REF_NAME" artifacts/*.zip THIRD-PARTY-NOTICES.md \
             --verify-tag --title "CredentialCleaner ${GITHUB_REF_NAME#v}" --notes-file artifacts/release-notes.md

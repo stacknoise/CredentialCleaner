@@ -17,14 +17,16 @@ public sealed class LiteralInMethodAnalyzer : DiagnosticAnalyzer
 
     public override void Initialize(AnalysisContext context)
     {
-        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+        context.ConfigureGeneratedCodeAnalysis(
+            GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
         context.EnableConcurrentExecution();
         context.RegisterSyntaxNodeAction(ReportLiteral, LiteralKinds);
     }
 
     private static void ReportLiteral(SyntaxNodeAnalysisContext context)
     {
-        if (IsInMethodBody(context.Node))
+        if (IsInMethodBody(context.Node)
+            && HandWrittenCode.Includes(context.Node.SyntaxTree, context.Options, context.IsGeneratedCode))
         {
             context.ReportDiagnostic(Diagnostic.Create(
                 RuleDescriptors.LiteralInMethod,

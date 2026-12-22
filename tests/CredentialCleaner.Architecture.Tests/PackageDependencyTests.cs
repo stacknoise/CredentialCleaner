@@ -10,8 +10,8 @@ public sealed class PackageDependencyTests
 {
     private const string AppDirectoryKey = "AppDirectory";
     private const string AssemblyPattern = "CredentialCleaner.*.dll";
-    private const string NamespacePrefix = @"^CredentialCleaner\.";
-    private const string NamespaceSuffix = @"(\..+)?$";
+    private const string AssemblyPrefix = @"^CredentialCleaner\.";
+    private const string AssemblySuffix = "(,|$)";
 
     private const string Domain = "Domain";
     private const string Analysis = "Analysis";
@@ -50,7 +50,7 @@ public sealed class PackageDependencyTests
         Assert.All(AllPackages, package => Assert.NotEmpty(TypesOf(package).GetObjects(Packages)));
 
     private static GivenTypesConjunction TypesOf(string package) =>
-        Types().That().ResideInNamespaceMatching(NamespacePrefix + package + NamespaceSuffix);
+        Types().That().ResideInAssemblyMatching(AssemblyPrefix + package + AssemblySuffix);
 
     private static void AssertHolds(TypesShouldConjunction rule) =>
         Assert.Empty(rule.Evaluate(Packages).Where(result => !result.Passed).Select(result => result.Description));

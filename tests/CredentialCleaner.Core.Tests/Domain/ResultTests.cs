@@ -1,6 +1,7 @@
 using System.Globalization;
+using CredentialCleaner.Domain;
 
-namespace CredentialCleaner.Domain.Tests;
+namespace CredentialCleaner.Core.Tests.Domain;
 
 public sealed class ResultTests
 {

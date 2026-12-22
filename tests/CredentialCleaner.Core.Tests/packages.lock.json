@@ -122,6 +122,19 @@
           "xunit.v3.runner.common": "[4.0.4]"
         }
       },
+      "credentialcleaner.analysis": {
+        "type": "Project",
+        "dependencies": {
+          "CredentialCleaner.Domain": "[0.1.0, )"
+        }
+      },
+      "credentialcleaner.application": {
+        "type": "Project",
+        "dependencies": {
+          "CredentialCleaner.Analysis": "[0.1.0, )",
+          "CredentialCleaner.Domain": "[0.1.0, )"
+        }
+      },
       "credentialcleaner.domain": {
         "type": "Project"
       }

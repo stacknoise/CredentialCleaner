@@ -21,7 +21,7 @@ CredentialCleaner helps you tidy up. It shows you which saved logins you probabl
 
 ## What you need
 
-A PC with Windows 10 or Windows 11. You do not need to be an administrator.
+A 64-bit PC with Windows 10 or Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself will be in German at first.
 
 ## Questions and problems
 
