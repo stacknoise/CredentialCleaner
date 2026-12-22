@@ -13,6 +13,7 @@ public sealed class ReportFormatterTests
     private const string ProtectedMark = "geschützt";
     private const string Summary = "vorausgewählt: 1";
     private const int LastEntryFromEnd = 2;
+    private const string CountedDuplicate = "Befund Duplicate: Vorausgewählt: 1";
 
     [Fact]
     public void Findings_selection_and_protection_are_shown()
@@ -42,6 +43,21 @@ public sealed class ReportFormatterTests
         var report = new AnalysisReport([new AssessedEntry(Create(target), IsProtected: false, [])]);
 
         Assert.Contains(shown, ReportFormatter.Format(report), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Summary_counts_without_naming_entries()
+    {
+        var entry = Create(Target);
+        var finding = new Finding(entry.Id, RuleId.Duplicate, IsPreselected: true, Create(Kept).Id);
+        var report = new AnalysisReport([new AssessedEntry(entry, IsProtected: false, [finding])]);
+
+        var summary = ReportSummary.Format(report);
+
+        Assert.Contains(CountedDuplicate, summary, StringComparison.Ordinal);
+        Assert.DoesNotContain(Target, summary, StringComparison.Ordinal);
+        Assert.DoesNotContain(Kept, summary, StringComparison.Ordinal);
+        Assert.DoesNotContain(User, summary, StringComparison.Ordinal);
     }
 
     private static CredentialEntry Create(string target) =>

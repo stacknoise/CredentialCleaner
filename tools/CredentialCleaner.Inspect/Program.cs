@@ -11,10 +11,14 @@ internal static class Program
     /// <summary>Ohne diesen Schalter wird nichts gelesen.</summary>
     private const string ReadStoreOption = "--read-store";
 
+    /// <summary>Nur Anzahlen, ohne Ziele und Benutzernamen, zum Weitergeben.</summary>
+    private const string CountsOption = "--counts";
+
     private const string Usage =
         "Liest den Anmeldespeicher dieses Windows-Kontos, nur im Testkonto verwenden.\n"
         + "Start: dotnet run --project tools/CredentialCleaner.Inspect -- --read-store\n"
-        + "Die Ausgabe enthält Ziele und Benutzernamen. Nicht weitergeben.";
+        + "Die Ausgabe enthält Ziele und Benutzernamen. Nicht weitergeben.\n"
+        + "Nur Anzahlen zeigt zusätzlich --counts.";
 
     private const string Failure = "Die Analyse ist gescheitert: ";
     private const int Success = 0;
@@ -29,7 +33,9 @@ internal static class Program
         }
 
         var result = await CreateAnalysis().ExecuteAsync(new CleanerSettings(), CancellationToken.None);
-        return result.Match(Show, Report);
+        Func<AnalysisReport, string> format =
+            args.Contains(CountsOption) ? ReportSummary.Format : ReportFormatter.Format;
+        return result.Match(report => Show(format(report)), Report);
     }
 
     private static AnalyzeCredentials CreateAnalysis() =>
@@ -40,9 +46,9 @@ internal static class Program
             new KnownTargetsCatalog(),
             TimeProvider.System);
 
-    private static int Show(AnalysisReport report)
+    private static int Show(string text)
     {
-        Console.WriteLine(ReportFormatter.Format(report));
+        Console.WriteLine(text);
         return Success;
     }
 

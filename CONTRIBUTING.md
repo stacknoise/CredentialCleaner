@@ -67,7 +67,7 @@ cd tests/CredentialCleaner.Core.Tests
 dotnet stryker --output ../../artifacts/mutation
 ```
 
-Die Befunde für einen echten Anmeldespeicher zeigt ein Entwicklungswerkzeug. Es liest nur, wird nicht ausgeliefert und gehört ausschließlich ins Windows-Testkonto:
+Die Befunde für einen echten Anmeldespeicher zeigt ein Entwicklungswerkzeug. Es liest nur und wird nicht ausgeliefert. Im eigenen Konto startet es nur, wer die Ausgabe selbst sieht; weitergegeben werden höchstens die Anzahlen (zusätzlich `--counts`):
 
 ```powershell
 dotnet run --project tools/CredentialCleaner.Inspect -- --read-store
