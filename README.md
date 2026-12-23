@@ -4,9 +4,9 @@ Windows remembers the passwords you use for network drives, websites and program
 
 CredentialCleaner helps you tidy up. It shows you which saved logins you probably no longer need, tells you why, and removes only what you choose.
 
-> **Not ready yet.** CredentialCleaner is still being built, and there is nothing to download so far. This page describes what the first version will do.
+> **Early test version.** Version 0.9.0 is a pre-release. It really deletes the logins you confirm, so keep the backup option on. Version 1.0.0 will follow after testing.
 
-## What it will do for you
+## What it does for you
 
 - **Find what is left over:** logins that have not changed in a long time, exist twice, or belong to programs you no longer have. It also points out servers it cannot reach.
 - **Explain every suggestion**, so you can decide for yourself.
@@ -14,8 +14,6 @@ CredentialCleaner helps you tidy up. It shows you which saved logins you probabl
 - **Leave important entries alone.** Logins that Windows itself needs are protected.
 
 ## Installation
-
-There is no download yet. This is how it will work once the first version is out.
 
 1. Download `CredentialCleaner-x.y.z.zip` from the [releases page](https://github.com/stacknoise/CredentialCleaner/releases).
 2. Check the file. The app is not signed, so Windows cannot tell you who made it. Open PowerShell in your download folder and compare the result with the checksum in the release description:
@@ -47,7 +45,7 @@ Good to know:
 
 ## What you need
 
-A 64-bit PC with Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself will be in German at first.
+A 64-bit PC with Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself is in German for now.
 
 Windows 10 is not supported.
 
