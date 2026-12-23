@@ -1,0 +1,106 @@
+<Page
+    x:Class="CredentialCleaner.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CredentialCleaner.App.Controls"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels"
+    x:DefaultBindMode="OneWay">
+  <ScrollViewer>
+    <StackPanel Style="{StaticResource PageStyle}" MaxWidth="900" HorizontalAlignment="Left">
+      <StackPanel Spacing="4">
+        <TextBlock x:Uid="Settings_Title" Style="{StaticResource PageTitleStyle}" />
+        <TextBlock x:Uid="Settings_Intro" Style="{StaticResource MutedTextStyle}" />
+        <controls:FindingBadge x:Uid="Settings_Unreadable" Kind="Unreachable"
+                               Visibility="{x:Bind ViewModel.IsReadOnly}" />
+        <controls:FindingBadge Kind="Unreachable" Text="{x:Bind ViewModel.Failure}"
+                               Visibility="{x:Bind ViewModel.HasFailed}" />
+      </StackPanel>
+
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel Spacing="12">
+          <TextBlock x:Uid="Settings_Detection" Style="{StaticResource SectionTitleStyle}" />
+          <ComboBox x:Uid="Settings_Months" MinWidth="320" ItemsSource="{x:Bind ViewModel.Months.Labels}"
+                    SelectedIndex="{x:Bind ViewModel.MonthsIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.CanEdit}" />
+          <CheckBox x:Uid="Settings_Reachability" IsChecked="{x:Bind ViewModel.CheckReachability, Mode=TwoWay}"
+                    IsEnabled="{x:Bind ViewModel.CanEdit}" />
+          <TextBlock x:Uid="Settings_ReachabilityHelp" Style="{StaticResource MutedTextStyle}" FontSize="13" />
+          <CheckBox x:Uid="Settings_Duplicates" IsChecked="{x:Bind ViewModel.FindDuplicates, Mode=TwoWay}"
+                    IsEnabled="{x:Bind ViewModel.CanEdit}" />
+          <TextBlock x:Uid="Settings_DuplicatesHelp" Style="{StaticResource MutedTextStyle}" FontSize="13" />
+          <CheckBox x:Uid="Settings_Orphaned" IsChecked="{x:Bind ViewModel.FindOrphaned, Mode=TwoWay}"
+                    IsEnabled="{x:Bind ViewModel.CanEdit}" />
+          <TextBlock x:Uid="Settings_OrphanedHelp" Style="{StaticResource MutedTextStyle}" FontSize="13" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel Spacing="12">
+          <TextBlock x:Uid="Settings_Storage" Style="{StaticResource SectionTitleStyle}" />
+          <CheckBox x:Uid="Settings_Preselect" IsChecked="{x:Bind ViewModel.PreselectBackup, Mode=TwoWay}"
+                    IsEnabled="{x:Bind ViewModel.CanEdit}" />
+          <TextBlock x:Uid="Settings_PreselectHelp" Style="{StaticResource MutedTextStyle}" FontSize="13" />
+          <ComboBox x:Uid="Settings_Days" MinWidth="320" ItemsSource="{x:Bind ViewModel.Days.Labels}"
+                    SelectedIndex="{x:Bind ViewModel.DaysIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.CanEdit}" />
+          <TextBlock x:Uid="Settings_Location" Style="{StaticResource BodyTextStyle}" />
+          <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.FolderLocation}"
+                     IsTextSelectionEnabled="True" />
+          <Button x:Uid="Settings_Folder" Style="{StaticResource SecondaryButtonStyle}" Click="OnChangeFolder"
+                  IsEnabled="{x:Bind ViewModel.CanEdit}" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel Spacing="12">
+          <TextBlock x:Uid="Settings_Appearance" Style="{StaticResource SectionTitleStyle}" />
+          <TextBlock x:Uid="Settings_AppearanceHelp" Style="{StaticResource MutedTextStyle}" />
+          <ItemsControl ItemsSource="{x:Bind ViewModel.Themes}" IsTabStop="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ThemeOption">
+                <RadioButton GroupName="Theme" IsChecked="{x:Bind IsChosen, Mode=OneWay}" Checked="{x:Bind Pick}"
+                             AutomationProperties.Name="{x:Bind Name}" AutomationProperties.HelpText="{x:Bind Help}">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind Name}" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind Help}" FontSize="13" />
+                  </StackPanel>
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Uid="Settings_Contrast" Style="{StaticResource MutedTextStyle}" FontSize="13" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel Spacing="12">
+          <TextBlock x:Uid="Settings_Exclusions" Style="{StaticResource SectionTitleStyle}" />
+          <TextBlock x:Uid="Settings_ExclusionsHelp" Style="{StaticResource MutedTextStyle}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox x:Uid="Settings_Pattern" Width="320" BorderBrush="{ThemeResource InputBorderBrush}"
+                     Text="{x:Bind ViewModel.Draft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     IsEnabled="{x:Bind ViewModel.CanEdit}" />
+            <Button x:Uid="Settings_Add" Style="{StaticResource SecondaryButtonStyle}" Click="{x:Bind ViewModel.AddExclusion}"
+                    VerticalAlignment="Bottom" IsEnabled="{x:Bind ViewModel.CanEdit}" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{x:Bind ViewModel.Exclusions}" IsTabStop="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ExclusionLine">
+                <Grid ColumnSpacing="12" Padding="0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind Pattern}" VerticalAlignment="Center" />
+                  <Button x:Uid="Settings_Remove" Grid.Column="1" Click="{x:Bind Remove}"
+                          Style="{StaticResource SecondaryButtonStyle}" AutomationProperties.HelpText="{x:Bind RemoveName}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Uid="Settings_NoExclusions" Style="{StaticResource MutedTextStyle}"
+                     Visibility="{x:Bind ViewModel.HasNoExclusions}" />
+          <TextBlock x:Uid="Settings_AlwaysProtected" Style="{StaticResource MutedTextStyle}" FontSize="13" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</Page>

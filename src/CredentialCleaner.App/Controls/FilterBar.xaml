@@ -1,0 +1,21 @@
+<UserControl
+    x:Class="CredentialCleaner.App.Controls.FilterBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels">
+  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+    <ItemsControl x:Name="Buttons" IsTabStop="False">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" Spacing="8" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:FilterOption">
+          <ToggleButton Content="{x:Bind Label}" IsChecked="{x:Bind IsActive, Mode=OneWay}" Click="{x:Bind Pick}"
+                        MinHeight="36" CornerRadius="18" Padding="14,6" FontWeight="SemiBold" />
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </ScrollViewer>
+</UserControl>

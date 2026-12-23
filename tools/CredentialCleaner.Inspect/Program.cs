@@ -32,7 +32,7 @@ internal static class Program
             return Failed;
         }
 
-        var result = await CreateAnalysis().ExecuteAsync(new CleanerSettings(), CancellationToken.None);
+        var result = await CreateAnalysis().ExecuteAsync(new CleanerSettings(), progress: null, CancellationToken.None);
         Func<AnalysisReport, string> format =
             args.Contains(CountsOption) ? ReportSummary.Format : ReportFormatter.Format;
         return result.Match(report => Show(format(report)), Report);
@@ -44,6 +44,7 @@ internal static class Program
             new DnsHostResolver(),
             new RegistryInstalledPrograms(),
             new KnownTargetsCatalog(),
+            new NoAuditLog(),
             TimeProvider.System);
 
     private static int Show(string text)

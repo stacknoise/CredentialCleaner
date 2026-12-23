@@ -21,4 +21,9 @@
   <SolidColorBrush x:Key="StatusProtectedBackgroundBrush" Color="#EBE4D7" />
   <SolidColorBrush x:Key="StatusCleanForegroundBrush" Color="#235C35" />
   <SolidColorBrush x:Key="StatusCleanBackgroundBrush" Color="#DCEEDF" />
+  <SolidColorBrush x:Key="NavSelectedBackgroundBrush" Color="#E2EFE8" />
+  <SolidColorBrush x:Key="NavSelectedForegroundBrush" Color="#17533F" />
+  <SolidColorBrush x:Key="InputBorderBrush" Color="#978B74" />
+  <SolidColorBrush x:Key="ButtonBorderBrush" Color="#D3C9B5" />
+  <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#FBF7EF" />
 </ResourceDictionary>

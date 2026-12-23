@@ -5,16 +5,21 @@ using CredentialCleaner.Domain;
 namespace CredentialCleaner.Storage;
 
 /// <summary>Ein neuer Stand zu einem Eintrag ersetzt den alten.</summary>
-public sealed class WrittenDates(string dataFolder) : IWrittenDates
+public sealed class WrittenDates(DataFolder folder) : IWrittenDates
 {
-    private readonly JsonList<WrittenDate> _file = new(Path.Combine(dataFolder, StorageFileNames.WrittenDates));
+    public WrittenDates(string folder)
+        : this(new DataFolder(folder))
+    {
+    }
 
-    public Result<ImmutableArray<WrittenDate>> Read() => _file.Read();
+    private JsonList<WrittenDate> Dates => new(Path.Combine(folder.Location, StorageFileNames.WrittenDates));
+
+    public Result<ImmutableArray<WrittenDate>> Read() => Dates.Read();
 
     public Result<WrittenDate> Record(WrittenDate written)
     {
         ArgumentNullException.ThrowIfNull(written);
-        return _file.Update(known => known.Where(other => other.Entry != written.Entry).Append(written))
+        return Dates.Update(known => known.Where(other => other.Entry != written.Entry).Append(written))
             .Map(_ => written);
     }
 }

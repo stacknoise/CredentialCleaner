@@ -15,7 +15,916 @@
   <data name="AppTitle" xml:space="preserve">
     <value>CredentialCleaner</value>
   </data>
-  <data name="MainWindowPlaceholder.Text" xml:space="preserve">
-    <value>Die Oberfläche entsteht in Etappe 5.</value>
+  <data name="Shell_Title.Text" xml:space="preserve">
+    <value>Credential Cleaner</value>
+  </data>
+  <data name="Shell_Profile.Text" xml:space="preserve">
+    <value>Benutzerprofil · ohne Administratorrechte</value>
+  </data>
+  <data name="Nav_Overview.Content" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Nav_Entries.Content" xml:space="preserve">
+    <value>Einträge</value>
+  </data>
+  <data name="Nav_Cleanup.Content" xml:space="preserve">
+    <value>Bereinigung</value>
+  </data>
+  <data name="Nav_Backups.Content" xml:space="preserve">
+    <value>Sicherungen</value>
+  </data>
+  <data name="Nav_AuditLog.Content" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Nav_Settings.Content" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Nav_About.Content" xml:space="preserve">
+    <value>Über CredentialCleaner</value>
+  </data>
+  <data name="Unexpected_Title" xml:space="preserve">
+    <value>Unerwarteter Fehler</value>
+  </data>
+  <data name="Unexpected_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Common_Retry.Content" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Common_Retry2.Content" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Overview_Title.Text" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Overview_Again.Content" xml:space="preserve">
+    <value>Erneut analysieren</value>
+  </data>
+  <data name="Overview_AgainEmpty.Content" xml:space="preserve">
+    <value>Erneut analysieren</value>
+  </data>
+  <data name="Overview_NotYet" xml:space="preserve">
+    <value>Noch keine Analyse in dieser Sitzung.</value>
+  </data>
+  <data name="Overview_Checked" xml:space="preserve">
+    <value>Letzte Analyse um {0:t} Uhr · {1} Einträge geprüft · nichts wurde verändert</value>
+  </data>
+  <data name="Overview_Review" xml:space="preserve">
+    <value>Vorschläge prüfen ({0})</value>
+  </data>
+  <data name="Overview_LastBackup" xml:space="preserve">
+    <value>Letzte Sicherung: {0:d}, {0:t} Uhr</value>
+  </data>
+  <data name="Overview_NoBackup" xml:space="preserve">
+    <value>Letzte Sicherung: noch keine</value>
+  </data>
+  <data name="Welcome_Title.Text" xml:space="preserve">
+    <value>Finde überflüssige Anmeldeinformationen</value>
+  </data>
+  <data name="Welcome_Body.Text" xml:space="preserve">
+    <value>Die Analyse liest deine gespeicherten Einträge und begründet jeden Vorschlag. Gelöscht wird nichts, bevor du es bestätigst. Kennwörter werden nie angezeigt.</value>
+  </data>
+  <data name="Welcome_Analyze.Content" xml:space="preserve">
+    <value>Jetzt analysieren</value>
+  </data>
+  <data name="Welcome_Network.Text" xml:space="preserve">
+    <value>Zum Prüfen der Erreichbarkeit werden Servernamen im Netzwerk aufgelöst. Das lässt sich in den Einstellungen abschalten.</value>
+  </data>
+  <data name="Welcome_Settings.Content" xml:space="preserve">
+    <value>Zu den Einstellungen</value>
+  </data>
+  <data name="Running_Bar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Analyse läuft</value>
+  </data>
+  <data name="Running_Cancel.Content" xml:space="preserve">
+    <value>Analyse abbrechen</value>
+  </data>
+  <data name="Step_Reading" xml:space="preserve">
+    <value>Einträge lesen</value>
+  </data>
+  <data name="Step_Resolving" xml:space="preserve">
+    <value>Erreichbarkeit prüfen</value>
+  </data>
+  <data name="Step_Assessing" xml:space="preserve">
+    <value>Befunde bewerten</value>
+  </data>
+  <data name="StepDetail_Reading" xml:space="preserve">
+    <value>Der Anmeldespeicher wird nur gelesen.</value>
+  </data>
+  <data name="StepDetail_Found" xml:space="preserve">
+    <value>{0} Einträge gefunden</value>
+  </data>
+  <data name="StepDetail_Resolving" xml:space="preserve">
+    <value>Servernamen werden aufgelöst. Ohne VPN oder Netz kann das etwas dauern.</value>
+  </data>
+  <data name="StepDetail_Assessing" xml:space="preserve">
+    <value>Veraltet, Duplikat, verwaist, geschützt</value>
+  </data>
+  <data name="StepState_Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="StepState_Running" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="StepState_Open" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="Failed_Notice.Title" xml:space="preserve">
+    <value>Anmeldeinformationen nicht analysiert</value>
+  </data>
+  <data name="StoreEmpty_Notice.Title" xml:space="preserve">
+    <value>Keine gespeicherten Anmeldeinformationen</value>
+  </data>
+  <data name="StoreEmpty_Notice.Body" xml:space="preserve">
+    <value>Für dein Windows-Konto ist nichts hinterlegt.</value>
+  </data>
+  <data name="NothingToClean_Notice.Title" xml:space="preserve">
+    <value>Nichts zu bereinigen</value>
+  </data>
+  <data name="NothingToClean_Notice.Body" xml:space="preserve">
+    <value>Kein Eintrag wird zum Entfernen vorausgewählt. Hinweise kannst du trotzdem ansehen.</value>
+  </data>
+  <data name="NothingToClean_Show.Content" xml:space="preserve">
+    <value>Einträge ansehen</value>
+  </data>
+  <data name="Figure_Total.Text" xml:space="preserve">
+    <value>Einträge gesamt</value>
+  </data>
+  <data name="Figure_Suggestions.Text" xml:space="preserve">
+    <value>Bereinigungsvorschläge</value>
+  </data>
+  <data name="Figure_Clean.Text" xml:space="preserve">
+    <value>Unauffällig</value>
+  </data>
+  <data name="Figure_Protected.Text" xml:space="preserve">
+    <value>Geschützte Systemeinträge</value>
+  </data>
+  <data name="Overview_ByRule.Text" xml:space="preserve">
+    <value>Befunde nach Regel</value>
+  </data>
+  <data name="Overview_ByType.Text" xml:space="preserve">
+    <value>Einträge nach Typ</value>
+  </data>
+  <data name="Overview_Show.Content" xml:space="preserve">
+    <value>Ansehen</value>
+  </data>
+  <data name="Overview_Safe.Text" xml:space="preserve">
+    <value>Sicher bereinigen</value>
+  </data>
+  <data name="Overview_SafeBody.Text" xml:space="preserve">
+    <value>Vor dem Löschen legt das Programm eine verschlüsselte Sicherung an. Kennwörter werden zu keinem Zeitpunkt angezeigt.</value>
+  </data>
+  <data name="RuleHelp_Outdated" xml:space="preserve">
+    <value>Lange nicht geändert. Nur Hinweis, nicht vorausgewählt.</value>
+  </data>
+  <data name="RuleHelp_Unreachable" xml:space="preserve">
+    <value>Nur Hinweis, nicht vorausgewählt: Hostname wird nicht aufgelöst</value>
+  </data>
+  <data name="RuleHelp_Duplicate" xml:space="preserve">
+    <value>Mehrere Einträge zeigen auf dasselbe Ziel</value>
+  </data>
+  <data name="RuleHelp_Orphaned" xml:space="preserve">
+    <value>Die zugehörige Anwendung ist nicht mehr installiert</value>
+  </data>
+  <data name="Rule_Outdated" xml:space="preserve">
+    <value>Veraltet</value>
+  </data>
+  <data name="Rule_Unreachable" xml:space="preserve">
+    <value>Nicht erreichbar</value>
+  </data>
+  <data name="Rule_Duplicate" xml:space="preserve">
+    <value>Duplikat</value>
+  </data>
+  <data name="Rule_Orphaned" xml:space="preserve">
+    <value>Verwaist</value>
+  </data>
+  <data name="Badge_Protected" xml:space="preserve">
+    <value>Geschützt</value>
+  </data>
+  <data name="Badge_Clean" xml:space="preserve">
+    <value>Unauffällig</value>
+  </data>
+  <data name="TypeGroup_Generic" xml:space="preserve">
+    <value>Generische Anmeldeinformationen</value>
+  </data>
+  <data name="TypeGroup_Windows" xml:space="preserve">
+    <value>Windows-Anmeldeinformationen</value>
+  </data>
+  <data name="TypeGroup_Web" xml:space="preserve">
+    <value>Webanmeldeinformationen</value>
+  </data>
+  <data name="TypeGroup_Certificate" xml:space="preserve">
+    <value>Zertifikatbasiert</value>
+  </data>
+  <data name="Type_Generic" xml:space="preserve">
+    <value>Generisch</value>
+  </data>
+  <data name="Type_GenericCertificate" xml:space="preserve">
+    <value>Zertifikat</value>
+  </data>
+  <data name="Type_DomainPassword" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Type_DomainCertificate" xml:space="preserve">
+    <value>Zertifikat</value>
+  </data>
+  <data name="Type_DomainVisiblePassword" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Type_DomainExtended" xml:space="preserve">
+    <value>Windows (erweitert)</value>
+  </data>
+  <data name="Type_Web" xml:space="preserve">
+    <value>Web</value>
+  </data>
+  <data name="Column_Target" xml:space="preserve">
+    <value>Ziel</value>
+  </data>
+  <data name="Column_TargetAndUser" xml:space="preserve">
+    <value>Ziel und Benutzer</value>
+  </data>
+  <data name="Column_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Column_Changed" xml:space="preserve">
+    <value>Geändert</value>
+  </data>
+  <data name="Column_Finding" xml:space="preserve">
+    <value>Befund</value>
+  </data>
+  <data name="Column_Reason" xml:space="preserve">
+    <value>Begründung</value>
+  </data>
+  <data name="Column_Choice" xml:space="preserve">
+    <value>Wahl</value>
+  </data>
+  <data name="Column_Restore" xml:space="preserve">
+    <value>Wiederherstellung</value>
+  </data>
+  <data name="Column_Result" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Column_Note" xml:space="preserve">
+    <value>Hinweis</value>
+  </data>
+  <data name="Column_Scope" xml:space="preserve">
+    <value>Umfang der Sicherung</value>
+  </data>
+  <data name="Column_State" xml:space="preserve">
+    <value>Zustand</value>
+  </data>
+  <data name="Column_Time" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
+  <data name="Column_Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Column_TargetOrScope" xml:space="preserve">
+    <value>Ziel oder Umfang</value>
+  </data>
+  <data name="Column_Rule" xml:space="preserve">
+    <value>Regel</value>
+  </data>
+  <data name="Entry_NoUserName" xml:space="preserve">
+    <value>ohne Benutzername</value>
+  </data>
+  <data name="Entry_NoDate" xml:space="preserve">
+    <value>ohne Datum</value>
+  </data>
+  <data name="Entry_Select" xml:space="preserve">
+    <value>Auswählen: {0}</value>
+  </data>
+  <data name="Format_Date" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="Format_Time" xml:space="preserve">
+    <value>{0:d}, {0:T}</value>
+  </data>
+  <data name="Entries_Title.Text" xml:space="preserve">
+    <value>Einträge</value>
+  </data>
+  <data name="Entries_Intro.Text" xml:space="preserve">
+    <value>Duplikate und verwaiste Einträge sind vorausgewählt. Hinweise wie „Veraltet“ oder „Nicht erreichbar“ wählst du selbst. Entfernt wird erst nach deiner Bestätigung.</value>
+  </data>
+  <data name="Entries_Search.Header" xml:space="preserve">
+    <value>Ziel oder Benutzer suchen</value>
+  </data>
+  <data name="Entries_Search.PlaceholderText" xml:space="preserve">
+    <value>z. B. TERMSRV oder git</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Filter_Suggested" xml:space="preserve">
+    <value>Vorschläge</value>
+  </data>
+  <data name="Filter_Outdated" xml:space="preserve">
+    <value>Veraltet</value>
+  </data>
+  <data name="Filter_Unreachable" xml:space="preserve">
+    <value>Nicht erreichbar</value>
+  </data>
+  <data name="Filter_Duplicate" xml:space="preserve">
+    <value>Duplikat</value>
+  </data>
+  <data name="Filter_Orphaned" xml:space="preserve">
+    <value>Verwaist</value>
+  </data>
+  <data name="Filter_Protected" xml:space="preserve">
+    <value>Geschützt</value>
+  </data>
+  <data name="NoMatch_Notice.Title" xml:space="preserve">
+    <value>Kein Eintrag passt</value>
+  </data>
+  <data name="NoMatch_Notice.Body" xml:space="preserve">
+    <value>Zu Filter und Suche gibt es keinen Eintrag.</value>
+  </data>
+  <data name="NoMatch_Reset.Content" xml:space="preserve">
+    <value>Filter zurücksetzen</value>
+  </data>
+  <data name="NotAnalyzed_Notice.Title" xml:space="preserve">
+    <value>Noch keine Analyse</value>
+  </data>
+  <data name="NotAnalyzed_Notice.Body" xml:space="preserve">
+    <value>Starte die Analyse auf der Übersicht, dann erscheinen hier die Einträge.</value>
+  </data>
+  <data name="NotAnalyzed_Open.Content" xml:space="preserve">
+    <value>Zur Übersicht</value>
+  </data>
+  <data name="NotAnalyzed_Open2.Content" xml:space="preserve">
+    <value>Zur Übersicht</value>
+  </data>
+  <data name="Entries_OneSelected" xml:space="preserve">
+    <value>{0} Eintrag zum Entfernen ausgewählt</value>
+  </data>
+  <data name="Entries_ManySelected" xml:space="preserve">
+    <value>{0} Einträge zum Entfernen ausgewählt</value>
+  </data>
+  <data name="Entries_Shown" xml:space="preserve">
+    <value>{0} von {1} Einträgen sichtbar · geschützte Einträge sind gesperrt</value>
+  </data>
+  <data name="Entries_Clear.Content" xml:space="preserve">
+    <value>Auswahl aufheben</value>
+  </data>
+  <data name="Entries_SelectAll.Content" xml:space="preserve">
+    <value>Alle Vorschläge wählen</value>
+  </data>
+  <data name="Entries_Review.Content" xml:space="preserve">
+    <value>Bereinigung prüfen</value>
+  </data>
+  <data name="Reason_Outdated" xml:space="preserve">
+    <value>Seit dem {0:d} unverändert</value>
+  </data>
+  <data name="Reason_Unreachable" xml:space="preserve">
+    <value>Hinweis: Hostname wird nicht aufgelöst, etwa ohne VPN</value>
+  </data>
+  <data name="Reason_Duplicate" xml:space="preserve">
+    <value>Gleiches Ziel wie {0}</value>
+  </data>
+  <data name="Reason_DuplicateHint" xml:space="preserve">
+    <value>Hinweis: gleicher Server wie {0}</value>
+  </data>
+  <data name="Reason_Orphaned" xml:space="preserve">
+    <value>Zugehörige Anwendung nicht mehr installiert</value>
+  </data>
+  <data name="Reason_Kept" xml:space="preserve">
+    <value>Wird behalten, der neuere Eintrag</value>
+  </data>
+  <data name="Reason_Protected" xml:space="preserve">
+    <value>Systemeintrag oder eigene Ausnahme, gesperrt</value>
+  </data>
+  <data name="Reason_Clean" xml:space="preserve">
+    <value>Kein Befund</value>
+  </data>
+  <data name="Cleanup_Heading.Text" xml:space="preserve">
+    <value>Bereinigung</value>
+  </data>
+  <data name="Cleanup_Heading2.Text" xml:space="preserve">
+    <value>Bereinigung</value>
+  </data>
+  <data name="NothingSelected_Notice.Title" xml:space="preserve">
+    <value>Noch nichts ausgewählt</value>
+  </data>
+  <data name="NothingSelected_Notice.Body" xml:space="preserve">
+    <value>Wähle unter Einträge aus, was entfernt werden soll.</value>
+  </data>
+  <data name="NothingSelected_Open.Content" xml:space="preserve">
+    <value>Zu den Einträgen</value>
+  </data>
+  <data name="Cleanup_Step2.Text" xml:space="preserve">
+    <value>Schritt 2 von 3 · Auswahl → Prüfen → Ergebnis</value>
+  </data>
+  <data name="Cleanup_Step3.Text" xml:space="preserve">
+    <value>Schritt 3 von 3 · Auswahl → Prüfen → Ergebnis</value>
+  </data>
+  <data name="Cleanup_OneTitle" xml:space="preserve">
+    <value>{0} Eintrag entfernen?</value>
+  </data>
+  <data name="Cleanup_ManyTitle" xml:space="preserve">
+    <value>{0} Einträge entfernen?</value>
+  </data>
+  <data name="Cleanup_Intro.Text" xml:space="preserve">
+    <value>Bitte prüfe die Liste. Betroffene Programme fragen beim nächsten Verbinden erneut nach den Zugangsdaten.</value>
+  </data>
+  <data name="Cleanup_Backup.Content" xml:space="preserve">
+    <value>Vorher eine Sicherung anlegen (empfohlen)</value>
+  </data>
+  <data name="Cleanup_BackupHelp.Text" xml:space="preserve">
+    <value>Verschlüsselt und an dein Windows-Konto gebunden. Den Ablageort zeigen die Einstellungen.</value>
+  </data>
+  <data name="Cleanup_OneNoBackup" xml:space="preserve">
+    <value>Ohne Sicherung lässt sich der {0} Eintrag nicht zurückholen.</value>
+  </data>
+  <data name="Cleanup_ManyNoBackup" xml:space="preserve">
+    <value>Ohne Sicherung lässt sich keiner der {0} Einträge zurückholen.</value>
+  </data>
+  <data name="Cleanup_OnePartial" xml:space="preserve">
+    <value>{0} Eintrag ist nicht vollständig wiederherstellbar</value>
+  </data>
+  <data name="Cleanup_ManyPartial" xml:space="preserve">
+    <value>{0} Einträge sind nicht vollständig wiederherstellbar</value>
+  </data>
+  <data name="Cleanup_PartialBody.Text" xml:space="preserve">
+    <value>Windows gibt die Kennwörter von Windows-Anmeldeinformationen nicht heraus. Gesichert werden dort Ziel und Benutzername. Das Kennwort gibst du nach dem Wiederherstellen neu ein.</value>
+  </data>
+  <data name="Cleanup_Back.Content" xml:space="preserve">
+    <value>Zurück zur Auswahl</value>
+  </data>
+  <data name="Cleanup_OneRemove" xml:space="preserve">
+    <value>{0} Eintrag entfernen</value>
+  </data>
+  <data name="Cleanup_ManyRemove" xml:space="preserve">
+    <value>{0} Einträge entfernen</value>
+  </data>
+  <data name="Restorability_Full" xml:space="preserve">
+    <value>Vollständig wiederherstellbar</value>
+  </data>
+  <data name="Restorability_WithoutPassword" xml:space="preserve">
+    <value>Kennwort beim Wiederherstellen neu eingeben</value>
+  </data>
+  <data name="Restorability_Impossible" xml:space="preserve">
+    <value>Nicht wiederherstellbar</value>
+  </data>
+  <data name="Outcome_Removed" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="Outcome_Skipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Outcome_Failed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Result_Title" xml:space="preserve">
+    <value>Entfernt: {0} von {1}</value>
+  </data>
+  <data name="Result_AllRemoved" xml:space="preserve">
+    <value>Alle ausgewählten Einträge sind entfernt.</value>
+  </data>
+  <data name="Result_Unchanged" xml:space="preserve">
+    <value>Unverändert geblieben: {0}. Der Grund steht bei jedem Eintrag.</value>
+  </data>
+  <data name="Result_WithBackup" xml:space="preserve">
+    <value>Vor dem Löschen wurde gesichert. Alle Ergebnisse stehen im Protokoll.</value>
+  </data>
+  <data name="Result_WithoutBackup" xml:space="preserve">
+    <value>Es wurde keine Sicherung angelegt. Alle Ergebnisse stehen im Protokoll.</value>
+  </data>
+  <data name="Figure_Removed.Text" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="Figure_Skipped.Text" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Figure_Failed.Text" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Result_Log.Content" xml:space="preserve">
+    <value>Zum Protokoll</value>
+  </data>
+  <data name="Result_Backups.Content" xml:space="preserve">
+    <value>Zu den Sicherungen</value>
+  </data>
+  <data name="Result_Again.Content" xml:space="preserve">
+    <value>Zur Übersicht</value>
+  </data>
+  <data name="Aborted_Notice.Title" xml:space="preserve">
+    <value>Es wurde nichts gelöscht</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Der Eintrag ist nicht mehr vorhanden.</value>
+  </data>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Windows hat den Zugriff verweigert. Es wurde nichts verändert.</value>
+  </data>
+  <data name="Error_InvalidEntry" xml:space="preserve">
+    <value>Windows lehnt die Daten dieses Eintrags ab.</value>
+  </data>
+  <data name="Error_StoreUnavailable" xml:space="preserve">
+    <value>Der Anmeldespeicher ist nicht erreichbar.</value>
+  </data>
+  <data name="Error_StorageFailed" xml:space="preserve">
+    <value>Eine Datei der App ließ sich nicht lesen oder schreiben.</value>
+  </data>
+  <data name="Error_ProtectionFailed" xml:space="preserve">
+    <value>Die Verschlüsselung von Windows ist fehlgeschlagen.</value>
+  </data>
+  <data name="Error_BackupMismatch" xml:space="preserve">
+    <value>Die Sicherung ließ sich nicht korrekt zurücklesen.</value>
+  </data>
+  <data name="Error_ProtectedEntry" xml:space="preserve">
+    <value>Der Eintrag ist geschützt.</value>
+  </data>
+  <data name="Error_EntryChanged" xml:space="preserve">
+    <value>Seit der Analyse geändert. Analysiere erneut und prüfe den Eintrag.</value>
+  </data>
+  <data name="Error_FolderNotEmpty" xml:space="preserve">
+    <value>Der gewählte Ordner enthält schon Daten von CredentialCleaner. Es wurde nichts verschoben.</value>
+  </data>
+  <data name="Backups_Title.Text" xml:space="preserve">
+    <value>Sicherungen</value>
+  </data>
+  <data name="Backups_Intro.Text" xml:space="preserve">
+    <value>Jede Bereinigung legt eine Sicherung an. Daraus holst du einzelne Einträge zurück.</value>
+  </data>
+  <data name="Backups_Pick.Header" xml:space="preserve">
+    <value>Sicherung wählen</value>
+  </data>
+  <data name="Backups_Choice" xml:space="preserve">
+    <value>Sicherung vom {0:d}, {0:t} Uhr</value>
+  </data>
+  <data name="Backups_Heading" xml:space="preserve">
+    <value>Sicherung vom {0:d}, {0:t} Uhr</value>
+  </data>
+  <data name="Backups_Expiring" xml:space="preserve">
+    <value>Einträge: {0} · verschlüsselt, an dein Windows-Konto gebunden · wird am {1:d} automatisch gelöscht</value>
+  </data>
+  <data name="Backups_Lasting" xml:space="preserve">
+    <value>Einträge: {0} · verschlüsselt, an dein Windows-Konto gebunden · wird nicht automatisch gelöscht</value>
+  </data>
+  <data name="Backups_Delete.Content" xml:space="preserve">
+    <value>Sicherung löschen</value>
+  </data>
+  <data name="Scope_Full" xml:space="preserve">
+    <value>Vollständig, mit Kennwort</value>
+  </data>
+  <data name="Scope_WithoutPassword" xml:space="preserve">
+    <value>Ziel und Benutzername, ohne Kennwort</value>
+  </data>
+  <data name="Scope_Impossible" xml:space="preserve">
+    <value>Nicht wiederherstellbar</value>
+  </data>
+  <data name="State_Removed" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="State_Present" xml:space="preserve">
+    <value>Vorhanden</value>
+  </data>
+  <data name="State_Restored" xml:space="preserve">
+    <value>Wiederhergestellt</value>
+  </data>
+  <data name="RestoreStatus_Restored" xml:space="preserve">
+    <value>Wiederhergestellt</value>
+  </data>
+  <data name="RestoreStatus_RestoredWithoutPassword" xml:space="preserve">
+    <value>Zurück, ohne Kennwort</value>
+  </data>
+  <data name="RestoreStatus_NeedsDecision" xml:space="preserve">
+    <value>Schon vorhanden, nicht ersetzt</value>
+  </data>
+  <data name="RestoreStatus_Kept" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="RestoreStatus_NeedsPassword" xml:space="preserve">
+    <value>Kennwort fehlt, nicht ersetzt</value>
+  </data>
+  <data name="RestoreStatus_Failed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="NoBackup_Notice.Title" xml:space="preserve">
+    <value>Noch keine Sicherung</value>
+  </data>
+  <data name="NoBackup_Notice.Body" xml:space="preserve">
+    <value>Eine Sicherung entsteht vor einer Bereinigung. Nach Ablauf der Aufbewahrungsfrist wird sie automatisch gelöscht.</value>
+  </data>
+  <data name="Backups_Partial.Text" xml:space="preserve">
+    <value>Bei Windows-Anmeldeinformationen kommt nur der Eintrag zurück. Ohne neues Kennwort fragt Windows beim nächsten Verbinden danach.</value>
+  </data>
+  <data name="Backups_NoneSelected" xml:space="preserve">
+    <value>Kein Eintrag ausgewählt</value>
+  </data>
+  <data name="Backups_OneSelected" xml:space="preserve">
+    <value>{0} Eintrag ausgewählt</value>
+  </data>
+  <data name="Backups_ManySelected" xml:space="preserve">
+    <value>{0} Einträge ausgewählt</value>
+  </data>
+  <data name="Backups_Restore.Content" xml:space="preserve">
+    <value>Auswahl wiederherstellen</value>
+  </data>
+  <data name="DeleteBackup_Dialog.Title" xml:space="preserve">
+    <value>Sicherung löschen?</value>
+  </data>
+  <data name="DeleteBackup_Dialog.PrimaryButtonText" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="DeleteBackup_Dialog.CloseButtonText" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="DeleteBackup_Body.Text" xml:space="preserve">
+    <value>Die Einträge dieser Sicherung lassen sich danach nicht mehr wiederherstellen.</value>
+  </data>
+  <data name="Restore_Dialog.Title" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="Restore_Dialog.PrimaryButtonText" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="Restore_Dialog.CloseButtonText" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Restore_Intro.Text" xml:space="preserve">
+    <value>Entscheide je Eintrag. Was ersetzt wird, wird vorher gesichert.</value>
+  </data>
+  <data name="Restore_OneExists" xml:space="preserve">
+    <value>{0} Eintrag gibt es schon</value>
+  </data>
+  <data name="Restore_ManyExist" xml:space="preserve">
+    <value>{0} Einträge gibt es schon</value>
+  </data>
+  <data name="Restore_OneNew" xml:space="preserve">
+    <value>{0} Eintrag ist neu</value>
+  </data>
+  <data name="Restore_ManyNew" xml:space="preserve">
+    <value>{0} Einträge sind neu</value>
+  </data>
+  <data name="Restore_Detail" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Restore_WithPassword" xml:space="preserve">
+    <value>Gesichert mit Kennwort</value>
+  </data>
+  <data name="Restore_WithoutPassword" xml:space="preserve">
+    <value>Die Sicherung enthält kein Kennwort</value>
+  </data>
+  <data name="Restore_Keep.Content" xml:space="preserve">
+    <value>Vorhandenen behalten</value>
+  </data>
+  <data name="Restore_Replace.Content" xml:space="preserve">
+    <value>Durch die Sicherung ersetzen</value>
+  </data>
+  <data name="Restore_PasswordNeeded" xml:space="preserve">
+    <value>Neues Kennwort, zum Ersetzen nötig</value>
+  </data>
+  <data name="Restore_PasswordOptional" xml:space="preserve">
+    <value>Kennwort (optional, sonst fragt Windows beim nächsten Verbinden)</value>
+  </data>
+  <data name="Restore_Blocked" xml:space="preserve">
+    <value>Zum Ersetzen von {0} fehlt das Kennwort. Sonst ginge das vorhandene verloren.</value>
+  </data>
+  <data name="Audit_Title.Text" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Audit_Intro.Text" xml:space="preserve">
+    <value>Alles, was das Programm getan hat, neueste Aktion zuerst. Kennwörter stehen nie im Protokoll.</value>
+  </data>
+  <data name="Audit_Export.Content" xml:space="preserve">
+    <value>Als CSV exportieren</value>
+  </data>
+  <data name="AuditFilter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="AuditFilter_Removed" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="AuditFilter_Restored" xml:space="preserve">
+    <value>Wiederhergestellt</value>
+  </data>
+  <data name="AuditFilter_Backup" xml:space="preserve">
+    <value>Sicherung</value>
+  </data>
+  <data name="AuditFilter_Analysis" xml:space="preserve">
+    <value>Analyse</value>
+  </data>
+  <data name="Action_NotDeleted" xml:space="preserve">
+    <value>Nicht entfernt</value>
+  </data>
+  <data name="Action_Deleted" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="Action_Restored" xml:space="preserve">
+    <value>Wiederhergestellt</value>
+  </data>
+  <data name="Action_Skipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Action_BackedUp" xml:space="preserve">
+    <value>Sicherung angelegt</value>
+  </data>
+  <data name="Action_Analyzed" xml:space="preserve">
+    <value>Analyse</value>
+  </data>
+  <data name="Audit_Succeeded" xml:space="preserve">
+    <value>Erfolgreich</value>
+  </data>
+  <data name="Audit_Completed" xml:space="preserve">
+    <value>Abgeschlossen</value>
+  </data>
+  <data name="Audit_AllRules" xml:space="preserve">
+    <value>Alle Regeln</value>
+  </data>
+  <data name="Audit_SomeRules" xml:space="preserve">
+    <value>Ausgewählte Regeln</value>
+  </data>
+  <data name="Audit_AnalysisScope" xml:space="preserve">
+    <value>{0} Einträge geprüft, {1} Vorschläge, {2} Hinweise, {3} geschützt</value>
+  </data>
+  <data name="Audit_BackupScope" xml:space="preserve">
+    <value>Einträge: {0}, davon ohne Kennwort: {1}</value>
+  </data>
+  <data name="BackupReason_Cleanup" xml:space="preserve">
+    <value>Vor Bereinigung</value>
+  </data>
+  <data name="BackupReason_Replace" xml:space="preserve">
+    <value>Vor dem Ersetzen</value>
+  </data>
+  <data name="Audit_ExportName" xml:space="preserve">
+    <value>CredentialCleaner-Protokoll</value>
+  </data>
+  <data name="Audit_Exported" xml:space="preserve">
+    <value>Exportiert nach {0}</value>
+  </data>
+  <data name="Audit_Location" xml:space="preserve">
+    <value>Das Protokoll liegt lokal unter {0} und wird nach {1} Tagen gekürzt.</value>
+  </data>
+  <data name="Audit_LocationLasting" xml:space="preserve">
+    <value>Das Protokoll liegt lokal unter {0} und wird nicht gekürzt.</value>
+  </data>
+  <data name="NoLines_Notice.Title" xml:space="preserve">
+    <value>Noch keine Aktion</value>
+  </data>
+  <data name="NoLines_Notice.Body" xml:space="preserve">
+    <value>Hier steht, was analysiert, gesichert, entfernt, wiederhergestellt oder übersprungen wurde.</value>
+  </data>
+  <data name="Settings_Title.Text" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Settings_Intro.Text" xml:space="preserve">
+    <value>Änderungen an der Erkennung gelten ab der nächsten Analyse.</value>
+  </data>
+  <data name="Settings_Unreadable.Text" xml:space="preserve">
+    <value>Die Einstellungsdatei ist beschädigt. Sie wird nicht überschrieben.</value>
+  </data>
+  <data name="Settings_Detection.Text" xml:space="preserve">
+    <value>Erkennung</value>
+  </data>
+  <data name="Settings_Months.Header" xml:space="preserve">
+    <value>Als veraltet gilt ein Eintrag nach</value>
+  </data>
+  <data name="Months_6" xml:space="preserve">
+    <value>6 Monaten ohne Änderung</value>
+  </data>
+  <data name="Months_12" xml:space="preserve">
+    <value>12 Monaten ohne Änderung</value>
+  </data>
+  <data name="Months_24" xml:space="preserve">
+    <value>24 Monaten ohne Änderung</value>
+  </data>
+  <data name="Months_36" xml:space="preserve">
+    <value>36 Monaten ohne Änderung</value>
+  </data>
+  <data name="Months_Other" xml:space="preserve">
+    <value>{0} Monaten ohne Änderung</value>
+  </data>
+  <data name="Settings_Reachability.Content" xml:space="preserve">
+    <value>Erreichbarkeit der Ziele prüfen</value>
+  </data>
+  <data name="Settings_ReachabilityHelp.Text" xml:space="preserve">
+    <value>Löst Hostnamen im Netzwerk auf. Ohne diese Prüfung findet keine Netzwerkaktivität statt.</value>
+  </data>
+  <data name="Settings_Duplicates.Content" xml:space="preserve">
+    <value>Duplikate erkennen</value>
+  </data>
+  <data name="Settings_DuplicatesHelp.Text" xml:space="preserve">
+    <value>Vergleicht Namen und IP-Adressen. Der jüngste Eintrag bleibt.</value>
+  </data>
+  <data name="Settings_Orphaned.Content" xml:space="preserve">
+    <value>Verwaiste Einträge erkennen</value>
+  </data>
+  <data name="Settings_OrphanedHelp.Text" xml:space="preserve">
+    <value>Gleicht bekannte Programmpräfixe mit den installierten Programmen ab.</value>
+  </data>
+  <data name="Settings_Storage.Text" xml:space="preserve">
+    <value>Sicherung und Protokoll</value>
+  </data>
+  <data name="Settings_Preselect.Content" xml:space="preserve">
+    <value>Sicherung vor jeder Bereinigung vorauswählen</value>
+  </data>
+  <data name="Settings_PreselectHelp.Text" xml:space="preserve">
+    <value>Lässt sich im Bestätigungsschritt weiterhin abwählen.</value>
+  </data>
+  <data name="Settings_Days.Header" xml:space="preserve">
+    <value>Sicherungen und Protokoll aufbewahren für</value>
+  </data>
+  <data name="Days_30" xml:space="preserve">
+    <value>30 Tage</value>
+  </data>
+  <data name="Days_90" xml:space="preserve">
+    <value>90 Tage</value>
+  </data>
+  <data name="Days_365" xml:space="preserve">
+    <value>1 Jahr</value>
+  </data>
+  <data name="Days_0" xml:space="preserve">
+    <value>Unbegrenzt, bis ich sie lösche</value>
+  </data>
+  <data name="Days_Other" xml:space="preserve">
+    <value>{0} Tage</value>
+  </data>
+  <data name="Settings_Location.Text" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="Settings_Folder.Content" xml:space="preserve">
+    <value>Ordner ändern</value>
+  </data>
+  <data name="Settings_Appearance.Text" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="Settings_AppearanceHelp.Text" xml:space="preserve">
+    <value>Gilt sofort, ohne neue Analyse.</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="ThemeHelp_System" xml:space="preserve">
+    <value>Fjord oder Graphit nach Windows</value>
+  </data>
+  <data name="Theme_Fjord" xml:space="preserve">
+    <value>Fjord</value>
+  </data>
+  <data name="ThemeHelp_Fjord" xml:space="preserve">
+    <value>Hell und kühl</value>
+  </data>
+  <data name="Theme_Graphit" xml:space="preserve">
+    <value>Graphit</value>
+  </data>
+  <data name="ThemeHelp_Graphit" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="Theme_Sand" xml:space="preserve">
+    <value>Sand</value>
+  </data>
+  <data name="ThemeHelp_Sand" xml:space="preserve">
+    <value>Hell und warm</value>
+  </data>
+  <data name="Settings_Contrast.Text" xml:space="preserve">
+    <value>Ist in Windows ein Kontrastdesign aktiv, gelten dessen Farben.</value>
+  </data>
+  <data name="Settings_Exclusions.Text" xml:space="preserve">
+    <value>Ausnahmen</value>
+  </data>
+  <data name="Settings_ExclusionsHelp.Text" xml:space="preserve">
+    <value>Ziele, die nie zum Entfernen vorgeschlagen werden. Ein Stern steht für beliebige Zeichen.</value>
+  </data>
+  <data name="Settings_Pattern.Header" xml:space="preserve">
+    <value>Ziel oder Muster</value>
+  </data>
+  <data name="Settings_Pattern.PlaceholderText" xml:space="preserve">
+    <value>z. B. TERMSRV/*.firma.example</value>
+  </data>
+  <data name="Settings_Add.Content" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Settings_Remove.Content" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Settings_RemoveExclusion" xml:space="preserve">
+    <value>Ausnahme entfernen: {0}</value>
+  </data>
+  <data name="Settings_NoExclusions.Text" xml:space="preserve">
+    <value>Noch keine eigenen Ausnahmen.</value>
+  </data>
+  <data name="Settings_AlwaysProtected.Text" xml:space="preserve">
+    <value>Systemeinträge von Windows und dem Microsoft-Konto sind immer geschützt und stehen deshalb nicht in dieser Liste.</value>
+  </data>
+  <data name="About_Title.Text" xml:space="preserve">
+    <value>Über CredentialCleaner</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0} · MIT-Lizenz</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>Ausgelieferte Komponenten · {0}</value>
+  </data>
+  <data name="About_Intro.Text" xml:space="preserve">
+    <value>Credential Cleaner ist freie Software unter der MIT-Lizenz. Alles bleibt auf deinem Rechner, Kennwörter werden nie angezeigt. Segoe UI Variable und Segoe Fluent Icons gehören zu Windows und werden nicht mitgeliefert.</value>
+  </data>
+  <data name="About_Search.Header" xml:space="preserve">
+    <value>Komponente suchen</value>
+  </data>
+  <data name="About_NoMatch.Text" xml:space="preserve">
+    <value>Keine Komponente passt zur Suche.</value>
+  </data>
+  <data name="About_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ausgelieferte Komponenten</value>
   </data>
 </root>

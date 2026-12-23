@@ -13,7 +13,7 @@ internal sealed class Scenario
         var clock = new FixedClock();
         Store = new AuditedCredentialStore(new DatePreservingCredentialStore(Inner, Dates), Log, clock);
         Sealer = new BackupSealer(new ReversingProtector());
-        var writer = new BackupWriter(Store, Backups, Sealer, clock);
+        var writer = new BackupWriter(Store, Backups, Sealer, Log, clock);
         CleanUp = new CleanUpCredentials(Store, writer, Log, new FixedFacts(), clock);
         Restore = new RestoreCredentials(Store, Backups, writer, Sealer);
     }

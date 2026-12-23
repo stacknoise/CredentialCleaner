@@ -1,0 +1,91 @@
+<Page
+    x:Class="CredentialCleaner.App.Views.CleanupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CredentialCleaner.App.Controls"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels"
+    x:DefaultBindMode="OneWay">
+  <ScrollViewer>
+    <StackPanel Style="{StaticResource PageStyle}">
+      <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.IsEmpty}">
+        <TextBlock x:Uid="Cleanup_Heading" Style="{StaticResource PageTitleStyle}" />
+        <controls:Notice x:Uid="NothingSelected_Notice">
+          <controls:Notice.Actions>
+            <Button x:Uid="NothingSelected_Open" Style="{StaticResource PrimaryButtonStyle}"
+                    Click="{x:Bind ViewModel.BackToEntries}" />
+          </controls:Notice.Actions>
+        </controls:Notice>
+      </StackPanel>
+
+      <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.IsConfirming}">
+        <TextBlock x:Uid="Cleanup_Step2" Style="{StaticResource MutedTextStyle}" />
+        <TextBlock Style="{StaticResource PageTitleStyle}" Text="{x:Bind ViewModel.Words.Title}" />
+        <TextBlock x:Uid="Cleanup_Intro" Style="{StaticResource MutedTextStyle}" />
+        <controls:CredentialList Table="{x:Bind ViewModel.Table}" MaxHeight="360" />
+        <Border Style="{StaticResource CardStyle}">
+          <StackPanel Spacing="4">
+            <CheckBox x:Uid="Cleanup_Backup" IsChecked="{x:Bind ViewModel.CreateBackup, Mode=TwoWay}" />
+            <TextBlock x:Uid="Cleanup_BackupHelp" Style="{StaticResource MutedTextStyle}" FontSize="13" />
+            <controls:FindingBadge Kind="Unreachable" Text="{x:Bind ViewModel.Words.NoBackupWarning}"
+                                   Visibility="{x:Bind ViewModel.ShowNoBackupWarning}" />
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.Words.HasPartial}">
+          <StackPanel Spacing="4">
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{x:Bind ViewModel.Words.PartialTitle}" />
+            <TextBlock x:Uid="Cleanup_PartialBody" Style="{StaticResource MutedTextStyle}" />
+          </StackPanel>
+        </Border>
+        <ProgressBar IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsBusy}" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+          <Button x:Uid="Cleanup_Back" Style="{StaticResource SecondaryButtonStyle}" Click="{x:Bind ViewModel.BackToEntries}" />
+          <Button Style="{StaticResource PrimaryButtonStyle}" Content="{x:Bind ViewModel.Words.RemoveLabel}"
+                  Click="OnRemove" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.IsDone}">
+        <TextBlock x:Uid="Cleanup_Step3" Style="{StaticResource MutedTextStyle}" />
+        <TextBlock Style="{StaticResource PageTitleStyle}" Text="{x:Bind ViewModel.Summary.Title}"
+                   AutomationProperties.LiveSetting="Assertive" />
+        <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.Summary.Subtitle}" />
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <Border Style="{StaticResource CardStyle}" MinWidth="160">
+            <StackPanel>
+              <TextBlock x:Uid="Figure_Removed" Style="{StaticResource MutedTextStyle}" />
+              <TextBlock Style="{StaticResource FigureStyle}" Text="{x:Bind ViewModel.Summary.Removed}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardStyle}" MinWidth="160">
+            <StackPanel>
+              <TextBlock x:Uid="Figure_Skipped" Style="{StaticResource MutedTextStyle}" />
+              <TextBlock Style="{StaticResource FigureStyle}" Text="{x:Bind ViewModel.Summary.Skipped}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardStyle}" MinWidth="160">
+            <StackPanel>
+              <TextBlock x:Uid="Figure_Failed" Style="{StaticResource MutedTextStyle}" />
+              <TextBlock Style="{StaticResource FigureStyle}" Text="{x:Bind ViewModel.Summary.Failed}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <controls:CredentialList Table="{x:Bind ViewModel.Table}" MaxHeight="400" />
+        <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.Summary.BackupNote}" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+          <HyperlinkButton x:Uid="Result_Log" Click="{x:Bind ViewModel.OpenAuditLog}" />
+          <Button x:Uid="Result_Backups" Style="{StaticResource SecondaryButtonStyle}" Click="{x:Bind ViewModel.OpenBackups}" />
+          <Button x:Uid="Result_Again" Style="{StaticResource PrimaryButtonStyle}" Click="{x:Bind ViewModel.OpenOverview}" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.IsAborted}">
+        <TextBlock x:Uid="Cleanup_Heading2" Style="{StaticResource PageTitleStyle}" />
+        <controls:Notice x:Uid="Aborted_Notice" Body="{x:Bind ViewModel.Failure}">
+          <controls:Notice.Actions>
+            <Button x:Uid="Common_Retry2" Style="{StaticResource PrimaryButtonStyle}" Click="OnRemove" />
+          </controls:Notice.Actions>
+        </controls:Notice>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Page>

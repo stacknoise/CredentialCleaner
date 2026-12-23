@@ -13,7 +13,7 @@ public static class ProtectionPolicy
 
         // Erweiterte Einträge lehnt Windows beim Zurückschreiben ab, sie wären verloren.
         return entry.Id.Type is CredentialType.DomainExtended
-            || settings.ExcludedTargets.Contains(entry.Id.Target)
+            || settings.ExcludedTargets.Any(pattern => TargetPattern.Matches(pattern, entry.Id.Target))
             || knownTargets.ProtectedPrefixes.Any(prefix =>
                 entry.Id.Target.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
     }

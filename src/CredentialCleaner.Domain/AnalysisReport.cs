@@ -6,6 +6,9 @@ namespace CredentialCleaner.Domain;
 public sealed record AssessedEntry(CredentialEntry Entry, bool IsProtected, ImmutableArray<Finding> Findings)
 {
     public bool IsPreselected => Findings.Any(finding => finding.IsPreselected);
+
+    /// <summary>Befunde ohne Vorauswahl sind nur ein Hinweis.</summary>
+    public bool IsHint => !IsPreselected && !Findings.IsEmpty;
 }
 
 /// <summary>Ergebnis einer Analyse, ein Element je Eintrag.</summary>

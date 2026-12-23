@@ -8,13 +8,28 @@ public sealed class BackupWriter(
     ICredentialStore store,
     IBackupRepository backups,
     BackupSealer sealer,
+    IAuditLog log,
     TimeProvider clock)
 {
-    public Result<Guid> Write(ImmutableArray<CredentialId> entries) =>
+    public Result<Guid> Write(ImmutableArray<CredentialId> entries, BackupReason reason) =>
+        Note(Store(entries), entries, reason);
+
+    private Result<Guid> Store(ImmutableArray<CredentialId> entries) =>
         entries.Select(Seal)
             .Combine()
             .Map(sealedEntries => new Backup(Guid.NewGuid(), clock.GetUtcNow(), sealedEntries))
             .Then(backup => backups.Save(backup).Then(backups.Load).Then(read => Verify(backup, read)));
+
+    private Result<Guid> Note(Result<Guid> result, ImmutableArray<CredentialId> entries, BackupReason reason)
+    {
+        var summary = new BackupSummary(
+            entries.Length,
+            entries.Count(entry => entry.Type.Restorability() is Restorability.WithoutPassword),
+            reason);
+        log.Append(new AuditEntry(
+            clock.GetUtcNow(), AuditAction.BackedUp, null, [], result.FindError(), Backup: summary));
+        return result;
+    }
 
     private Result<BackupEntry> Seal(CredentialId id) =>
         store.Export(id).Then(credential =>

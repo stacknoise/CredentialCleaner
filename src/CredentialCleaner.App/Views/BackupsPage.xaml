@@ -1,0 +1,51 @@
+<Page
+    x:Class="CredentialCleaner.App.Views.BackupsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CredentialCleaner.App.Controls"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels"
+    x:DefaultBindMode="OneWay">
+  <Grid Padding="40,32" RowSpacing="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Spacing="4">
+      <TextBlock x:Uid="Backups_Title" Style="{StaticResource PageTitleStyle}" />
+      <TextBlock x:Uid="Backups_Intro" Style="{StaticResource MutedTextStyle}" />
+      <controls:FindingBadge Kind="Unreachable" Text="{x:Bind ViewModel.Failure}" Visibility="{x:Bind ViewModel.HasFailed}" />
+    </StackPanel>
+    <Border Grid.Row="1" Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.HasBackup}">
+      <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{x:Bind ViewModel.Words.Title}" />
+          <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.Words.Info}" />
+        </StackPanel>
+        <ComboBox x:Uid="Backups_Pick" Grid.Column="1" MinWidth="240" VerticalAlignment="Center"
+                  ItemsSource="{x:Bind ViewModel.Choices}"
+                  SelectedIndex="{x:Bind ViewModel.SelectedIndex, Mode=TwoWay}" />
+        <Button x:Uid="Backups_Delete" Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}" Click="OnDelete"
+                VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+    <controls:CredentialList Grid.Row="2" Table="{x:Bind ViewModel.Table}" Visibility="{x:Bind ViewModel.HasBackup}" />
+    <controls:Notice x:Uid="NoBackup_Notice" Grid.Row="2" VerticalAlignment="Top" Visibility="{x:Bind ViewModel.IsEmpty}" />
+    <StackPanel Grid.Row="3" Spacing="8" Visibility="{x:Bind ViewModel.HasBackup}">
+      <TextBlock x:Uid="Backups_Partial" Style="{StaticResource MutedTextStyle}"
+                 Visibility="{x:Bind ViewModel.Words.HasPartial}" />
+      <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+        <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind ViewModel.Words.Selection}"
+                   VerticalAlignment="Center" />
+        <Button x:Uid="Backups_Restore" Style="{StaticResource PrimaryButtonStyle}" Click="OnRestore"
+                IsEnabled="{x:Bind ViewModel.CanRestore}" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Page>

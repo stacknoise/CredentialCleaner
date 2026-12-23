@@ -28,6 +28,12 @@ public sealed record CleanerSettings
 
     public ThemeChoice Theme { get; init; }
 
+    /// <summary>Ob die Sicherung vor einer Bereinigung vorausgewählt ist.</summary>
+    public bool PreselectBackup { get; init; } = true;
+
+    /// <summary>Selbst gewählter Ordner für Sicherungen und Protokoll, sonst der Standardordner.</summary>
+    public string? DataFolder { get; init; }
+
     public ImmutableHashSet<RuleId> DisabledRules { get; init; } = [];
 
     /// <summary>Eigene Ausnahmen: Ziele, die nie vorgeschlagen werden. Groß- und Kleinschreibung zählt nicht.</summary>

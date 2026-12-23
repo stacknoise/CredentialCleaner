@@ -1,0 +1,34 @@
+<Page
+    x:Class="CredentialCleaner.App.Views.AuditLogPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CredentialCleaner.App.Controls"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels"
+    x:DefaultBindMode="OneWay">
+  <Grid Padding="40,32" RowSpacing="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid ColumnSpacing="16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Spacing="4">
+        <TextBlock x:Uid="Audit_Title" Style="{StaticResource PageTitleStyle}" />
+        <TextBlock x:Uid="Audit_Intro" Style="{StaticResource MutedTextStyle}" />
+        <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind ViewModel.Status}"
+                   Visibility="{x:Bind ViewModel.HasStatus}" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+      <Button x:Uid="Audit_Export" Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Click="OnExport"
+              VerticalAlignment="Bottom" IsEnabled="{x:Bind ViewModel.HasLines}" />
+    </Grid>
+    <controls:FilterBar Grid.Row="1" Options="{x:Bind ViewModel.Options}" Visibility="{x:Bind ViewModel.HasLines}" />
+    <controls:CredentialList Grid.Row="2" Table="{x:Bind ViewModel.Table}" Visibility="{x:Bind ViewModel.HasLines}" />
+    <controls:Notice x:Uid="NoLines_Notice" Grid.Row="2" VerticalAlignment="Top" Visibility="{x:Bind ViewModel.IsEmpty}" />
+    <TextBlock Grid.Row="3" Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.Footer}" FontSize="13" />
+  </Grid>
+</Page>

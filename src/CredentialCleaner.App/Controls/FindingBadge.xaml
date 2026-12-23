@@ -1,0 +1,8 @@
+<UserControl
+    x:Class="CredentialCleaner.App.Controls.FindingBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border x:Name="Chip" CornerRadius="10" Padding="10,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+    <TextBlock x:Name="Label" FontSize="13" FontWeight="SemiBold" TextWrapping="WrapWholeWords" />
+  </Border>
+</UserControl>

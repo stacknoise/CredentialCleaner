@@ -26,8 +26,9 @@ public sealed class CleanUpCredentialsTests
         Assert.Equal(_first.Id, Assert.Single(backup.Entries).Id);
         Assert.Null(Assert.Single(report.Outcomes).Error);
         Assert.Equal(_second.Id, Assert.Single(scenario.Entries()).Id);
-        var line = Assert.Single(scenario.Log.Lines);
-        Assert.Equal((AuditAction.Deleted, RuleId.Duplicate), (line.Action, Assert.Single(line.Rules)));
+        Assert.Equal([AuditAction.BackedUp, AuditAction.Deleted], scenario.Log.Lines.Select(line => line.Action));
+        Assert.Equal(new BackupSummary(report.Outcomes.Length, default, BackupReason.Cleanup), scenario.Log.Lines[default].Backup);
+        Assert.Equal(RuleId.Duplicate, Assert.Single(scenario.Log.Lines.Last().Rules));
     }
 
     [Fact]
@@ -95,7 +96,9 @@ public sealed class CleanUpCredentialsTests
 
         Assert.Equal([ErrorCode.AccessDenied, null], report.Outcomes.Select(outcome => outcome.Error));
         Assert.Equal(_first.Id, Assert.Single(scenario.Entries()).Id);
-        Assert.Equal([ErrorCode.AccessDenied, null], scenario.Log.Lines.Select(line => line.Error));
+        Assert.Equal(
+            [ErrorCode.AccessDenied, null],
+            scenario.Log.Lines.Where(line => line.Action is AuditAction.Deleted).Select(line => line.Error));
     }
 
     [Fact]

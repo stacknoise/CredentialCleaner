@@ -1,0 +1,70 @@
+<Page
+    x:Class="CredentialCleaner.App.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CredentialCleaner.App.Controls"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels"
+    x:DefaultBindMode="OneWay">
+  <Grid Padding="40,32" RowSpacing="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <StackPanel Spacing="4">
+      <TextBlock x:Uid="About_Title" Style="{StaticResource PageTitleStyle}" />
+      <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.Version}" />
+      <controls:FindingBadge Kind="Unreachable" Text="{x:Bind ViewModel.Failure}" Visibility="{x:Bind ViewModel.HasFailed}" />
+    </StackPanel>
+    <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+      <TextBlock x:Uid="About_Intro" Style="{StaticResource BodyTextStyle}" />
+    </Border>
+    <Grid Grid.Row="2" ColumnSpacing="20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="2*" />
+        <ColumnDefinition Width="3*" />
+      </Grid.ColumnDefinitions>
+      <Border Style="{StaticResource CardStyle}">
+        <Grid RowSpacing="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{x:Bind ViewModel.ComponentsTitle}" />
+          <TextBox x:Uid="About_Search" Grid.Row="1" BorderBrush="{ThemeResource InputBorderBrush}"
+                   Text="{x:Bind ViewModel.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock x:Uid="About_NoMatch" Grid.Row="2" Style="{StaticResource MutedTextStyle}"
+                     Visibility="{x:Bind ViewModel.HasNoMatch}" />
+          <ListView x:Name="Components" x:Uid="About_List" Grid.Row="3" ItemsSource="{x:Bind ViewModel.Items}"
+                    SelectionChanged="OnSelected">
+            <ListView.ItemTemplate>
+              <DataTemplate x:DataType="domain:ThirdPartyNotice" xmlns:domain="using:CredentialCleaner.Domain">
+                <StackPanel Padding="0,6">
+                  <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind Name}" FontWeight="SemiBold" />
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind Version}" FontSize="13" />
+                    <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind License}" FontSize="13" />
+                  </StackPanel>
+                </StackPanel>
+              </DataTemplate>
+            </ListView.ItemTemplate>
+          </ListView>
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+        <ScrollViewer>
+          <StackPanel Spacing="8">
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{x:Bind ViewModel.SelectedName}" />
+            <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.Meta}" />
+            <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.SelectedUrl}"
+                       IsTextSelectionEnabled="True" />
+            <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind ViewModel.Text}" FontSize="12"
+                       FontFamily="Consolas" IsTextSelectionEnabled="True" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </Grid>
+</Page>
