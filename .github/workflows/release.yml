@@ -3,6 +3,13 @@ name: Release
 on:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  # Probelauf: baut dasselbe ZIP als Artefakt, ohne Build-Nachweis und ohne Release.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version des Probelaufs (x.y.z)
+        required: true
+        default: 0.1.0
 
 permissions:
   contents: read
@@ -27,12 +34,25 @@ jobs:
           global-json-file: global.json
       - name: Quality gate
         run: bash tools/quality-gate.sh
-      - name: Package
+      - name: Require a change log entry
+        if: github.ref_type == 'tag'
+        run: grep --fixed-strings --line-regexp "## ${GITHUB_REF_NAME#v}" CHANGELOG.md
+      - name: Require packages without known vulnerabilities
+        env:
+          DOTNET_CLI_UI_LANGUAGE: en
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          report="$(dotnet list CredentialCleaner.slnx package --vulnerable --include-transitive)"
+          echo "$report"
+          ! grep --quiet "has the following vulnerable packages" <<< "$report"
+      - name: Package
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          version="${REQUESTED_VERSION:-${GITHUB_REF_NAME#v}}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           archive="CredentialCleaner-${version}.zip"
           dotnet publish src/CredentialCleaner.App --configuration Release -p:Version="$version" --output artifacts/publish
-          cp LICENSE THIRD-PARTY-NOTICES.md artifacts/publish/
+          cp LICENSE THIRD-PARTY-NOTICES.md docs/nutzungsbedingungen.txt artifacts/publish/
           (cd artifacts/publish && 7z a -tzip "../${archive}" .)
           checksum="$(sha256sum "artifacts/${archive}" | cut -d ' ' -f 1)"
           printf '%s\n\nSHA-256 von `%s`:\n\n```text\n%s\n```\n' "$(cat docs/installation.md)" "$archive" "$checksum" > artifacts/release-notes.md
@@ -48,6 +68,7 @@ jobs:
   publish:
     name: Attest and publish
     needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

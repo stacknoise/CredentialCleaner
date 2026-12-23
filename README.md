@@ -13,6 +13,32 @@ CredentialCleaner helps you tidy up. It shows you which saved logins you probabl
 - **Make a backup first.** If you remove something by mistake, you can bring it back. For some Windows logins you will have to type the password again, and the app tells you so beforehand.
 - **Leave important entries alone.** Logins that Windows itself needs are protected.
 
+## Installation
+
+There is no download yet. This is how it will work once the first version is out.
+
+1. Download `CredentialCleaner-x.y.z.zip` from the [releases page](https://github.com/stacknoise/CredentialCleaner/releases).
+2. Check the file. The app is not signed, so Windows cannot tell you who made it. Open PowerShell in your download folder and compare the result with the checksum in the release description:
+
+   ```powershell
+   Get-FileHash .\CredentialCleaner-x.y.z.zip -Algorithm SHA256
+   ```
+
+3. If you have the [GitHub CLI](https://cli.github.com/) and are signed in, you can also confirm that the file was built from this project:
+
+   ```powershell
+   gh attestation verify .\CredentialCleaner-x.y.z.zip --repo stacknoise/CredentialCleaner
+   ```
+
+4. Unpack the ZIP and open `CredentialCleaner.App.exe`. Windows shows "Windows protected your PC" the first time. Only if the check above was successful, choose "More info" and then "Run anyway".
+
+Good to know:
+
+- **Smart App Control:** if it is turned on in Windows 11, it blocks the app. We do not recommend turning it off.
+- **Virus scanners:** an unsigned tool that reads and deletes saved logins may be reported as suspicious. You can report a false alarm to your scanner's maker, for Microsoft Defender at <https://www.microsoft.com/wdsi/filesubmission>.
+- **Removing it:** delete the folder. Your settings, backups and log stay in your user profile until you delete them.
+- **Microsoft components:** the ZIP contains software from Microsoft with [its own terms](docs/nutzungsbedingungen.txt). By using the app you agree to them.
+
 ## Your passwords stay private
 
 - Passwords are never shown on screen.
@@ -21,7 +47,7 @@ CredentialCleaner helps you tidy up. It shows you which saved logins you probabl
 
 ## What you need
 
-A 64-bit PC with Windows 10 or Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself will be in German at first.
+A 64-bit PC with Windows 10 (version 22H2) or Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself will be in German at first.
 
 ## Questions and problems
 

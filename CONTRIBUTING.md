@@ -73,6 +73,12 @@ Die Befunde für einen echten Anmeldespeicher zeigt ein Entwicklungswerkzeug. Es
 dotnet run --project tools/CredentialCleaner.Inspect -- --read-store
 ```
 
+## Release
+
+1. Gate 4 prüfen und die [Testliste](docs/testliste.md) auf Windows 10 und 11 durchgehen. Das ZIP dafür baut ein Probelauf: Actions → Release → „Run workflow“.
+2. `Version` in `Directory.Build.props` setzen und in `CHANGELOG.md` eine Überschrift `## x.y.z` anlegen.
+3. Nach dem Merge den Tag `vx.y.z` auf `main` setzen. Der Workflow baut, erzeugt den Build-Nachweis und veröffentlicht.
+
 ## Testdaten
 
 Tests und Beispiele enthalten nur erfundene Daten.

@@ -7,4 +7,5 @@
 - Sichern, Löschen und Wiederherstellen: Vor dem Löschen entsteht eine verschlüsselte und zurückgelesene Sicherung; vorhandene Einträge werden beim Wiederherstellen nur auf Wunsch ersetzt
 - Protokoll und Einstellungen; Sicherungen und Protokolleinträge verfallen nach 90 Tagen, die Frist ist einstellbar
 - Oberfläche mit Übersicht, Einträgen, Bereinigung, Sicherungen, Protokoll, Einstellungen und „Über“ in den Themes Fjord, Graphit und Sand
+- Auslieferung: Anleitung zum Prüfen des Downloads, Nutzungsbedingungen für die Microsoft-Bestandteile, Probelauf des Release-Workflows und Testliste
 - Duplikate auch zwischen Servername und IP-Adresse, wenn beide gespeichert sind; das Protokoll hält auch Analysen und Sicherungen fest; der Datenordner lässt sich ändern; Ausnahmen dürfen einen Stern enthalten
