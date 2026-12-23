@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 
 readonly min_line_coverage=90
 readonly min_branch_coverage=80
+readonly min_view_model_coverage=70
+readonly view_models=CredentialCleaner.App.ViewModels.*
 readonly results=artifacts/tests
 
 rm -rf "$results"
@@ -15,7 +17,10 @@ dotnet format --verify-no-changes --no-restore
 dotnet test --configuration Release --no-build --settings coverlet.runsettings \
   --collect "XPlat Code Coverage" --results-directory "$results"
 dotnet reportgenerator "-reports:$results/**/coverage.cobertura.xml" -targetdir:artifacts/coverage \
-  "-reporttypes:TextSummary" \
+  "-reporttypes:TextSummary" "-classfilters:-$view_models" \
   "minimumCoverageThresholds:lineCoverage=$min_line_coverage" \
   "minimumCoverageThresholds:branchCoverage=$min_branch_coverage"
+dotnet reportgenerator "-reports:$results/**/coverage.cobertura.xml" -targetdir:artifacts/coverage-view-models \
+  "-reporttypes:TextSummary" "-classfilters:+$view_models" \
+  "minimumCoverageThresholds:lineCoverage=$min_view_model_coverage"
 dotnet run --project tools/CredentialCleaner.Notices --configuration Release --no-build -- --check

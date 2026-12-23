@@ -5,7 +5,9 @@
       <DataCollector friendlyName="XPlat Code Coverage">
         <Configuration>
           <Format>cobertura</Format>
-          <Include>[CredentialCleaner.Domain]*,[CredentialCleaner.Analysis]*,[CredentialCleaner.Application]*</Include>
+          <Include>[CredentialCleaner.Domain]*,[CredentialCleaner.Analysis]*,[CredentialCleaner.Application]*,[CredentialCleaner.App.Tests]CredentialCleaner.App.ViewModels.*</Include>
+          <!-- Die Seitenlogik wird in ihr Testprojekt hineinübersetzt, sonst zählte sie nicht. -->
+          <IncludeTestAssembly>true</IncludeTestAssembly>
           <!-- Von Werkzeugen erzeugter Code, etwa reguläre Ausdrücke, zählt nicht. -->
           <ExcludeByAttribute>GeneratedCodeAttribute</ExcludeByAttribute>
           <SkipAutoProps>true</SkipAutoProps>

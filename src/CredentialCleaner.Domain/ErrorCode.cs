@@ -12,4 +12,7 @@ public enum ErrorCode
     BackupMismatch,
     ProtectedEntry,
     EntryChanged,
+
+    /// <summary>Der gewählte Ordner enthält schon Daten.</summary>
+    FolderNotEmpty,
 }

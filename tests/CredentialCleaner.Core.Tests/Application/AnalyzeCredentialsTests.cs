@@ -68,8 +68,8 @@ public sealed class AnalyzeCredentialsTests
         CleanerSettings settings)
     {
         var facts = new FixedFacts();
-        var analyze = new AnalyzeCredentials(store, resolver, facts, facts, new FixedClock());
-        var result = await analyze.ExecuteAsync(settings, TestContext.Current.CancellationToken);
+        var analyze = new AnalyzeCredentials(store, resolver, facts, facts, new InMemoryAuditLog(), new FixedClock());
+        var result = await analyze.ExecuteAsync(settings, progress: null, TestContext.Current.CancellationToken);
         return result.Match(
             report => Describe([.. report.Entries.SelectMany(entry => entry.Findings).Select(f => f.Rule)]),
             error => error.ToString());

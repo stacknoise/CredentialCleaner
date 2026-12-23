@@ -57,7 +57,7 @@ public sealed class RestoreCredentials(
         var replaced = Replaced(request, backup, current);
         var safeguard = replaced.IsEmpty
             ? Result.Success(new SafeguardId(null))
-            : backupWriter.Write(replaced).Map(id => new SafeguardId(id));
+            : backupWriter.Write(replaced, BackupReason.Replace).Map(id => new SafeguardId(id));
         return safeguard.Map(saved => new RestoreReport(
             saved.Value,
             [.. request.Items.Select(item => Restore(item, backup, current))]));

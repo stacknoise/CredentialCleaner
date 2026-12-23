@@ -16,19 +16,27 @@ public sealed class DuplicateRule : ICleanupRule
     public IEnumerable<Finding> Evaluate(AnalysisContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
-        return context.Entries
-            .Where(entry => !string.IsNullOrWhiteSpace(entry.Id.UserName))
-            .Select(entry => (Entry: entry, Server: TargetParser.FindServer(entry.Id)))
-            .Where(candidate => candidate.Server is not null)
-            .GroupBy(candidate => (
-                candidate.Entry.Id.Type,
-                candidate.Server!.Host,
-                candidate.Server.Port,
-                User: candidate.Entry.Id.UserName.ToUpperInvariant()))
+        return Group(context)
             .Where(group => group.Count() > KeptEntries)
             .SelectMany(group => group.Any(candidate => candidate.Entry.LastWritten is null)
                 ? Hint(group.Select(candidate => candidate.Entry))
-                : Suggest(group.Select(candidate => (candidate.Entry, candidate.Server!.Service))));
+                : Suggest(group.Select(candidate => (candidate.Entry, candidate.Server.Service))));
+    }
+
+    private static IEnumerable<IEnumerable<(CredentialEntry Entry, ServerAddress Server)>> Group(AnalysisContext context)
+    {
+        var candidates = context.Entries
+            .Where(entry => !string.IsNullOrWhiteSpace(entry.Id.UserName))
+            .Select(entry => (Entry: entry, Server: TargetParser.FindServer(entry.Id)))
+            .Where(candidate => candidate.Server is not null)
+            .Select(candidate => (candidate.Entry, Server: candidate.Server!))
+            .ToList();
+        var aliases = new ServerAliases(candidates.Select(candidate => candidate.Server.Host), context.Addresses);
+        return candidates.GroupBy(candidate => (
+            candidate.Entry.Id.Type,
+            aliases.Resolve(candidate.Server.Host),
+            candidate.Server.Port,
+            User: candidate.Entry.Id.UserName.ToUpperInvariant()));
     }
 
     private IEnumerable<Finding> Hint(IEnumerable<CredentialEntry> group) =>

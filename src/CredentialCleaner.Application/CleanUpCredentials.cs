@@ -11,7 +11,7 @@ public sealed record CleanupRequest(
     bool CreateBackup = true);
 
 /// <summary>Ergebnis je Eintrag. Ohne <paramref name="Error"/> ist der Eintrag gelöscht.</summary>
-public sealed record CleanupOutcome(CredentialId Entry, ErrorCode? Error);
+public sealed record CleanupOutcome(CredentialId Entry, ErrorCode? Error, bool IsSkipped = false);
 
 public sealed record CleanupReport(Guid? BackupId, ImmutableArray<CleanupOutcome> Outcomes);
 
@@ -58,7 +58,7 @@ public sealed class CleanUpCredentials(
     /// <summary>Scheitert die Sicherung, bleibt der Speicher unverändert.</summary>
     private Result<BackupReference> Backup(CleanupRequest request, ImmutableArray<AssessedEntry> entries) =>
         request.CreateBackup && !entries.IsEmpty
-            ? backupWriter.Write([.. entries.Select(assessed => assessed.Entry.Id)])
+            ? backupWriter.Write([.. entries.Select(assessed => assessed.Entry.Id)], BackupReason.Cleanup)
                 .Map(id => new BackupReference(id))
             : Result.Success(new BackupReference(null));
 
@@ -69,7 +69,7 @@ public sealed class CleanUpCredentials(
         if (rejected is { } reason)
         {
             log.Append(new AuditEntry(clock.GetUtcNow(), AuditAction.Skipped, id, rules, reason));
-            return new CleanupOutcome(id, reason);
+            return new CleanupOutcome(id, reason, IsSkipped: true);
         }
 
         return new CleanupOutcome(id, store.Delete(new Removal(id, rules)).FindError());

@@ -22,12 +22,14 @@ internal sealed class FailingCredentialStore : ICredentialStore
 
 internal sealed class RecordingHostResolver(params string[] unresolved) : IHostResolver
 {
+    public const string Address = "192.0.2.10";
+
     public List<string> Asked { get; } = [];
 
-    public Task<bool> CanResolveAsync(string host, CancellationToken cancellationToken)
+    public Task<ImmutableArray<string>> ResolveAsync(string host, CancellationToken cancellationToken)
     {
         Asked.Add(host);
-        return Task.FromResult(!unresolved.Contains(host));
+        return Task.FromResult(unresolved.Contains(host) ? [] : ImmutableArray.Create(Address));
     }
 }
 

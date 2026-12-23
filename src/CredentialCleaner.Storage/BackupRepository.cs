@@ -5,9 +5,14 @@ using CredentialCleaner.Domain;
 namespace CredentialCleaner.Storage;
 
 /// <summary>Eine Datei je Sicherung.</summary>
-public sealed class BackupRepository(string dataFolder) : IBackupRepository
+public sealed class BackupRepository(DataFolder folder) : IBackupRepository
 {
-    private readonly string _folder = Path.Combine(dataFolder, StorageFileNames.BackupFolder);
+    public BackupRepository(string folder)
+        : this(new DataFolder(folder))
+    {
+    }
+
+    private string Backups => Path.Combine(folder.Location, StorageFileNames.BackupFolder);
 
     public Result<Guid> Save(Backup backup)
     {
@@ -20,8 +25,8 @@ public sealed class BackupRepository(string dataFolder) : IBackupRepository
 
     /// <summary>Eine beschädigte Datei fehlt in der Liste, bleibt aber liegen.</summary>
     public Result<ImmutableArray<Backup>> List() =>
-        FileGuard.Run(() => Directory.Exists(_folder)
-            ? Directory.GetFiles(_folder, StorageFileNames.BackupPattern)
+        FileGuard.Run(() => Directory.Exists(Backups)
+            ? Directory.GetFiles(Backups, StorageFileNames.BackupPattern)
                 .SelectMany(file => Read(file)
                     .Match(backup => ImmutableArray.Create(backup), _ => []))
                 .ToImmutableArray()
@@ -49,5 +54,5 @@ public sealed class BackupRepository(string dataFolder) : IBackupRepository
     private JsonFileStore<Backup> Open(Guid id) => new(PathOf(id));
 
     private string PathOf(Guid id) =>
-        Path.Combine(_folder, StorageFileNames.BackupPrefix + id + StorageFileNames.BackupExtension);
+        Path.Combine(Backups, StorageFileNames.BackupPrefix + id + StorageFileNames.BackupExtension);
 }

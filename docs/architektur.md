@@ -30,3 +30,17 @@ Gelöscht wird erst, wenn die Sicherung geschrieben, zurückgelesen und entschl�
 ## Themes
 
 Farbwerte stehen nur unter `src/CredentialCleaner.App/Themes`. Alle anderen Dateien verwenden die Schlüssel über `ThemeResource`. Tests prüfen das, die Vollständigkeit der drei Themes und einen Kontrast von mindestens 4,5:1.
+
+Die Steuerelemente von Windows bekommen ihre Farben über `Services/ControlBrushes.cs` von denselben Pinseln.
+
+## Oberfläche
+
+Die Logik der Seiten liegt unter `src/CredentialCleaner.App/ViewModels` und kennt WinUI nicht. `CredentialCleaner.App.Tests` übersetzt diese Dateien mit und prüft sie mit den echten Texten aus `Resources.resw`. Die Ansichten unter `Views` und `Controls` binden nur daran. Verknüpft wird alles in `Composition/CompositionRoot.cs`.
+
+## Beispieldaten
+
+Mit `-p:DemoData=true` ersetzt die App Anmeldespeicher, Namensauflösung und Programmliste durch erfundene Daten aus `Demo`; `Platform` wird dann nicht übersetzt. Ihre Dateien liegen unter `%ProgramData%\CredentialCleaner-Demo`. Bildschirmfotos und Vorführungen entstehen nur mit diesem Bau.
+
+```powershell
+dotnet run --project src/CredentialCleaner.App -p:DemoData=true
+```

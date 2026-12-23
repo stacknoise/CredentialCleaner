@@ -45,7 +45,8 @@ public sealed class HousekeepingTests
         var older = Save(DaysKept);
         var newer = Save(default);
 
-        var backups = Value(await new ListBackups(_backups).ExecuteAsync(CancellationToken.None));
+        var list = new ListBackups(_backups, new InMemoryCredentialStore(), _log);
+        var backups = Value(await list.ExecuteAsync(new CleanerSettings(), CancellationToken.None));
         var lines = Value(await new ReadAuditLog(_log).ExecuteAsync(CancellationToken.None));
         Value(await new DeleteBackup(_backups).ExecuteAsync(older.Id, CancellationToken.None));
 

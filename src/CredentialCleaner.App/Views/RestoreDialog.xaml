@@ -1,0 +1,42 @@
+<ContentDialog
+    x:Class="CredentialCleaner.App.Views.RestoreDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CredentialCleaner.App.Controls"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels"
+    x:Uid="Restore_Dialog"
+    Style="{StaticResource DefaultContentDialogStyle}" DefaultButton="Close"
+    x:DefaultBindMode="OneWay"
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.CanRestore}">
+  <ContentDialog.Resources>
+    <DataTemplate x:Key="Choice" x:DataType="vm:RestoreChoice">
+      <Border Style="{StaticResource CardStyle}" Padding="16,12" Margin="0,0,0,8">
+        <StackPanel Spacing="6">
+          <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind Title}" FontWeight="SemiBold" />
+          <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind Detail}" FontSize="13" />
+          <StackPanel Visibility="{x:Bind Exists}">
+            <RadioButton x:Uid="Restore_Keep" IsChecked="{x:Bind KeepExisting, Mode=TwoWay}" />
+            <RadioButton x:Uid="Restore_Replace" IsChecked="{x:Bind Replace, Mode=TwoWay}" />
+          </StackPanel>
+          <PasswordBox Header="{x:Bind PasswordLabel}" Visibility="{x:Bind AsksPassword, Mode=OneWay}"
+                       Password="{x:Bind Password, Mode=TwoWay}" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </ContentDialog.Resources>
+  <ScrollViewer>
+    <StackPanel Spacing="10" MinWidth="460">
+      <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.HasExisting}">
+        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{x:Bind ViewModel.ExistingTitle}" />
+        <TextBlock x:Uid="Restore_Intro" Style="{StaticResource MutedTextStyle}" />
+        <ItemsControl ItemsSource="{x:Bind ViewModel.Existing}" ItemTemplate="{StaticResource Choice}" IsTabStop="False" />
+      </StackPanel>
+      <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.HasMissing}">
+        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{x:Bind ViewModel.MissingTitle}" />
+        <ItemsControl ItemsSource="{x:Bind ViewModel.Missing}" ItemTemplate="{StaticResource Choice}" IsTabStop="False" />
+      </StackPanel>
+      <controls:FindingBadge Kind="Unreachable" Text="{x:Bind ViewModel.BlockedReason}"
+                             Visibility="{x:Bind ViewModel.IsBlocked}" />
+    </StackPanel>
+  </ScrollViewer>
+</ContentDialog>

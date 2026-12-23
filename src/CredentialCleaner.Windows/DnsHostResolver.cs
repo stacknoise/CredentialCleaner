@@ -1,27 +1,28 @@
+using System.Collections.Immutable;
 using System.Net;
 using System.Net.Sockets;
 using CredentialCleaner.Application;
 
 namespace CredentialCleaner.Windows;
 
-/// <summary>Prüft, ob sich ein Servername auflösen lässt.</summary>
+/// <summary>Löst Servernamen über Windows auf.</summary>
 public sealed class DnsHostResolver : IHostResolver
 {
-    public async Task<bool> CanResolveAsync(string host, CancellationToken cancellationToken)
+    public async Task<ImmutableArray<string>> ResolveAsync(string host, CancellationToken cancellationToken)
     {
         try
         {
-            await Dns.GetHostAddressesAsync(host, cancellationToken);
-            return true;
+            var addresses = await Dns.GetHostAddressesAsync(host, cancellationToken);
+            return [.. addresses.Select(address => address.ToString())];
         }
         catch (SocketException)
         {
-            return false;
+            return [];
         }
         catch (ArgumentException)
         {
             // Zu lange oder ungültige Namen lassen sich nicht auflösen.
-            return false;
+            return [];
         }
     }
 }

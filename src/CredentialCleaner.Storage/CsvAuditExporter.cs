@@ -35,12 +35,15 @@ public sealed class CsvAuditExporter : IAuditExporter
             {
                 entry.Time.ToString(TimeFormat, CultureInfo.InvariantCulture),
                 entry.Action.ToString(),
-                entry.Entry.Type.ToString(),
-                entry.Entry.Target,
-                entry.Entry.UserName,
+                entry.Entry?.Type.ToString() ?? string.Empty,
+                entry.Entry?.Target ?? Describe(entry),
+                entry.Entry?.UserName ?? string.Empty,
                 string.Join(RuleSeparator, entry.Rules),
                 entry.Error?.ToString() ?? string.Empty,
             }.Select(Field));
+
+    private static string Describe(AuditEntry entry) =>
+        entry.Analysis?.ToString() ?? entry.Backup?.ToString() ?? string.Empty;
 
     private static string Field(string value)
     {

@@ -2,11 +2,5 @@
     x:Class="CredentialCleaner.App.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <Grid Background="{ThemeResource PageBackgroundBrush}" RequestedTheme="Light">
-    <TextBlock
-        x:Uid="MainWindowPlaceholder"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-        Foreground="{ThemeResource TextBrush}" />
-  </Grid>
+  <Grid x:Name="Root" Background="{ThemeResource PageBackgroundBrush}" />
 </Window>

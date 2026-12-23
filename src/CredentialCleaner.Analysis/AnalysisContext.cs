@@ -10,4 +10,9 @@ public sealed record AnalysisContext(
     KnownTargets KnownTargets,
     DateTimeOffset Now,
     ImmutableHashSet<string> UnresolvedHosts,
-    ImmutableArray<string> InstalledPrograms);
+    ImmutableArray<string> InstalledPrograms)
+{
+    /// <summary>Adressen je aufgelöstem Servernamen.</summary>
+    public ImmutableDictionary<string, ImmutableArray<string>> Addresses { get; init; } =
+        ImmutableDictionary<string, ImmutableArray<string>>.Empty;
+}

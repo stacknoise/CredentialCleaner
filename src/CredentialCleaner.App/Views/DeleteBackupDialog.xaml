@@ -1,0 +1,11 @@
+<ContentDialog
+    x:Class="CredentialCleaner.App.Views.DeleteBackupDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CredentialCleaner.App.Controls"
+    xmlns:vm="using:CredentialCleaner.App.ViewModels"
+    x:Uid="DeleteBackup_Dialog"
+    Style="{StaticResource DefaultContentDialogStyle}" DefaultButton="Close"
+    x:DefaultBindMode="OneWay">
+  <TextBlock x:Uid="DeleteBackup_Body" Style="{StaticResource BodyTextStyle}" />
+</ContentDialog>
