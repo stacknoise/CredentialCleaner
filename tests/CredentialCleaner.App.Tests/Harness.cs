@@ -97,6 +97,9 @@ internal sealed class Harness : IDisposable
         return new SettingsViewModel(Session, actions, Texts);
     }
 
+    public TermsViewModel Terms(INoticeCatalog notices) =>
+        new(Session, new SaveSettings(new SettingsRepository(Folder)), new ListThirdPartyNotices(notices), Texts);
+
     public void Dispose() => _temporary.Dispose();
 
     private AnalyzeCredentials Analysis() =>

@@ -26,6 +26,8 @@ Genau nach dem Abschnitt „Installation“ der [README](../README.md).
 - [ ] Entpacken; das ZIP enthält `LICENSE`, `THIRD-PARTY-NOTICES.md` und `nutzungsbedingungen.txt`
 - [ ] SmartScreen meldet sich wie beschrieben, „Weitere Informationen“ → „Trotzdem ausführen“ startet die App
 - [ ] Die App startet ohne Nachfrage nach Administratorrechten und ohne fehlende Laufzeit
+- [ ] Beim ersten Start erscheinen die Nutzungsbedingungen; „Beenden“ und Esc schließen die App, beim nächsten Start wird wieder gefragt
+- [ ] Nach „Zustimmen“ wird auch nach einem Neustart nicht mehr gefragt
 
 ## Funktionen
 

@@ -61,8 +61,7 @@
             <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.Meta}" />
             <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind ViewModel.SelectedUrl}"
                        IsTextSelectionEnabled="True" />
-            <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind ViewModel.Text}" FontSize="12"
-                       FontFamily="Consolas" IsTextSelectionEnabled="True" />
+            <TextBlock Style="{StaticResource LicenseTextStyle}" Text="{x:Bind ViewModel.Text}" />
           </StackPanel>
         </ScrollViewer>
       </Border>

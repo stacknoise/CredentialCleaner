@@ -37,7 +37,7 @@ Good to know:
 - **Smart App Control:** if it is turned on in Windows 11, it blocks the app. We do not recommend turning it off.
 - **Virus scanners:** an unsigned tool that reads and deletes saved logins may be reported as suspicious. You can report a false alarm to your scanner's maker, for Microsoft Defender at <https://www.microsoft.com/wdsi/filesubmission>.
 - **Removing it:** delete the folder you unpacked. Settings, backups and log are kept separately, by default in `%LOCALAPPDATA%\CredentialCleaner`, and you can delete them there. While you use the app, it removes backups and log entries older than 90 days; you can change that period.
-- **Microsoft components:** the ZIP contains software from Microsoft with [its own terms](docs/nutzungsbedingungen.txt). By using the app you agree to them.
+- **Microsoft components:** the ZIP contains software from Microsoft with [its own terms](docs/nutzungsbedingungen.txt). The app asks you to agree to them when you start it for the first time.
 
 ## Your passwords stay private
 
@@ -48,6 +48,8 @@ Good to know:
 ## What you need
 
 A 64-bit PC with Windows 10 (version 22H2) or Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself will be in German at first.
+
+About Windows 10: we test the app on version 22H2, but Microsoft [does not officially support](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md) the technology it is built on (.NET 11) on that version. Microsoft has also ended regular support for Windows 10 itself.
 
 ## Questions and problems
 

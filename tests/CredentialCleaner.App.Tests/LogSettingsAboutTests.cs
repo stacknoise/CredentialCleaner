@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using CredentialCleaner.App.ViewModels;
 using CredentialCleaner.Application;
 using CredentialCleaner.Domain;
+using CredentialCleaner.Storage;
 
 namespace CredentialCleaner.App.Tests;
 
@@ -14,6 +15,8 @@ public sealed class LogSettingsAboutTests
     private const string Version = "1.2.3";
     private const string Component = "Sample Component";
     private const string License = "MIT";
+    private const string MicrosoftLicense = "Microsoft-Sample";
+    private const string MicrosoftText = "Sample terms";
 
     [Fact]
     public async Task The_log_can_be_filtered_and_exported()
@@ -121,10 +124,36 @@ public sealed class LogSettingsAboutTests
         Assert.True(page.HasNoMatch);
     }
 
+    [Fact]
+    public async Task Accepting_the_terms_is_remembered()
+    {
+        using var harness = new Harness();
+        var terms = harness.Terms(new MicrosoftNotices());
+        Assert.True(terms.IsRequired);
+
+        await terms.LoadAsync();
+        await terms.AcceptAsync();
+
+        Assert.False(terms.IsRequired);
+        Assert.Equal(MicrosoftText, terms.LicenseTexts);
+        Assert.True(new SettingsRepository(harness.Folder).Load().Match(value => value.TermsAccepted, _ => false));
+    }
+
     private sealed class OneNotice : INoticeCatalog
     {
         public Result<ImmutableArray<ThirdPartyNotice>> Load() =>
             Result.Success<ImmutableArray<ThirdPartyNotice>>(
                 [new(Component, Version, License, Copyright: null, Url: null, License, NoticeText: null)]);
+    }
+
+    /// <summary>Zwei Komponenten mit demselben Text von Microsoft und eine andere.</summary>
+    private sealed class MicrosoftNotices : INoticeCatalog
+    {
+        public Result<ImmutableArray<ThirdPartyNotice>> Load() =>
+            Result.Success<ImmutableArray<ThirdPartyNotice>>(
+                [Notice(MicrosoftLicense, MicrosoftText), Notice(License, License), Notice(MicrosoftLicense, MicrosoftText)]);
+
+        private static ThirdPartyNotice Notice(string license, string text) =>
+            new(Component, Version, license, Copyright: null, Url: null, text, NoticeText: null);
     }
 }

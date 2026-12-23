@@ -927,4 +927,19 @@
   <data name="About_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Ausgelieferte Komponenten</value>
   </data>
+  <data name="Terms_Dialog.Title" xml:space="preserve">
+    <value>Nutzungsbedingungen</value>
+  </data>
+  <data name="Terms_Dialog.PrimaryButtonText" xml:space="preserve">
+    <value>Zustimmen</value>
+  </data>
+  <data name="Terms_Dialog.CloseButtonText" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="Terms_Body.Text" xml:space="preserve">
+    <value>CredentialCleaner selbst ist freie Software unter der MIT-Lizenz. Die App enthält außerdem Bestandteile von Microsoft (Windows App SDK und Windows SDK), für die die Lizenzbedingungen von Microsoft gelten. Mit „Zustimmen“ nimmst du diese Bedingungen an. Ohne Zustimmung wird die App beendet.</value>
+  </data>
+  <data name="Terms_Wording.Text" xml:space="preserve">
+    <value>Die Bedingungen von Microsoft im Wortlaut:</value>
+  </data>
 </root>
