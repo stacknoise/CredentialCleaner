@@ -8,8 +8,19 @@ internal sealed class JsonList<T>(string path)
 {
     private readonly JsonFileStore<List<T>> _file = new(path);
 
+    /// <summary>Analyse, Bereinigung und das Löschen beim Start schreiben nebeneinander in dieselben Listen.</summary>
+    private static readonly Lock Writing = new();
+
     public Result<ImmutableArray<T>> Read() => _file.ReadOr([]).Map(items => items.ToImmutableArray());
 
     public Result<ImmutableArray<T>> Update(Func<ImmutableArray<T>, IEnumerable<T>> change) =>
-        Read().Then(items => _file.Write([.. change(items)]).Map(saved => saved.ToImmutableArray()));
+        Locked(() => Read().Then(items => _file.Write([.. change(items)]).Map(saved => saved.ToImmutableArray())));
+
+    private static Result<ImmutableArray<T>> Locked(Func<Result<ImmutableArray<T>>> update)
+    {
+        lock (Writing)
+        {
+            return update();
+        }
+    }
 }

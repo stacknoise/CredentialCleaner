@@ -40,6 +40,28 @@ public sealed class AliasAndPatternTests
             Entry(Name, CredentialType.DomainPassword),
             Entry(OtherName, CredentialType.DomainPassword))));
 
+    [Fact]
+    public void Names_sharing_a_stored_address_stay_separate_too() =>
+        Assert.Empty(_rule.Evaluate(Resolved(
+            Entry(Name, CredentialType.DomainPassword, lastWritten: Old),
+            Entry(OtherName, CredentialType.DomainPassword),
+            Entry(Address, CredentialType.DomainPassword, userName: OtherName))));
+
+    [Theory]
+    [InlineData("0.0.0.0")]
+    [InlineData("127.0.0.1")]
+    public void A_blocked_name_is_not_the_stored_address(string address)
+    {
+        var context = Context(
+            Entry(Name, CredentialType.DomainPassword, lastWritten: Old),
+            Entry(address, CredentialType.DomainPassword, lastWritten: Recent)) with
+        {
+            Addresses = new Dictionary<string, ImmutableArray<string>> { [Name] = [address] }.ToImmutableDictionary(),
+        };
+
+        Assert.Empty(_rule.Evaluate(context));
+    }
+
     [Theory]
     [InlineData("TERMSRV/*.example.test", "TERMSRV/files.example.test", true)]
     [InlineData("termsrv/FILES", "TERMSRV/files", true)]

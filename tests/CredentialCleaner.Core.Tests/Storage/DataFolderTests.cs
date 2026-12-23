@@ -10,6 +10,7 @@ public sealed class DataFolderTests : IDisposable
     private const string Target = "files.example.test";
     private const string Old = "old";
     private const string New = "new";
+    private const string AllFiles = "*";
 
     private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory();
 
@@ -49,6 +50,23 @@ public sealed class DataFolderTests : IDisposable
         Fill(new DataFolder(Folder(New)));
 
         Assert.Equal(ErrorCode.FolderNotEmpty, data.CopyTo(Folder(New)).FindError());
+    }
+
+    [Fact]
+    public void An_old_file_that_cannot_be_deleted_does_not_undo_the_move()
+    {
+        var data = new DataFolder(Folder(Old));
+        Fill(data);
+        Value(data.CopyTo(Folder(New)));
+        using var held = File.Open(
+            Directory.EnumerateFiles(Folder(Old), AllFiles, SearchOption.AllDirectories).First(),
+            FileMode.Open,
+            FileAccess.Read,
+            FileShare.Read);
+
+        Value(data.MoveTo(Folder(New)));
+
+        Assert.Equal(Folder(New), data.Location);
     }
 
     [Fact]

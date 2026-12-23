@@ -74,14 +74,16 @@ public sealed partial class RestoreViewModel : ObservableObject
             .Select(entry => new RestoreChoice(entry.Id, entry.State is not BackedUpState.Removed, texts))
             .ToList();
         Choices = choices;
+        Existing = [.. choices.Where(choice => choice.Exists)];
+        Missing = [.. choices.Where(choice => !choice.Exists)];
         choices.ForEach(choice => choice.PropertyChanged += OnChoiceChanged);
     }
 
     public IList<RestoreChoice> Choices { get; }
 
-    public IList<RestoreChoice> Existing => [.. Choices.Where(choice => choice.Exists)];
+    public IList<RestoreChoice> Existing { get; }
 
-    public IList<RestoreChoice> Missing => [.. Choices.Where(choice => !choice.Exists)];
+    public IList<RestoreChoice> Missing { get; }
 
     /// <summary>Ohne Rückfrage geht es nur, wenn nichts ersetzt und kein Kennwort gebraucht wird.</summary>
     public bool NeedsDialog => Choices.Any(choice => choice.Exists || choice.LacksPassword);
@@ -102,5 +104,11 @@ public sealed partial class RestoreViewModel : ObservableObject
         ? _texts.Format(Blocked, blocked.Title)
         : string.Empty;
 
-    private void OnChoiceChanged(object? sender, PropertyChangedEventArgs e) => OnPropertyChanged(string.Empty);
+    /// <summary>Nur die Prüfung melden: Neue Listen würden beim Tippen das Kennwortfeld ersetzen.</summary>
+    private void OnChoiceChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(CanRestore));
+        OnPropertyChanged(nameof(IsBlocked));
+        OnPropertyChanged(nameof(BlockedReason));
+    }
 }

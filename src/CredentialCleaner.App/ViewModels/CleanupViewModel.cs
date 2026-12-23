@@ -73,7 +73,7 @@ public sealed partial class CleanupViewModel : ObservableObject
         IsBusy = true;
         var request = _session.Settings.Map(settings => new CleanupRequest(Selection, settings, CreateBackup));
         var result = await request.Match(
-            value => Task.Run(() => _cleanUp.ExecuteAsync(value, CancellationToken.None)),
+            value => _session.ExclusiveAsync(() => _cleanUp.ExecuteAsync(value, CancellationToken.None)),
             error => Task.FromResult(Result.Failure<CleanupReport>(error)));
         result.Match(Finish, Abort);
         IsBusy = false;

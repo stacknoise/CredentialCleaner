@@ -100,7 +100,7 @@ public sealed partial class SettingsViewModel(
     {
         if (CanEdit && await actions.Dialogs.PickFolderAsync() is { } folder)
         {
-            var result = await Task.Run(() => actions.Move.ExecuteAsync(folder, CancellationToken.None));
+            var result = await session.ExclusiveAsync(() => actions.Move.ExecuteAsync(folder, CancellationToken.None));
             Apply(result);
         }
     }

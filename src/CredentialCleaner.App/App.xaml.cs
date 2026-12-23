@@ -31,7 +31,7 @@ public sealed partial class App : Microsoft.UI.Xaml.Application
     {
         var purge = root.CreatePurge();
         await root.Session.Settings.Match(
-            settings => Task.Run(() => purge.ExecuteAsync(settings, CancellationToken.None)),
+            settings => root.Session.ExclusiveAsync(() => purge.ExecuteAsync(settings, CancellationToken.None)),
             _ => Task.FromResult(Domain.Result.Success(new Application.PurgeReport(default, default))));
     }
 

@@ -75,7 +75,7 @@ public sealed partial class OverviewViewModel(
         runner.Changed += OnRunnerChanged;
         Refresh();
         var list = await session.Settings.Match(
-            settings => backups.ExecuteAsync(settings, CancellationToken.None),
+            settings => Task.Run(() => backups.ExecuteAsync(settings, CancellationToken.None)),
             error => Task.FromResult(Result.Failure<System.Collections.Immutable.ImmutableArray<BackupOverview>>(error)));
         BackupNote = list.Match(
             found => found.IsEmpty

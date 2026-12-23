@@ -26,9 +26,7 @@ public sealed class AnalysisRunner(Session session, AnalyzeCredentials analyze, 
     private async Task RunAsync(CleanerSettings settings)
     {
         using var source = new CancellationTokenSource();
-        _running = source;
-        Progress = new AnalysisProgress(AnalysisStage.Reading, default);
-        Finish(error: null);
+        Begin(source);
         var progress = new Progress<AnalysisProgress>(Report);
         try
         {
@@ -37,6 +35,26 @@ public sealed class AnalysisRunner(Session session, AnalyzeCredentials analyze, 
             result.Match(Show, error => Finish(error));
         }
         catch (OperationCanceledException)
+        {
+            // Abgebrochen: aufgeräumt wird unten.
+        }
+        finally
+        {
+            Release();
+        }
+    }
+
+    private void Begin(CancellationTokenSource source)
+    {
+        _running = source;
+        Progress = new AnalysisProgress(AnalysisStage.Reading, default);
+        Finish(error: null);
+    }
+
+    /// <summary>Auch nach einem unerwarteten Fehler gilt die Analyse nicht mehr als laufend.</summary>
+    private void Release()
+    {
+        if (IsRunning)
         {
             _running = null;
             Finish(error: null);

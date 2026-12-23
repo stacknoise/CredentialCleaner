@@ -9,6 +9,8 @@ public sealed class CleanupAndBackupTests
 {
     private const string NewPassword = "fresh";
     private const string Secret = "S3cret-Value";
+    private const int Unselected = -1;
+    private const int TwoBackups = 2;
     private const string AllFiles = "*";
 
     [Fact]
@@ -102,6 +104,51 @@ public sealed class CleanupAndBackupTests
         Assert.NotEmpty(existing.ExistingTitle);
         Assert.NotEmpty(existing.Existing[default].Detail);
         Assert.NotEmpty(existing.Existing[default].PasswordLabel);
+    }
+
+    [Fact]
+    public async Task After_replacing_the_same_backup_stays_selected()
+    {
+        using var harness = await Cleaned();
+        harness.Inner.Write(new StoredCredential(Harness.OldServer, new CredentialSecrets()));
+        var page = harness.BackupPage();
+        await page.LoadAsync();
+        var original = page.Current!.Id;
+
+        await page.RestoreAsync(Replacing(page));
+        page.SelectedIndex = Unselected;
+
+        Assert.Equal(original, page.Current!.Id);
+        Assert.Equal(TwoBackups, page.Choices.Count);
+    }
+
+    [Fact]
+    public async Task Typing_a_password_keeps_the_fields_of_the_dialog()
+    {
+        using var harness = await Cleaned();
+        harness.Inner.Write(new StoredCredential(Harness.OldServer, new CredentialSecrets()));
+        var page = harness.BackupPage();
+        await page.LoadAsync();
+        var choices = page.Prepare();
+        Assert.False(choices.NeedsDialog);
+        choices = Replacing(page);
+        var listed = choices.Existing;
+        var changed = new List<string?>();
+        choices.PropertyChanged += (_, args) => changed.Add(args.PropertyName);
+
+        choices.Existing[default].Password = NewPassword;
+
+        Assert.DoesNotContain(string.Empty, changed);
+        Assert.Same(listed, choices.Existing);
+    }
+
+    private static RestoreViewModel Replacing(BackupsViewModel page)
+    {
+        page.Table.Rows.Single(row => row.Id == Harness.OldServer.Id).IsSelected = true;
+        var choices = page.Prepare();
+        choices.Existing[default].Replace = true;
+        choices.Existing[default].Password = NewPassword;
+        return choices;
     }
 
     [Fact]

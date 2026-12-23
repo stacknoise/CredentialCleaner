@@ -17,9 +17,21 @@ public sealed partial class BackupsViewModel(
 
     private ImmutableArray<BackupOverview> _backups = [];
     private Dictionary<CredentialId, RestoreOutcome> _outcomes = [];
+    private int _index;
 
-    [ObservableProperty]
-    public partial int SelectedIndex { get; set; }
+    /// <summary>Die Auswahlliste schreibt beim Neufüllen -1 zurück. Das ist keine Wahl.</summary>
+    public int SelectedIndex
+    {
+        get => _index;
+        set
+        {
+            if (value >= default(int) && SetProperty(ref _index, value))
+            {
+                _outcomes = [];
+                Refresh();
+            }
+        }
+    }
 
     public IList<string> Choices { get; private set; } = [];
 
@@ -48,11 +60,19 @@ public sealed partial class BackupsViewModel(
             settings => Task.Run(() => list.ExecuteAsync(settings, CancellationToken.None)),
             error => Task.FromResult(Result.Failure<ImmutableArray<BackupOverview>>(error)));
         Failure = result.Match(_ => Failure, ErrorText);
-        _backups = result.Match(found => found, _ => []);
+        Take(result.Match(found => found, _ => []));
         IsEmpty = result.IsSuccess && _backups.IsEmpty;
-        Choices = [.. _backups.Select(backup => texts.Format(ChoiceLabel, backup.Created.LocalDateTime))];
-        SelectedIndex = Math.Clamp(SelectedIndex, default, Math.Max(default, _backups.Length - LastOffset));
         Refresh();
+    }
+
+    /// <summary>Gewählt bleibt dieselbe Sicherung, auch wenn eine neuere davor einsortiert wird.</summary>
+    private void Take(ImmutableArray<BackupOverview> found)
+    {
+        var chosen = Current?.Id;
+        _backups = found;
+        Choices = [.. found.Select(backup => texts.Format(ChoiceLabel, backup.Created.LocalDateTime))];
+        var kept = found.TakeWhile(backup => backup.Id != chosen).Count();
+        _index = kept < found.Length ? kept : default;
     }
 
     public RestoreViewModel Prepare()
@@ -70,7 +90,7 @@ public sealed partial class BackupsViewModel(
         }
 
         var request = new RestoreRequest(backup.Id, [.. choices.Choices.Select(choice => choice.ToItem())]);
-        var result = await Task.Run(() => restore.ExecuteAsync(request, CancellationToken.None));
+        var result = await session.ExclusiveAsync(() => restore.ExecuteAsync(request, CancellationToken.None));
         Failure = result.Match(_ => string.Empty, ErrorText);
         _outcomes = result.Match(report => report.Outcomes.ToDictionary(outcome => outcome.Entry), _ => []);
         await LoadAsync();
@@ -80,20 +100,12 @@ public sealed partial class BackupsViewModel(
     {
         if (Current is { } backup)
         {
-            var result = await delete.ExecuteAsync(backup.Id, CancellationToken.None);
+            var result = await session.ExclusiveAsync(() => delete.ExecuteAsync(backup.Id, CancellationToken.None));
             Failure = result.Match(_ => string.Empty, ErrorText);
-            SelectedIndex = default;
+            _outcomes = [];
             await LoadAsync();
         }
     }
-
-    partial void OnSelectedIndexChanged(int value)
-    {
-        _outcomes = [];
-        Refresh();
-    }
-
-    private const int LastOffset = 1;
 
     private string ErrorText(ErrorCode error) => new EntryTexts(texts).ErrorText(error);
 

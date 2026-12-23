@@ -8,6 +8,8 @@ public sealed class Session(Result<CleanerSettings> settings)
     /// <summary>Ohne lesbare Einstellungen wird weder analysiert noch gespeichert.</summary>
     public Result<CleanerSettings> Settings { get; private set; } = settings;
 
+    private Task _lastChange = Task.CompletedTask;
+
     public AnalysisReport? Report { get; private set; }
 
     public DateTimeOffset AnalyzedAt { get; private set; }
@@ -47,4 +49,22 @@ public sealed class Session(Result<CleanerSettings> settings)
     }
 
     public void Notify() => Changed?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Was Einträge, Sicherungen oder den Datenordner ändert, läuft nacheinander und abseits der Oberfläche,
+    /// auch wenn die Seite dazwischen neu geöffnet wurde. Aufruf nur vom Thread der Oberfläche.
+    /// </summary>
+    public Task<T> ExclusiveAsync<T>(Func<Task<T>> work)
+    {
+        var next = AfterAsync(_lastChange, work);
+        _lastChange = next;
+        return next;
+    }
+
+    private static async Task<T> AfterAsync<T>(Task previous, Func<Task<T>> work)
+    {
+        await previous.ConfigureAwait(ConfigureAwaitOptions.ContinueOnCapturedContext
+            | ConfigureAwaitOptions.SuppressThrowing);
+        return await Task.Run(work);
+    }
 }

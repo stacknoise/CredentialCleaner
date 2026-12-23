@@ -32,11 +32,13 @@ public sealed class DataFolder(string defaultFolder, string? chosen = null) : ID
 
         var old = DataFiles(Location).ToList();
         Location = target;
-        return FileGuard.Run(() =>
+        // Ab hier gilt der neue Ordner. Eine alte Datei, die sich nicht löschen lässt, bleibt liegen.
+        old.ForEach(file => FileGuard.Run(() =>
         {
-            old.ForEach(File.Delete);
-            return target;
-        });
+            File.Delete(file);
+            return file;
+        }));
+        return Result.Success(target);
     }
 
     private bool IsCurrent(string target) =>
