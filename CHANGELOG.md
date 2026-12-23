@@ -1,6 +1,8 @@
 # Änderungen
 
-## Unveröffentlicht
+## 0.9.0
+
+Vorabversion zum Ausprobieren.
 
 - Grundgerüst mit sechs Paketen, eigenen Coderegeln, Architekturtests, Themes und CI
 - Analyse: liest die Einträge und bewertet sie nach den Regeln veraltet, nicht erreichbar, Duplikat und verwaist
