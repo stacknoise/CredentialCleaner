@@ -6,8 +6,8 @@ namespace CredentialCleaner.App.ViewModels;
 /// <summary>Tabelle der Einträge einer Sicherung.</summary>
 public sealed class BackupRows(ITexts texts)
 {
-    private const double ScopeWeight = 2.4;
-    private const double BadgeWeight = 1.4;
+    private const double ScopeWeight = 2;
+    private const double BadgeWeight = 1.9;
     private const string ScopePrefix = "Scope_";
     private const string StatePrefix = "State_";
     private const string RestorePrefix = "RestoreStatus_";

@@ -8,8 +8,8 @@ public sealed class CleanupTables(ITexts texts)
 {
     private const double TargetWeight = 3;
     private const double NarrowWeight = 1.2;
-    private const double BadgeWeight = 1.4;
-    private const double NoteWeight = 2.6;
+    private const double BadgeWeight = 1.6;
+    private const double NoteWeight = 2.4;
     private const string RestorePrefix = "Restorability_";
     private const string Removed = "Outcome_Removed";
     private const string Skipped = "Outcome_Skipped";

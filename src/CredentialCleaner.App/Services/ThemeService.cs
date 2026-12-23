@@ -50,8 +50,16 @@ internal sealed class ThemeService : IAppearance
         var wanted = theme is ThemeChoice.Graphit ? ElementTheme.Dark : ElementTheme.Light;
         _root.RequestedTheme = wanted is ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark;
         _root.RequestedTheme = _accessibility.HighContrast ? ElementTheme.Default : wanted;
+
+        AdjustContrast();
         PaintTitleBar(wanted);
     }
+
+    // Die Pinsel tragen schon die Systemfarben, der zusätzliche Kasten hinter Texten stört nur.
+    private void AdjustContrast() =>
+        _root.HighContrastAdjustment = _accessibility.HighContrast
+            ? ElementHighContrastAdjustment.None
+            : ElementHighContrastAdjustment.Application;
 
     private void PaintTitleBar(ElementTheme wanted)
     {

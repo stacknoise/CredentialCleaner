@@ -16,10 +16,10 @@ public enum AuditFilter
 public sealed class AuditRows(ITexts texts)
 {
     private const double TimeWeight = 1.3;
-    private const double ActionWeight = 1.2;
-    private const double TargetWeight = 3;
+    private const double ActionWeight = 1.6;
+    private const double TargetWeight = 2.8;
     private const double RuleWeight = 1.4;
-    private const double ResultWeight = 2;
+    private const double ResultWeight = 1.8;
     private const string ActionPrefix = "Action_";
     private const string TimePattern = "Format_Time";
     private const string RuleSeparator = ", ";
