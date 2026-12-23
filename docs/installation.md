@@ -14,9 +14,9 @@ CredentialCleaner ist nicht signiert. Windows kennt den Herausgeber deshalb nich
    gh attestation verify .\CredentialCleaner-x.y.z.zip --repo stacknoise/CredentialCleaner
    ```
 
-Mit dem Herunterladen und Benutzen gelten auch die Bedingungen in `nutzungsbedingungen.txt` im ZIP, denn die App enthält Bestandteile von Microsoft.
-
 3. **Starten:** Entpacke das ZIP und öffne `CredentialCleaner.App.exe`. SmartScreen meldet beim ersten Start „Der Computer wurde durch Windows geschützt“. Nur wenn beide Prüfungen erfolgreich waren: „Weitere Informationen“ und dann „Trotzdem ausführen“.
+
+**Nutzungsbedingungen:** Mit dem Benutzen stimmst du auch den Bedingungen in `nutzungsbedingungen.txt` im ZIP zu, denn die App enthält Bestandteile von Microsoft.
 
 **Smart App Control:** Ist es unter Windows 11 aktiv, blockiert es die App. Wir raten nicht dazu, es abzuschalten.
 

@@ -30,13 +30,13 @@ There is no download yet. This is how it will work once the first version is out
    gh attestation verify .\CredentialCleaner-x.y.z.zip --repo stacknoise/CredentialCleaner
    ```
 
-4. Unpack the ZIP and open `CredentialCleaner.App.exe`. Windows shows "Windows protected your PC" the first time. Only if the check above was successful, choose "More info" and then "Run anyway".
+4. Unpack the ZIP and open `CredentialCleaner.App.exe`. Windows shows "Windows protected your PC" the first time. Only if your checks were successful, choose "More info" and then "Run anyway".
 
 Good to know:
 
 - **Smart App Control:** if it is turned on in Windows 11, it blocks the app. We do not recommend turning it off.
 - **Virus scanners:** an unsigned tool that reads and deletes saved logins may be reported as suspicious. You can report a false alarm to your scanner's maker, for Microsoft Defender at <https://www.microsoft.com/wdsi/filesubmission>.
-- **Removing it:** delete the folder. Your settings, backups and log stay in your user profile until you delete them.
+- **Removing it:** delete the folder you unpacked. Settings, backups and log are kept separately, by default in `%LOCALAPPDATA%\CredentialCleaner`, and you can delete them there. While you use the app, it removes backups and log entries older than 90 days; you can change that period.
 - **Microsoft components:** the ZIP contains software from Microsoft with [its own terms](docs/nutzungsbedingungen.txt). By using the app you agree to them.
 
 ## Your passwords stay private

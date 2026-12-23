@@ -35,7 +35,7 @@ jobs:
       - name: Quality gate
         run: bash tools/quality-gate.sh
       - name: Require a change log entry
-        if: github.ref_type == 'tag'
+        if: github.event_name == 'push'
         run: grep --fixed-strings --line-regexp "## ${GITHUB_REF_NAME#v}" CHANGELOG.md
       - name: Require packages without known vulnerabilities
         env:
@@ -46,7 +46,7 @@ jobs:
           ! grep --quiet "has the following vulnerable packages" <<< "$report"
       - name: Package
         env:
-          REQUESTED_VERSION: ${{ inputs.version }}
+          REQUESTED_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
         run: |
           version="${REQUESTED_VERSION:-${GITHUB_REF_NAME#v}}"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
@@ -68,7 +68,7 @@ jobs:
   publish:
     name: Attest and publish
     needs: build
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

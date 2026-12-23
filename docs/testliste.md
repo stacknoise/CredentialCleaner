@@ -1,6 +1,8 @@
 # Testliste vor dem Release
 
-Rauchtest aus Gate 4. Er läuft vollständig auf Windows 10 22H2 und auf Windows 11 (beide x64), immer in einer virtuellen Maschine, nie in einem Konto mit echten Einträgen. Ergebnis mit Datum, Windows-Build und Prüfsumme des ZIP im Release-Issue festhalten.
+Rauchtest vor jedem Release. Er läuft vollständig auf Windows 10 22H2 und auf Windows 11 (beide x64), immer in einer virtuellen Maschine, nie in einem Konto mit echten Einträgen. Ergebnis mit Datum, Windows-Build und Prüfsumme des ZIP im Release-Issue festhalten.
+
+Getestet wird vor dem Tag mit dem ZIP aus einem Probelauf (Actions → Release → „Run workflow“, mit der Version des Releases). Der Tag baut neu, die Prüfsumme ist dann eine andere. Nach dem Veröffentlichen deshalb den Abschnitt „Erster Start aus dem Download“ mit der Datei vom Release wiederholen.
 
 ## Vorbereitung
 
@@ -18,6 +20,7 @@ Rauchtest aus Gate 4. Er läuft vollständig auf Windows 10 22H2 und auf Windows
 Genau nach dem Abschnitt „Installation“ der [README](../README.md).
 
 - [ ] ZIP mit dem Browser herunterladen, damit Windows es als Datei aus dem Internet markiert
+- [ ] Nur im Probelauf: Das Artefakt braucht eine Anmeldung bei GitHub und ist ein äußeres ZIP `release`. Dieses mit dem Explorer entpacken, darin liegen die App als ZIP und die Release-Notizen
 - [ ] `Get-FileHash` liefert die Prüfsumme aus der Release-Beschreibung (im Probelauf: aus den Release-Notizen im Artefakt)
 - [ ] `gh attestation verify` ist erfolgreich (erst beim veröffentlichten Release möglich)
 - [ ] Entpacken; das ZIP enthält `LICENSE`, `THIRD-PARTY-NOTICES.md` und `nutzungsbedingungen.txt`
@@ -28,7 +31,7 @@ Genau nach dem Abschnitt „Installation“ der [README](../README.md).
 
 Je einmal in Fjord.
 
-- [ ] Übersicht zeigt die Anzahl der Einträge, „Erneut analysieren“ läuft durch
+- [ ] Übersicht: „Jetzt analysieren“ läuft durch und zeigt die Anzahl der Einträge, danach auch „Erneut analysieren“
 - [ ] Einträge: die drei Testeinträge erscheinen, Suche und Filter wirken, Kennwörter sind nirgends zu sehen
 - [ ] Bereinigung: Testeinträge wählen, mit Sicherung entfernen; in der Anmeldeinformationsverwaltung sind sie weg
 - [ ] Sicherungen: wiederherstellen; die Einträge sind wieder da, beim Windows-Eintrag fragt die App nach dem Kennwort
