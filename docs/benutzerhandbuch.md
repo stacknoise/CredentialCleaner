@@ -49,7 +49,7 @@ Ein Duplikat ist nur ein Hinweis, wenn sich die beiden Einträge im Dienst unter
 
 ![Liste der Einträge mit Begründung](images/entries.png)
 
-Auf der Seite **Einträge** steht zu jedem Eintrag Ziel, Benutzer, Typ, Änderungsdatum, Befund und Begründung. Duplikate und verwaiste Einträge sind schon angehakt.
+Auf der Seite **Einträge** steht zu jedem Eintrag Ziel, Benutzer, Typ, Änderungsdatum, Befund und Begründung. Verwaiste Einträge und vorgeschlagene Duplikate sind schon angehakt; Duplikate, die nur ein Hinweis sind, nicht.
 
 - Suche oben rechts nach Ziel oder Benutzer, oder filtere nach Befund.
 - **Alle Vorschläge wählen** hakt die vorgeschlagenen Einträge an, **Auswahl aufheben** entfernt alle Haken.
@@ -64,7 +64,7 @@ Prüfe die Liste. **Vorher eine Sicherung anlegen** ist vorausgewählt; lass den
 Was sich zurückholen lässt, hängt vom Typ ab:
 
 - **Vollständig wiederherstellbar:** die meisten Einträge, mit Kennwort.
-- **Kennwort neu eingeben:** Windows-Anmeldeinformationen, etwa für Netzlaufwerke oder Remotedesktop. Windows gibt deren Kennwörter nicht heraus. Stelle sicher, dass du das Kennwort kennst.
+- **Kennwort beim Wiederherstellen neu eingeben:** Windows-Anmeldeinformationen, etwa für Netzlaufwerke oder Remotedesktop. Windows gibt deren Kennwörter nicht heraus. Stelle sicher, dass du das Kennwort kennst.
 
 Mit **… entfernen** wird gelöscht. Danach siehst du je Eintrag, ob er entfernt, übersprungen oder fehlgeschlagen ist. Übersprungen wird zum Beispiel ein Eintrag, der sich seit der Analyse geändert hat. Scheitert die Sicherung, wird gar nichts gelöscht.
 
@@ -123,7 +123,7 @@ Das **Protokoll** zeigt Analysen, Sicherungen, entfernte, übersprungene und wie
 | Smart App Control blockiert die App | Die App läuft dann nicht. Wir raten nicht dazu, den Schutz abzuschalten. |
 | Viele Einträge „Nicht erreichbar“ | VPN oder Netzwerk verbinden und erneut analysieren. |
 | „Seit der Analyse geändert“ | Erneut analysieren und den Eintrag noch einmal prüfen. |
-| Die Einstellungsdatei ist beschädigt | Die App überschreibt sie nicht. Lösche oder korrigiere `settings.json` im Standardordner und starte neu. |
+| Die Einstellungsdatei ist beschädigt | Die App überschreibt sie nicht. Korrigiere `settings.json` im Standardordner und starte neu. Löschst du die Datei, gelten wieder die Vorgaben, und beim Start werden Sicherungen und Protokolleinträge gelöscht, die älter als 90 Tage sind. Kopiere deshalb vorher den Ordner `backups` an einen sicheren Ort. Ausnahmen und ein selbst gewählter Ordner gehen verloren. |
 | Ein Eintrag fehlt nach dem Löschen | Unter **Sicherungen** wiederherstellen. |
 
 Fehler oder Ideen: [Issue anlegen](https://github.com/stacknoise/CredentialCleaner/issues/new/choose), bitte ohne echte Kennwörter, Benutzer- oder Servernamen.

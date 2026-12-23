@@ -55,7 +55,7 @@ A duplicate is only a hint if the two entries differ in the service (such as ano
 
 ![List of entries with the reason for each](images/entries.png)
 
-The **Einträge** page shows target, user, type, last change, finding and reason for every entry. Duplicates and left-behind entries are already ticked.
+The **Einträge** page shows target, user, type, last change, finding and reason for every entry. Left-behind entries and suggested duplicates are already ticked; duplicates that are only a hint are not.
 
 - Search by target or user in the box at the top right, or filter by finding.
 - **Alle Vorschläge wählen** (select all suggestions) ticks what the app suggests. **Auswahl aufheben** (clear selection) removes all ticks.
@@ -129,7 +129,7 @@ Changes are saved at once. Changes to the detection apply from the next check.
 | Smart App Control blocks the app | The app will not run. We do not recommend turning the protection off. |
 | Many entries are **Nicht erreichbar** | Connect your VPN or network and check again. |
 | **Seit der Analyse geändert** (changed since the check) | Run the check again and look at the entry once more. |
-| The settings file is damaged | The app does not overwrite it. Delete or fix `settings.json` in the default folder and restart. |
+| The settings file is damaged | The app does not overwrite it. Fix `settings.json` in the default folder and restart. If you delete the file, the defaults apply again, and backups and log entries older than 90 days are deleted when the app starts. So copy the `backups` folder somewhere safe first. Your exceptions and a folder you chose are forgotten. |
 | A login is missing after cleaning up | Restore it under **Sicherungen**. |
 
 Mistakes or ideas: [open an issue](https://github.com/stacknoise/CredentialCleaner/issues/new/choose), without real passwords, user names or server names.

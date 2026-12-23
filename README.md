@@ -16,7 +16,7 @@ Windows remembers the passwords you use for network drives, websites and program
 
 1. **Check.** Press "Jetzt analysieren" (Analyze now). This only reads; nothing changes.
 2. **Choose.** Look through the suggestions. Each one comes with its reason.
-3. **Remove.** Confirm your choice. A backup is made first, so you can bring entries back.
+3. **Remove.** Confirm your choice. Unless you turn it off, a backup is made first, so you can bring entries back.
 
 ![The list of saved logins with a reason for each suggestion](docs/images/entries.png)
 
