@@ -172,7 +172,7 @@
     <value>Sicher bereinigen</value>
   </data>
   <data name="Overview_SafeBody.Text" xml:space="preserve">
-    <value>Vor dem Löschen legt das Programm eine verschlüsselte Sicherung an. Kennwörter werden zu keinem Zeitpunkt angezeigt.</value>
+    <value>Vor dem Löschen legt das Programm eine Sicherung an. Kennwörter darin sind verschlüsselt und werden zu keinem Zeitpunkt angezeigt.</value>
   </data>
   <data name="RuleHelp_Outdated" xml:space="preserve">
     <value>Lange nicht geändert. Nur Hinweis, nicht vorausgewählt.</value>
@@ -430,7 +430,7 @@
     <value>Vorher eine Sicherung anlegen (empfohlen)</value>
   </data>
   <data name="Cleanup_BackupHelp.Text" xml:space="preserve">
-    <value>Verschlüsselt und an dein Windows-Konto gebunden. Den Ablageort zeigen die Einstellungen.</value>
+    <value>Kennwörter darin sind verschlüsselt und an dein Windows-Konto gebunden. Ziele und Benutzernamen stehen lesbar darin. Den Ablageort zeigen die Einstellungen.</value>
   </data>
   <data name="Cleanup_OneNoBackup" xml:space="preserve">
     <value>Ohne Sicherung lässt sich der {0} Eintrag nicht zurückholen.</value>
@@ -556,10 +556,10 @@
     <value>Sicherung vom {0:d}, {0:t} Uhr</value>
   </data>
   <data name="Backups_Expiring" xml:space="preserve">
-    <value>Einträge: {0} · verschlüsselt, an dein Windows-Konto gebunden · wird am {1:d} automatisch gelöscht</value>
+    <value>Einträge: {0} · Kennwörter verschlüsselt, Ziele und Benutzernamen lesbar · wird am {1:d} automatisch gelöscht</value>
   </data>
   <data name="Backups_Lasting" xml:space="preserve">
-    <value>Einträge: {0} · verschlüsselt, an dein Windows-Konto gebunden · wird nicht automatisch gelöscht</value>
+    <value>Einträge: {0} · Kennwörter verschlüsselt, Ziele und Benutzernamen lesbar · wird nicht automatisch gelöscht</value>
   </data>
   <data name="Backups_Delete.Content" xml:space="preserve">
     <value>Sicherung löschen</value>
