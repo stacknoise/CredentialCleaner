@@ -66,7 +66,7 @@ public sealed class AuditRows(ITexts texts)
         {
             Cells =
             [
-                new(TimeWeight) { Text = texts.Format(TimePattern, line.Time.LocalDateTime) },
+                new(TimeWeight) { Text = Moment(line), SortKey = line.Time.UtcTicks },
                 new(ActionWeight) { Text = texts.Find(ActionKey(line)) },
                 new(TargetWeight) { Text = What(line), IsStrong = true },
                 new(RuleWeight) { Text = Why(line) },
@@ -74,6 +74,8 @@ public sealed class AuditRows(ITexts texts)
             ],
         };
     }
+
+    private string Moment(AuditEntry line) => texts.Format(TimePattern, line.Time.LocalDateTime);
 
     private static string ActionKey(AuditEntry line) =>
         line is { Action: AuditAction.Deleted, Error: not null } ? NotRemoved : ActionPrefix + line.Action;

@@ -31,7 +31,7 @@ public sealed partial class CleanupViewModel : ObservableObject
         Selection = [.. session.Report?.Entries.Where(entry => session.Selection.Contains(entry.Entry.Id)) ?? []];
         CreateBackup = session.Settings.Match(settings => settings.PreselectBackup, _ => true);
         State = Selection.IsEmpty ? CleanupState.Empty : CleanupState.Confirm;
-        Table = new CleanupTables(texts).Confirm(Selection);
+        Table = session.Arrange(TableKind.Confirmation, new CleanupTables(texts).Confirm(Selection));
     }
 
     public ImmutableArray<AssessedEntry> Selection { get; }
@@ -91,7 +91,9 @@ public sealed partial class CleanupViewModel : ObservableObject
     private bool Finish(CleanupReport report)
     {
         State = CleanupState.Done;
-        Table = new CleanupTables(_texts).Result(report.Outcomes, report.BackupId is not null);
+        Table = _session.Arrange(
+            TableKind.Removal,
+            new CleanupTables(_texts).Result(report.Outcomes, report.BackupId is not null));
         Summary = CleanupSummary.From(report, _texts);
         _session.Remove(report.Outcomes.Where(outcome => outcome.Error is null)
             .Select(outcome => outcome.Entry)

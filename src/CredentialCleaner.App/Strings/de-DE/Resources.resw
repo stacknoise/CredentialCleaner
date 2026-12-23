@@ -945,4 +945,13 @@
   <data name="Terms_License.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Lizenzbedingungen von Microsoft</value>
   </data>
+  <data name="Table_Descending" xml:space="preserve">
+    <value>absteigend sortiert</value>
+  </data>
+  <data name="Table_Ascending" xml:space="preserve">
+    <value>aufsteigend sortiert</value>
+  </data>
+  <data name="Table_Grip" xml:space="preserve">
+    <value>Breite der Spalte {0} ändern</value>
+  </data>
 </root>
