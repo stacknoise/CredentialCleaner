@@ -132,11 +132,30 @@ public sealed class LogSettingsAboutTests
         Assert.True(terms.IsRequired);
 
         await terms.LoadAsync();
+        Assert.True(terms.CanAccept);
         await terms.AcceptAsync();
 
         Assert.False(terms.IsRequired);
         Assert.Equal(MicrosoftText, terms.LicenseTexts);
         Assert.True(new SettingsRepository(harness.Folder).Load().Match(value => value.TermsAccepted, _ => false));
+    }
+
+    [Fact]
+    public async Task Terms_that_cannot_be_shown_cannot_be_accepted()
+    {
+        using var harness = new Harness();
+        var terms = harness.Terms(new NoNotices());
+
+        await terms.LoadAsync();
+
+        Assert.False(terms.CanAccept);
+        Assert.NotEmpty(terms.LicenseTexts);
+    }
+
+    private sealed class NoNotices : INoticeCatalog
+    {
+        public Result<ImmutableArray<ThirdPartyNotice>> Load() =>
+            Result.Failure<ImmutableArray<ThirdPartyNotice>>(ErrorCode.StorageFailed);
     }
 
     private sealed class OneNotice : INoticeCatalog

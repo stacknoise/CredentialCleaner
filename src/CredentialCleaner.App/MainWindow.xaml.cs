@@ -16,6 +16,8 @@ public sealed partial class MainWindow : Window
     private const int InitialWidth = 1360;
     private const int InitialHeight = 900;
 
+    private readonly ThemeService _appearance;
+
     internal MainWindow(CompositionRoot root)
     {
         InitializeComponent();
@@ -23,10 +25,13 @@ public sealed partial class MainWindow : Window
         // Window unterstützt kein x:Uid, der Titel kommt deshalb im Code aus den Ressourcen.
         Title = new ResourceLoader().GetString(TitleKey);
         AppWindow.Resize(new global::Windows.Graphics.SizeInt32(InitialWidth, InitialHeight));
-        var appearance = new ThemeService(Root, AppWindow);
-        Root.Children.Add(new NavigationShell(root, new FileDialogs(this), appearance));
-        appearance.Apply(root.Session.Settings.Match(settings => settings.Theme, _ => default));
+        _appearance = new ThemeService(Root, AppWindow);
+        _appearance.Apply(root.Session.Settings.Match(settings => settings.Theme, _ => default));
     }
+
+    /// <summary>Erst nach der Zustimmung: die Seiten lesen beim Öffnen den Anmeldespeicher.</summary>
+    internal void ShowPages(CompositionRoot root) =>
+        Root.Children.Add(new NavigationShell(root, new FileDialogs(this), _appearance));
 
     /// <summary>Fragt nur, solange nicht zugestimmt wurde. Falsch heißt: beenden.</summary>
     internal async Task<bool> ConfirmTermsAsync(TermsViewModel terms)

@@ -15,9 +15,13 @@ public sealed class TermsViewModel(Session session, SaveSettings save, ListThird
     /// <summary>Die Lizenztexte von Microsoft im Wortlaut, jeder nur einmal.</summary>
     public string LicenseTexts { get; private set; } = string.Empty;
 
+    /// <summary>Zustimmen geht nur, wenn die Texte angezeigt werden.</summary>
+    public bool CanAccept { get; private set; }
+
     public async Task LoadAsync()
     {
         var result = await list.ExecuteAsync(CancellationToken.None);
+        CanAccept = result.IsSuccess;
         LicenseTexts = result.Match(
             notices => string.Join(Separator, notices
                 .Where(notice => notice.License.StartsWith(MicrosoftLicense, StringComparison.Ordinal))

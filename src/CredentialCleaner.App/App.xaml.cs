@@ -29,6 +29,7 @@ public sealed partial class App : Microsoft.UI.Xaml.Application
             return;
         }
 
+        _window.ShowPages(root);
         await PurgeExpiredAsync(root);
     }
 
