@@ -2,11 +2,25 @@ using CredentialCleaner.Domain;
 
 namespace CredentialCleaner.App.ViewModels;
 
+/// <summary>Die Tabellen der App.</summary>
+public enum TableKind
+{
+    Entries,
+    AuditLog,
+    Backups,
+    Confirmation,
+    Removal,
+}
+
 /// <summary>Was die Seiten einer Sitzung gemeinsam benutzen.</summary>
 public sealed class Session(Result<CleanerSettings> settings)
 {
+    private const int LastColumn = 1;
+
     /// <summary>Ohne lesbare Einstellungen wird weder analysiert noch gespeichert.</summary>
     public Result<CleanerSettings> Settings { get; private set; } = settings;
+
+    private readonly Dictionary<TableKind, IList<TableColumn>> _columns = [];
 
     private Task _lastChange = Task.CompletedTask;
 
@@ -46,6 +60,27 @@ public sealed class Session(Result<CleanerSettings> settings)
             : new AnalysisReport([.. Report.Entries.Where(entry => !removed.Contains(entry.Entry.Id))]);
         Selection.ExceptWith(removed);
         Notify();
+    }
+
+    /// <summary>Breiten und Sortierung einer Tabelle bleiben, bis das Programm endet.</summary>
+    public Table Arrange(TableKind kind, Table table)
+    {
+        ArgumentNullException.ThrowIfNull(table);
+        if (!_columns.TryGetValue(kind, out var columns))
+        {
+            columns = _columns[kind] = table.Columns;
+            foreach (var column in columns.SkipLast(LastColumn))
+            {
+                column.CanResize = true;
+            }
+        }
+
+        foreach (var row in table.Rows)
+        {
+            row.Cells = [.. row.Cells.Select((cell, index) => cell with { Column = columns[index] })];
+        }
+
+        return new Table(columns, table.Rows);
     }
 
     public void Notify() => Changed?.Invoke(this, EventArgs.Empty);

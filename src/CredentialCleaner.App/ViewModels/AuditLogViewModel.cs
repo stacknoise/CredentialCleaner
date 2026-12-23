@@ -66,9 +66,9 @@ public sealed class AuditLogViewModel(
     private void Refresh()
     {
         var rows = new AuditRows(texts);
-        Table = new Table(
+        Table = session.Arrange(TableKind.AuditLog, new Table(
             rows.Columns,
-            [.. _lines.Where(line => AuditRows.Matches(line, _filter)).Select(rows.Create)]);
+            [.. _lines.Where(line => AuditRows.Matches(line, _filter)).Select(rows.Create)]));
         Options = Filters.Create(
             _filter,
             filter => texts.Find(FilterPrefix + filter),

@@ -111,7 +111,9 @@ public sealed partial class BackupsViewModel(
 
     private void Refresh()
     {
-        Table = Current is { } backup ? new BackupRows(texts).Create(backup, _outcomes) : Table.Empty;
+        Table = Current is { } backup
+            ? session.Arrange(TableKind.Backups, new BackupRows(texts).Create(backup, _outcomes))
+            : Table.Empty;
         foreach (var row in Table.Rows)
         {
             row.PropertyChanged += OnRowChanged;

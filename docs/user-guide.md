@@ -51,6 +51,15 @@ You then see how many entries there are (**Einträge gesamt**), how many are sug
 
 A duplicate is only a hint if the two entries differ in the service (such as another protocol or path) or if a date is missing. Web logins have no date: they are never marked as old and never selected as duplicates. A server name and its IP address count as the same server if both are saved, the match is unambiguous and the reachability check is on.
 
+## Tables
+
+You can sort and resize every table in the app.
+
+- **Sort:** click a column header once for descending, again for ascending, and a third time to switch sorting off. The **Wahl** (choice) column cannot be sorted.
+- **Column width:** drag the line to the right of a column header. With the keyboard, move to the line with Tab and press the left and right arrow keys. The neighbouring column shrinks or grows by the same amount, so the table stays as wide as before.
+
+Sorting and widths last until you close the app.
+
 ## Choose entries
 
 ![List of entries with the reason for each](images/entries.png)

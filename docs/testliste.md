@@ -36,6 +36,7 @@ Je einmal in Fjord.
 
 - [ ] Übersicht: „Jetzt analysieren“ läuft durch und zeigt die Anzahl der Einträge, danach auch „Erneut analysieren“
 - [ ] Einträge: die drei Testeinträge erscheinen, Suche und Filter wirken, Kennwörter sind nirgends zu sehen
+- [ ] Tabellen: dreimal auf einen Spaltenkopf klicken sortiert absteigend, aufsteigend, gar nicht; der Spaltenrand lässt sich mit der Maus ziehen, ohne zu sortieren
 - [ ] Bereinigung: Testeinträge wählen, mit Sicherung entfernen; in der Anmeldeinformationsverwaltung sind sie weg
 - [ ] Sicherungen: wiederherstellen; die Einträge sind wieder da, beim Windows-Eintrag fragt die App nach dem Kennwort
 - [ ] Wiederherstellen über einen vorhandenen Eintrag fragt „behalten“ oder „ersetzen“

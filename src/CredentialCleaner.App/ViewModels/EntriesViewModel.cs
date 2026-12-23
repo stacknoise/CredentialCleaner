@@ -89,9 +89,9 @@ public sealed partial class EntriesViewModel : ObservableObject
             .Select(finding => finding.SameAs)
             .OfType<CredentialId>()
             .ToHashSet();
-        Table = new Table(_rows.Columns, [.. entries
+        Table = _session.Arrange(TableKind.Entries, new Table(_rows.Columns, [.. entries
             .Where(entry => EntryRows.Matches(entry, _filter, Search))
-            .Select(entry => Watch(_rows.Create(entry, kept, _session.Selection.Contains(entry.Entry.Id))))]);
+            .Select(entry => Watch(_rows.Create(entry, kept, _session.Selection.Contains(entry.Entry.Id))))]));
         Options = Filters.Create(
             _filter,
             filter => _texts.Find(FilterPrefix + filter),

@@ -73,7 +73,11 @@ public sealed class EntryRows(ITexts texts)
             EntryTexts.CheckCell(row, LeadingColumns.ChoiceWeight),
             _entry.TargetCell(assessed.Entry.Id, LeadingColumns.TargetWeight),
             new(LeadingColumns.NarrowWeight) { Text = _entry.TypeName(assessed.Entry.Id.Type) },
-            new(LeadingColumns.NarrowWeight) { Text = written },
+            new(LeadingColumns.NarrowWeight)
+            {
+                Text = written,
+                SortKey = assessed.Entry.LastWritten?.UtcTicks ?? long.MinValue,
+            },
             new(BadgeWeight) { Badge = badge.Kind, Text = badge.Label },
             new(ReasonWeight) { Text = _reason.Explain(assessed, kept) },
         ];

@@ -45,6 +45,15 @@ Danach siehst du:
 
 Ein Duplikat ist nur ein Hinweis, wenn sich die beiden Einträge im Dienst unterscheiden (etwa anderes Protokoll oder anderer Pfad) oder wenn ein Änderungsdatum fehlt. Webanmeldeinformationen haben kein Datum: Sie gelten nie als veraltet und werden nicht als Duplikat vorausgewählt. Ein Servername und seine IP-Adresse gelten als derselbe Server, wenn beide gespeichert sind, die Zuordnung eindeutig ist und die Erreichbarkeit geprüft wird.
 
+## Tabellen
+
+Alle Tabellen der App lassen sich sortieren und in der Breite anpassen.
+
+- **Sortieren:** Ein Klick auf einen Spaltenkopf sortiert absteigend, der zweite aufsteigend, der dritte schaltet die Sortierung wieder aus. Die Spalte **Wahl** lässt sich nicht sortieren.
+- **Spaltenbreite:** Ziehe den Strich rechts neben einem Spaltenkopf. Mit der Tastatur: den Strich mit Tab ansteuern und die Pfeiltasten links und rechts drücken. Die Nachbarspalte wird um so viel schmaler oder breiter, die Tabelle bleibt gleich breit.
+
+Sortierung und Breiten gelten, bis du die App schließt.
+
 ## Einträge auswählen
 
 ![Liste der Einträge mit Begründung](images/entries.png)

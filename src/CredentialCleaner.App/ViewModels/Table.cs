@@ -15,9 +15,6 @@ public enum BadgeKind
     Neutral,
 }
 
-/// <summary>Spaltenkopf und Anteil an der Breite.</summary>
-public sealed record TableColumn(string Header, double Weight);
-
 /// <summary>Womit jede Liste von Einträgen beginnt: Wahl, Ziel und Typ.</summary>
 public static class LeadingColumns
 {
@@ -30,7 +27,7 @@ public static class LeadingColumns
         ArgumentNullException.ThrowIfNull(texts);
         return
         [
-            new(texts.Find(CommonKeys.Choice), ChoiceWeight),
+            new(texts.Find(CommonKeys.Choice), ChoiceWeight) { CanSort = false },
             new(texts.Find(CommonKeys.TargetAndUser), TargetWeight),
             new(texts.Find(CommonKeys.Type), NarrowWeight),
         ];
@@ -45,6 +42,14 @@ public sealed record TableCell(double Weight)
     public string Detail { get; init; } = string.Empty;
 
     public bool IsStrong { get; init; }
+
+    /// <summary>Wonach sortiert wird, wenn der Text das nicht hergibt, etwa bei einem Datum.</summary>
+    public long? SortKey { get; init; }
+
+    /// <summary>Die Spalte der Zelle, sobald die Sitzung die Tabelle übernommen hat.</summary>
+    public TableColumn? Column { get; init; }
+
+    public double CurrentWeight => Column?.Weight ?? Weight;
 
     public BadgeKind? Badge { get; init; }
 

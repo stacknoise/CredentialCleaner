@@ -3,6 +3,7 @@
 ## Unveröffentlicht
 
 - Beim ersten Start wird „Zustimmen“ erst aktiv, wenn die Bedingungen bis zum Ende gescrollt wurden
+- Alle Tabellen lassen sich per Klick auf den Spaltenkopf sortieren (absteigend, aufsteigend, aus), und die Spaltenbreiten lassen sich ziehen
 
 ## 0.9.0
 

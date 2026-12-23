@@ -35,10 +35,13 @@ public sealed partial class ColumnPanel : Panel
         return finalSize;
     }
 
+    /// <summary>Was nach den Abständen für die Spalten bleibt.</summary>
+    public static double FreeWidth(double width, int columns) => width - (Spacing * Math.Max(default, columns - Gap));
+
     private double[] Widths(double width)
     {
         var weights = Children.Select(WeightOf).ToArray();
-        var free = double.IsInfinity(width) ? default : width - (Spacing * Math.Max(default, weights.Length - Gap));
+        var free = double.IsInfinity(width) ? default : FreeWidth(width, weights.Length);
         var total = weights.Sum();
         return [.. weights.Select(weight => total > default(double) ? Math.Max(default, free) * weight / total : default)];
     }
@@ -48,7 +51,7 @@ public sealed partial class ColumnPanel : Panel
     private static double WeightOf(UIElement child) =>
         (child as ContentPresenter)?.Content switch
         {
-            TableCell cell => cell.Weight,
+            TableCell cell => cell.CurrentWeight,
             TableColumn column => column.Weight,
             _ => default,
         };
