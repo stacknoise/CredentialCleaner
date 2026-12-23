@@ -14,7 +14,7 @@ public sealed partial class ColumnGrip : UserControl
 {
     private const double KeyStep = 16;
     private const double LineWidth = 2;
-    private const string LineBrush = "BorderBrush";
+    private const string LineBrush = "InputBorderBrush";
     private const string SurfaceBrush = "SubtleSurfaceBrush";
 
     private double _last;
@@ -28,8 +28,10 @@ public sealed partial class ColumnGrip : UserControl
         Content = new Grid { Background = Brush(SurfaceBrush), Children = { line } };
     }
 
-    /// <summary>Verschiebung in Pixeln, nach rechts positiv.</summary>
-    public event EventHandler<double>? Moved;
+    /// <summary>
+    /// Nimmt die gewünschte Verschiebung in Pixeln, nach rechts positiv, und gibt die ausgeführte zurück.
+    /// </summary>
+    public Func<double, double>? Move { get; set; }
 
     protected override AutomationPeer OnCreateAutomationPeer() => new ColumnGripAutomationPeer(this);
 
@@ -43,11 +45,10 @@ public sealed partial class ColumnGrip : UserControl
     protected override void OnPointerMoved(PointerRoutedEventArgs e)
     {
         ArgumentNullException.ThrowIfNull(e);
-        if (PointerCaptures is { Count: > default(int) })
+        if (PointerCaptures is { Count: > default(int) } && Move is { } move)
         {
-            var position = Position(e);
-            Moved?.Invoke(this, position - _last);
-            _last = position;
+            // Am Anschlag bleibt der Bezug stehen, sonst läuft der Griff dem Zeiger davon.
+            _last += move(Position(e) - _last);
         }
     }
 
@@ -62,7 +63,7 @@ public sealed partial class ColumnGrip : UserControl
         ArgumentNullException.ThrowIfNull(e);
         if (e.Key is VirtualKey.Left or VirtualKey.Right)
         {
-            Moved?.Invoke(this, e.Key is VirtualKey.Left ? -KeyStep : KeyStep);
+            Move?.Invoke(e.Key is VirtualKey.Left ? -KeyStep : KeyStep);
             e.Handled = true;
         }
     }

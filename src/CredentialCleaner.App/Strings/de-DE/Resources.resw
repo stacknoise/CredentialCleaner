@@ -954,4 +954,10 @@
   <data name="Table_Grip" xml:space="preserve">
     <value>Breite der Spalte {0} ändern</value>
   </data>
+  <data name="Table_Unsorted" xml:space="preserve">
+    <value>Sortierung aus</value>
+  </data>
+  <data name="Table_Sorted" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
 </root>

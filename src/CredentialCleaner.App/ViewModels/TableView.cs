@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace CredentialCleaner.App.ViewModels;
 
 /// <summary>Sortieren und Breiten ändern. Die Zeilen der Tabelle selbst behalten ihre Reihenfolge.</summary>
@@ -6,7 +8,7 @@ public static class TableView
     public const double MinimumColumnWidth = 40;
 
     private const int Neighbour = 1;
-    private const StringComparison Order = StringComparison.CurrentCultureIgnoreCase;
+    private const CompareOptions Order = CompareOptions.IgnoreCase | CompareOptions.NumericOrdering;
 
     /// <summary>Jeder Klick schaltet weiter: absteigend, aufsteigend, aus. Es zählt nur eine Spalte.</summary>
     public static void Toggle(Table table, TableColumn column)
@@ -47,13 +49,14 @@ public static class TableView
     /// Verschiebt die Grenze hinter einer Spalte. Die Nachbarspalte gibt ab, was diese gewinnt,
     /// die Tabelle bleibt so breit wie vorher.
     /// </summary>
-    public static void Resize(Table table, TableColumn column, double pixels, double freeWidth)
+    /// <returns>Die ausgeführte Verschiebung in Pixeln.</returns>
+    public static double Resize(Table table, TableColumn column, double pixels, double freeWidth)
     {
         ArgumentNullException.ThrowIfNull(table);
         ArgumentNullException.ThrowIfNull(column);
         if (!column.CanResize || freeWidth <= default(double))
         {
-            return;
+            return default;
         }
 
         var next = table.Columns[table.Columns.IndexOf(column) + Neighbour];
@@ -65,7 +68,12 @@ public static class TableView
             Math.Max(default, next.Weight - minimum));
         column.Weight += moved;
         next.Weight -= moved;
+        return moved / perPixel;
     }
+
+    /// <summary>Zahlen im Text zählen nach ihrem Wert: 9 kommt vor 10.</summary>
+    private static int Words(string left, string right) =>
+        CultureInfo.CurrentCulture.CompareInfo.Compare(left, right, Order);
 
     private static int Compare(TableCell left, TableCell right)
     {
@@ -74,7 +82,7 @@ public static class TableView
             return first.CompareTo(second);
         }
 
-        var text = string.Compare(left.Text, right.Text, Order);
-        return text != default ? text : string.Compare(left.Detail, right.Detail, Order);
+        var text = Words(left.Text, right.Text);
+        return text != default ? text : Words(left.Detail, right.Detail);
     }
 }

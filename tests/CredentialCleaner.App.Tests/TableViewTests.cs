@@ -10,6 +10,8 @@ public sealed class TableViewTests
     private const double Width = 200;
     private const double Step = 50;
     private const double Precision = 0.001;
+    private const string Nine = "9 entries";
+    private const string Ten = "10 entries";
 
     private static readonly string[] Unsorted = ["beta", "alpha", "gamma"];
     private static readonly string[] Falling = ["gamma", "beta", "alpha"];
@@ -57,6 +59,22 @@ public sealed class TableViewTests
         TableView.Resize(table, left, Width, Width);
         Assert.Equal(TableView.MinimumColumnWidth, right.Weight / (Weight + Weight) * Width, Precision);
         Assert.Equal(right.Weight, table.Rows[default].Cells[Last].CurrentWeight);
+    }
+
+    [Fact]
+    public void Numbers_in_a_text_sort_by_value_and_a_blocked_drag_moves_nothing()
+    {
+        var table = new Session(Result.Success(new CleanerSettings())).Arrange(
+            TableKind.Entries,
+            new Table(
+                [new(Nine, Weight), new(Ten, Weight)],
+                [.. new[] { Ten, Nine }.Select(text => new TableRow { Cells = [new(Weight) { Text = text }] })]));
+        TableView.Toggle(table, table.Columns[default]);
+        TableView.Toggle(table, table.Columns[default]);
+
+        Assert.Equal([Nine, Ten], Texts(table));
+        TableView.Resize(table, table.Columns[default], Width, Width);
+        Assert.Equal(default, TableView.Resize(table, table.Columns[default], Step, Width));
     }
 
     [Fact]
