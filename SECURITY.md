@@ -6,4 +6,4 @@ Bitte melde Sicherheitslücken [vertraulich über GitHub](https://github.com/sta
 
 ## Unterstützte Versionen
 
-Es gibt noch kein Release. Danach erhält jeweils nur die neueste Version Korrekturen.
+Nur die neueste Version erhält Korrekturen. Versionen vor 1.0.0 sind Vorabversionen zum Ausprobieren.
