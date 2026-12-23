@@ -26,19 +26,25 @@ public sealed partial class MainWindow : Window
 
         // Window unterstützt kein x:Uid, der Titel kommt deshalb im Code aus den Ressourcen.
         Title = new ResourceLoader().GetString(TitleKey);
-        FitIntoScreen();
+        // Die Skalierung des Bildschirms steht erst fest, wenn der Inhalt geladen ist.
+        Root.Loaded += FitIntoScreen;
         _appearance = new ThemeService(Root, AppWindow);
         _appearance.Apply(root.Session.Settings.Match(settings => settings.Theme, _ => default));
     }
 
-    // Auf kleinen Bildschirmen ragte das Fenster sonst unter die Taskleiste.
-    private void FitIntoScreen()
+    // Die Startgröße gilt bei 100 %. Auf kleinen Bildschirmen endet das Fenster an der Taskleiste.
+    private void FitIntoScreen(object sender, RoutedEventArgs args)
     {
-        var area = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
-        var width = Math.Min(InitialWidth, area.Width);
-        var height = Math.Min(InitialHeight, area.Height);
-        AppWindow.MoveAndResize(new global::Windows.Graphics.RectInt32(
-            area.X + ((area.Width - width) / Halves), area.Y + ((area.Height - height) / Halves), width, height));
+        Root.Loaded -= FitIntoScreen;
+        var scale = Root.XamlRoot.RasterizationScale;
+        var display = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest);
+        var area = display.WorkArea;
+        var width = Math.Min((int)(InitialWidth * scale), area.Width);
+        var height = Math.Min((int)(InitialHeight * scale), area.Height);
+        AppWindow.MoveAndResize(
+            new global::Windows.Graphics.RectInt32(
+                area.X + ((area.Width - width) / Halves), area.Y + ((area.Height - height) / Halves), width, height),
+            display);
     }
 
     /// <summary>Erst nach der Zustimmung: die Seiten lesen beim Öffnen den Anmeldespeicher.</summary>
