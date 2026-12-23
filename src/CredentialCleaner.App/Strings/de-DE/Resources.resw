@@ -940,7 +940,7 @@
     <value>CredentialCleaner selbst ist freie Software unter der MIT-Lizenz. Die App enthält außerdem Bestandteile von Microsoft (Windows App SDK und Windows SDK), für die die Lizenzbedingungen von Microsoft gelten. Mit „Zustimmen“ nimmst du diese Bedingungen an. Ohne Zustimmung wird die App beendet.</value>
   </data>
   <data name="Terms_Wording.Text" xml:space="preserve">
-    <value>Die Bedingungen von Microsoft im Wortlaut:</value>
+    <value>Die Bedingungen von Microsoft im Wortlaut. „Zustimmen“ wird aktiv, sobald du bis zum Ende gescrollt hast.</value>
   </data>
   <data name="Terms_License.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Lizenzbedingungen von Microsoft</value>

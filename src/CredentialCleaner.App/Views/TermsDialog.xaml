@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Uid="Terms_Dialog"
     Style="{StaticResource DefaultContentDialogStyle}" DefaultButton="None"
-    IsPrimaryButtonEnabled="{x:Bind ViewModel.CanAccept}">
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.CanAccept, Mode=OneWay}">
   <ContentDialog.Resources>
     <x:Double x:Key="ContentDialogMaxWidth">720</x:Double>
   </ContentDialog.Resources>
@@ -12,8 +12,10 @@
     <TextBlock x:Uid="Terms_Body" Style="{StaticResource BodyTextStyle}" />
     <TextBlock x:Uid="Terms_Wording" Style="{StaticResource MutedTextStyle}" />
     <Border Style="{StaticResource CardStyle}">
-      <ScrollViewer x:Uid="Terms_License" Height="260" IsTabStop="True">
-        <TextBlock Style="{StaticResource LicenseTextStyle}" Text="{x:Bind ViewModel.LicenseTexts}" />
+      <ScrollViewer x:Name="License" x:Uid="Terms_License" Height="260" IsTabStop="True"
+                    ViewChanged="OnScrolled" SizeChanged="OnResized">
+        <TextBlock Style="{StaticResource LicenseTextStyle}" Text="{x:Bind ViewModel.LicenseTexts}"
+                   SizeChanged="OnResized" />
       </ScrollViewer>
     </Border>
   </StackPanel>
