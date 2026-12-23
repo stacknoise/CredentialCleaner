@@ -942,4 +942,7 @@
   <data name="Terms_Wording.Text" xml:space="preserve">
     <value>Die Bedingungen von Microsoft im Wortlaut:</value>
   </data>
+  <data name="Terms_License.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Lizenzbedingungen von Microsoft</value>
+  </data>
 </root>
