@@ -1,5 +1,9 @@
 # Änderungen
 
+## Unveröffentlicht
+
+- Beim ersten Start wird „Zustimmen“ erst aktiv, wenn die Bedingungen bis zum Ende gescrollt wurden
+
 ## 0.9.0
 
 Vorabversion zum Ausprobieren.

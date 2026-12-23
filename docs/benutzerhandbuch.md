@@ -16,7 +16,7 @@ CredentialCleaner sieht nur die Einträge des angemeldeten Windows-Kontos. Diese
 
 ## Erster Start
 
-Beim ersten Start erscheinen die Nutzungsbedingungen für die enthaltenen Bestandteile von Microsoft. „Zustimmen“ öffnet die App, „Beenden“ schließt sie.
+Beim ersten Start erscheinen die Nutzungsbedingungen für die enthaltenen Bestandteile von Microsoft. „Zustimmen“ wird aktiv, sobald du im Text bis zum Ende gescrollt hast (mit der Tastatur: ins Textfeld wechseln und Ende drücken), und öffnet die App. „Beenden“ schließt sie.
 
 Links findest du die Seiten **Übersicht**, **Einträge**, **Bereinigung**, **Sicherungen**, **Protokoll**, **Einstellungen** und **Über CredentialCleaner**.
 
