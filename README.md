@@ -47,9 +47,9 @@ Good to know:
 
 ## What you need
 
-A 64-bit PC with Windows 10 (version 22H2) or Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself will be in German at first.
+A 64-bit PC with Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself will be in German at first.
 
-About Windows 10: the app has **not been tested** on Windows 10, and Microsoft [does not officially support](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md) the technology it is built on (.NET 11) on that version. Microsoft has also ended regular support for Windows 10 itself.
+Windows 10 is not supported.
 
 ## Questions and problems
 

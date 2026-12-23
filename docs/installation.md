@@ -1,5 +1,7 @@
 ## Download prüfen und starten
 
+CredentialCleaner läuft unter Windows 11 (x64). Windows 10 wird nicht unterstützt.
+
 CredentialCleaner ist nicht signiert. Windows kennt den Herausgeber deshalb nicht. Prüfe die Datei, bevor du sie startest.
 
 1. **Prüfsumme:** Der Wert muss mit dem in der Release-Beschreibung übereinstimmen.
