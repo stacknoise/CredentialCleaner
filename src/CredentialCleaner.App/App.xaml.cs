@@ -23,6 +23,13 @@ public sealed partial class App : Microsoft.UI.Xaml.Application
         var root = new CompositionRoot();
         _window = new MainWindow(root);
         _window.Activate();
+        if (!await _window.ConfirmTermsAsync(root.CreateTerms()))
+        {
+            Exit();
+            return;
+        }
+
+        _window.ShowPages(root);
         await PurgeExpiredAsync(root);
     }
 

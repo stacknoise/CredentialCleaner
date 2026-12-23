@@ -22,7 +22,7 @@
   <PropertyGroup>
     <CoreTargetFramework>net11.0</CoreTargetFramework>
     <WindowsTargetFramework>net11.0-windows10.0.26100.0</WindowsTargetFramework>
-    <WindowsMinimumVersion>10.0.19045.0</WindowsMinimumVersion>
+    <WindowsMinimumVersion>10.0.22000.0</WindowsMinimumVersion>
   </PropertyGroup>
 
   <!--

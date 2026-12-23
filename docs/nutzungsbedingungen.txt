@@ -1,0 +1,29 @@
+Nutzungsbedingungen / Terms of use
+==================================
+
+Deutsch
+-------
+CredentialCleaner selbst steht unter der MIT-Lizenz (Datei LICENSE).
+
+Dieses Paket enthält außerdem Bestandteile von Microsoft: das Windows App SDK und
+die Windows SDK .NET Projection. Sie stehen nicht unter der MIT-Lizenz, sondern
+unter den Lizenzbedingungen von Microsoft. Deren vollständiger Text steht in der
+Datei THIRD-PARTY-NOTICES.md. Dort stehen auch alle übrigen enthaltenen
+Komponenten mit ihren Lizenzen.
+
+Wenn du CredentialCleaner benutzt, stimmst du diesen Bedingungen für die
+Microsoft-Bestandteile zu. Stimmst du nicht zu, benutze die App nicht. Wer die
+App weitergibt, gibt diese Bedingungen mit.
+
+English
+-------
+CredentialCleaner itself is licensed under the MIT License (file LICENSE).
+
+This package also contains components from Microsoft: the Windows App SDK and the
+Windows SDK .NET projection. They are not covered by the MIT License but by
+Microsoft's license terms. The full text is in the file THIRD-PARTY-NOTICES.md, which also lists all other
+included components and their licenses.
+
+By using CredentialCleaner you agree to those terms for the Microsoft components.
+If you do not agree, do not use the app. Anyone who passes the app on must pass
+on these terms with it.

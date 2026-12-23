@@ -81,12 +81,20 @@ internal sealed class CompositionRoot
     public AboutViewModel CreateAbout()
     {
         var assembly = Assembly.GetExecutingAssembly();
-        var catalog = new NoticeCatalog(() => assembly.GetManifestResourceStream(NoticesResource));
         var version = assembly.GetName().Version!.ToString(fieldCount: VersionParts);
-        return new AboutViewModel(new ListThirdPartyNotices(catalog), Texts, version);
+        return new AboutViewModel(CreateNoticeList(), Texts, version);
     }
 
+    public TermsViewModel CreateTerms() =>
+        new(Session, new SaveSettings(_settings), CreateNoticeList(), Texts);
+
     private const int VersionParts = 3;
+
+    private static ListThirdPartyNotices CreateNoticeList()
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        return new(new NoticeCatalog(() => assembly.GetManifestResourceStream(NoticesResource)));
+    }
 
     private AnalyzeCredentials CreateAnalysis() =>
         new(_store, Platform.Resolver, Platform.Programs, new KnownTargetsCatalog(), _log, Clock);

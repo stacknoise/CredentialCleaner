@@ -20,6 +20,11 @@
   <Style x:Key="MutedTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
     <Setter Property="Foreground" Value="{ThemeResource MutedTextBrush}" />
   </Style>
+  <Style x:Key="LicenseTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontFamily" Value="Consolas" />
+    <Setter Property="IsTextSelectionEnabled" Value="True" />
+  </Style>
   <Style x:Key="PageTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
     <Setter Property="FontSize" Value="28" />
     <Setter Property="FontWeight" Value="SemiBold" />

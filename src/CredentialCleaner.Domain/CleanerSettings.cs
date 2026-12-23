@@ -28,6 +28,9 @@ public sealed record CleanerSettings
 
     public ThemeChoice Theme { get; init; }
 
+    /// <summary>Ob den Bedingungen für die Microsoft-Bestandteile zugestimmt wurde.</summary>
+    public bool TermsAccepted { get; init; }
+
     /// <summary>Ob die Sicherung vor einer Bereinigung vorausgewählt ist.</summary>
     public bool PreselectBackup { get; init; } = true;
 
