@@ -51,3 +51,6 @@ Je Theme alle sieben Seiten ansehen: nichts abgeschnitten, alles lesbar, mit der
 - [ ] Graphit
 - [ ] Sand
 - [ ] Kontrastdesign von Windows, dazu Accessibility Insights (FastPass) ohne Fehler
+
+Stand 2026-12-23: Das Zustimmungsfenster wurde nicht mit Accessibility Insights geprüft. Ersatzweise geprüft sind
+Namen und Rollen der Elemente, die Tab-Reihenfolge und die Textkontraste (rechnerisch aus den Farbwerten der Themes).

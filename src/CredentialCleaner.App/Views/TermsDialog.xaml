@@ -12,7 +12,7 @@
     <TextBlock x:Uid="Terms_Body" Style="{StaticResource BodyTextStyle}" />
     <TextBlock x:Uid="Terms_Wording" Style="{StaticResource MutedTextStyle}" />
     <Border Style="{StaticResource CardStyle}">
-      <ScrollViewer Height="260" IsTabStop="True">
+      <ScrollViewer x:Uid="Terms_License" Height="260" IsTabStop="True">
         <TextBlock Style="{StaticResource LicenseTextStyle}" Text="{x:Bind ViewModel.LicenseTexts}" />
       </ScrollViewer>
     </Border>
