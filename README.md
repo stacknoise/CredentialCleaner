@@ -1,19 +1,37 @@
 # CredentialCleaner
 
-Windows remembers the passwords you use for network drives, websites and programs. Over the years, a lot of them pile up: the old server at work, a program you removed long ago, the same login saved twice.
+**Tidy up the logins Windows has saved for you.**
 
-CredentialCleaner helps you tidy up. It shows you which saved logins you probably no longer need, tells you why, and removes only what you choose.
+Windows remembers the passwords you use for network drives, websites and programs. Over the years, a lot of them pile up: the old server at work, a program you removed long ago, the same login saved twice. CredentialCleaner shows you which ones you probably no longer need, tells you why, and removes only what you choose.
+
+![The overview page after a check: number of saved logins and cleanup suggestions](docs/images/overview.png)
+
+*The pictures show the app with made-up example data. The app is in German for now.*
 
 > **Early test version.** Version 0.9.0 is a pre-release. It really deletes the logins you confirm, so keep the backup option on. Version 1.0.0 will follow after testing.
 
-## What it does for you
+**Manual:** [English](docs/user-guide.md) · [Deutsch](docs/benutzerhandbuch.md)
 
-- **Find what is left over:** logins that have not changed in a long time, exist twice, or belong to programs you no longer have. It also points out servers it cannot reach.
-- **Explain every suggestion**, so you can decide for yourself.
-- **Make a backup first.** If you remove something by mistake, you can bring it back. For some Windows logins you will have to type the password again, and the app tells you so beforehand.
-- **Leave important entries alone.** Logins that Windows itself needs are protected.
+## How it works
 
-## Installation
+1. **Check.** Press "Jetzt analysieren" (Analyze now). This only reads; nothing changes.
+2. **Choose.** Look through the suggestions. Each one comes with its reason.
+3. **Remove.** Confirm your choice. Unless you turn it off, a backup is made first, so you can bring entries back.
+
+![The list of saved logins with a reason for each suggestion](docs/images/entries.png)
+
+## What it looks for
+
+| Finding | What it means | Selected for you? |
+| --- | --- | --- |
+| Duplicate (*Duplikat*) | The same login is saved more than once. The newest one stays. | Yes, if it is clearly the same service |
+| Left behind (*Verwaist*) | Belongs to a program you no longer have. For now this knows Adobe and OneDrive. | Yes |
+| Old (*Veraltet*) | Not changed for a long time (12 months, adjustable). | No, you decide |
+| Not reachable (*Nicht erreichbar*) | The server name cannot be found right now. | No, you decide |
+
+Logins that Windows and your Microsoft account need are locked, and you can add your own exceptions.
+
+## Download and start
 
 1. Download `CredentialCleaner-x.y.z.zip` from the [releases page](https://github.com/stacknoise/CredentialCleaner/releases).
 2. Check the file. The app is not signed, so Windows cannot tell you who made it. Open PowerShell in your download folder and compare the result with the checksum in the release description:
@@ -29,25 +47,23 @@ CredentialCleaner helps you tidy up. It shows you which saved logins you probabl
    ```
 
 4. Unpack the ZIP and open `CredentialCleaner.App.exe`. Windows shows "Windows protected your PC" the first time. Only if your checks were successful, choose "More info" and then "Run anyway".
+5. On the first start, the app asks you to agree to [Microsoft's terms](docs/nutzungsbedingungen.txt) for the Microsoft software it contains.
 
-Good to know:
-
-- **Smart App Control:** if it is turned on in Windows 11, it blocks the app. We do not recommend turning it off.
-- **Virus scanners:** an unsigned tool that reads and deletes saved logins may be reported as suspicious. You can report a false alarm to your scanner's maker, for Microsoft Defender at <https://www.microsoft.com/wdsi/filesubmission>.
-- **Removing it:** delete the folder you unpacked. Settings, backups and log are kept separately, by default in `%LOCALAPPDATA%\CredentialCleaner`, and you can delete them there. While you use the app, it removes backups and log entries older than 90 days; you can change that period.
-- **Microsoft components:** the ZIP contains software from Microsoft with [its own terms](docs/nutzungsbedingungen.txt). The app asks you to agree to them when you start it for the first time.
+**You need** a PC with Windows 11 and an Intel or AMD processor (64-bit). You do not need to be an administrator. Windows 10 is not supported.
 
 ## Your passwords stay private
 
-- Passwords are never shown on screen.
-- Nothing is uploaded. The app only uses the network to check whether a server still exists, and you can turn that off.
-- Backups are encrypted and can normally only be opened with your Windows account on your PC.
+- Saved passwords are never shown on screen.
+- Nothing is uploaded. The app uses the network only to check whether a server name still exists, and you can turn that off.
+- Passwords in a backup are encrypted and can normally only be opened with your Windows account on your PC. The server and user names in backups and in the log are **not** encrypted, so do not pass these files on.
+- Windows does not hand out the passwords of Windows logins (for example for network drives). A backup cannot contain them; you type them again after restoring. The app tells you before it removes anything.
 
-## What you need
+## Good to know
 
-A 64-bit PC with Windows 11 and an Intel or AMD processor. You do not need to be an administrator. The app itself is in German for now.
-
-Windows 10 is not supported.
+- **Smart App Control:** if it is turned on in Windows 11, it blocks the app. We do not recommend turning it off.
+- **Virus scanners:** an unsigned tool that reads and deletes saved logins may be reported as suspicious. You can report a false alarm to your scanner's maker, for Microsoft Defender at <https://www.microsoft.com/wdsi/filesubmission>.
+- **Removing the app:** delete the folder you unpacked. Settings, backups and log are kept separately, by default in `%LOCALAPPDATA%\CredentialCleaner`, and you can delete them there.
+- **Old backups:** backups and log entries older than 90 days are removed automatically when the app starts. You can change that period.
 
 ## Questions and problems
 
