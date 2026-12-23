@@ -16,7 +16,7 @@ CredentialCleaner only sees the logins of the Windows account you are signed in 
 
 ## First start
 
-On the first start you see the terms for the Microsoft software the app contains. **Zustimmen** (agree) opens the app, **Beenden** (quit) closes it.
+On the first start you see the terms for the Microsoft software the app contains. **Zustimmen** (agree) becomes active once you have scrolled to the end of the text (with the keyboard: move to the text box and press End) and opens the app. **Beenden** (quit) closes it.
 
 The pages on the left are:
 

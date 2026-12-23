@@ -27,6 +27,7 @@ Genau nach dem Abschnitt „Installation“ der [README](../README.md).
 - [ ] SmartScreen meldet sich wie beschrieben, „Weitere Informationen“ → „Trotzdem ausführen“ startet die App
 - [ ] Die App startet ohne Nachfrage nach Administratorrechten und ohne fehlende Laufzeit
 - [ ] Beim ersten Start erscheinen die Nutzungsbedingungen; „Beenden“ und Esc schließen die App, beim nächsten Start wird wieder gefragt
+- [ ] „Zustimmen“ ist erst aktiv, nachdem der Text bis zum Ende gescrollt wurde, mit der Maus und nur mit der Tastatur (Ende-Taste)
 - [ ] Nach „Zustimmen“ wird auch nach einem Neustart nicht mehr gefragt
 
 ## Funktionen
