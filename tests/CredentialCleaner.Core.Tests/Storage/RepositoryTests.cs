@@ -22,6 +22,8 @@ public sealed class RepositoryTests : IDisposable
     private const string BackupFolder = "backups";
     private const string AuditFile = "audit-log.json";
     private const string ExportFile = "export.csv";
+    private const string AnalysisWords = "Einträge geprüft: 0";
+    private const string BackupWords = "Einträge gesichert: 0";
     private const string Notices = "[{\"name\":\"Sample\",\"version\":\"1.0\",\"license\":\"MIT\",\"licenseText\":\"text\"}]";
 
     private readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory();
@@ -131,6 +133,25 @@ public sealed class RepositoryTests : IDisposable
         var text = File.ReadAllText(path);
         Assert.Contains(Defused, text, StringComparison.Ordinal);
         Assert.Equal(ErrorCode.StorageFailed, FailedExport(exporter).FindError());
+    }
+
+    [Fact]
+    public void Export_describes_analyses_and_backups_in_words()
+    {
+        var path = Path.Combine(_folder.FullName, ExportFile);
+        var run = new AnalysisSummary(default, default, default, default, AllRules: true);
+        var saved = new BackupSummary(default, default, BackupReason.Cleanup);
+
+        Value(new CsvAuditExporter().Export(
+            [
+                new(Now, AuditAction.Analyzed, Entry: null, [], Error: null, Analysis: run),
+                new(Now, AuditAction.BackedUp, Entry: null, [], Error: null, Backup: saved),
+            ],
+            path));
+
+        var text = File.ReadAllText(path);
+        Assert.Contains(AnalysisWords, text, StringComparison.Ordinal);
+        Assert.Contains(BackupWords, text, StringComparison.Ordinal);
     }
 
     private Result<string> FailedExport(CsvAuditExporter exporter) =>

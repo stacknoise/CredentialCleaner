@@ -75,6 +75,13 @@ public sealed partial class TableRow : ObservableObject
     public string Name { get; init; } = string.Empty;
 
     public IList<TableCell> Cells { get; set; } = [];
+
+    /// <summary>Die Zeile als Satz, sonst liest ein Vorleser den Klassennamen.</summary>
+    public string Spoken => string.Join(
+        SpokenSeparator,
+        Cells.SelectMany(cell => new[] { cell.Text, cell.Detail }).Where(text => text.Length > default(int)));
+
+    private const string SpokenSeparator = ", ";
 }
 
 /// <summary>Kopf und Zeilen einer Tabelle.</summary>
