@@ -17,9 +17,6 @@ public enum EntryFilter
 /// <summary>Baut die Tabelle der Einträge und prüft Filter und Suche.</summary>
 public sealed class EntryRows(ITexts texts)
 {
-    private const double ChoiceWeight = 0.5;
-    private const double TargetWeight = 3;
-    private const double NarrowWeight = 1.2;
     private const double BadgeWeight = 1.4;
     private const double ReasonWeight = 2.4;
     private const string DatePattern = "Format_Date";
@@ -29,10 +26,8 @@ public sealed class EntryRows(ITexts texts)
 
     public IList<TableColumn> Columns =>
     [
-        new(texts.Find(CommonKeys.Choice), ChoiceWeight),
-        new(texts.Find(CommonKeys.TargetAndUser), TargetWeight),
-        new(texts.Find(CommonKeys.Type), NarrowWeight),
-        new(texts.Find(CommonKeys.Changed), NarrowWeight),
+        .. LeadingColumns.Create(texts),
+        new(texts.Find(CommonKeys.Changed), LeadingColumns.NarrowWeight),
         new(texts.Find(CommonKeys.Finding), BadgeWeight),
         new(texts.Find(CommonKeys.Reason), ReasonWeight),
     ];
@@ -75,10 +70,10 @@ public sealed class EntryRows(ITexts texts)
             : texts.Find(CommonKeys.NoDate);
         return
         [
-            EntryTexts.CheckCell(row, ChoiceWeight),
-            _entry.TargetCell(assessed.Entry.Id, TargetWeight),
-            new(NarrowWeight) { Text = _entry.TypeName(assessed.Entry.Id.Type) },
-            new(NarrowWeight) { Text = written },
+            EntryTexts.CheckCell(row, LeadingColumns.ChoiceWeight),
+            _entry.TargetCell(assessed.Entry.Id, LeadingColumns.TargetWeight),
+            new(LeadingColumns.NarrowWeight) { Text = _entry.TypeName(assessed.Entry.Id.Type) },
+            new(LeadingColumns.NarrowWeight) { Text = written },
             new(BadgeWeight) { Badge = badge.Kind, Text = badge.Label },
             new(ReasonWeight) { Text = _reason.Explain(assessed, kept) },
         ];

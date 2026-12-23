@@ -18,6 +18,25 @@ public enum BadgeKind
 /// <summary>Spaltenkopf und Anteil an der Breite.</summary>
 public sealed record TableColumn(string Header, double Weight);
 
+/// <summary>Womit jede Liste von Einträgen beginnt: Wahl, Ziel und Typ.</summary>
+public static class LeadingColumns
+{
+    public const double ChoiceWeight = 0.5;
+    public const double TargetWeight = 3;
+    public const double NarrowWeight = 1.2;
+
+    public static IList<TableColumn> Create(ITexts texts)
+    {
+        ArgumentNullException.ThrowIfNull(texts);
+        return
+        [
+            new(texts.Find(CommonKeys.Choice), ChoiceWeight),
+            new(texts.Find(CommonKeys.TargetAndUser), TargetWeight),
+            new(texts.Find(CommonKeys.Type), NarrowWeight),
+        ];
+    }
+}
+
 /// <summary>Eine Zelle: Text, zweite Zeile, Befund oder Auswahlkästchen.</summary>
 public sealed record TableCell(double Weight)
 {

@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using CredentialCleaner.Application;
 using CredentialCleaner.Domain;
 using static CredentialCleaner.Core.Tests.Application.Scenario;

@@ -13,7 +13,8 @@ rm -rf "$results"
 dotnet tool restore
 dotnet restore --locked-mode
 dotnet build --configuration Release --no-restore
-dotnet format --verify-no-changes --no-restore
+# Ohne die Konfiguration des Builds fehlt der erzeugte XAML-Code und jeder Klick-Handler gälte als ungenutzt.
+Configuration=Release dotnet format --verify-no-changes --no-restore
 dotnet test --configuration Release --no-build --settings coverlet.runsettings \
   --collect "XPlat Code Coverage" --results-directory "$results"
 dotnet reportgenerator "-reports:$results/**/coverage.cobertura.xml" -targetdir:artifacts/coverage \

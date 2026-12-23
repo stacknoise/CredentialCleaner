@@ -6,9 +6,6 @@ namespace CredentialCleaner.App.ViewModels;
 /// <summary>Tabelle der Einträge einer Sicherung.</summary>
 public sealed class BackupRows(ITexts texts)
 {
-    private const double ChoiceWeight = 0.5;
-    private const double TargetWeight = 3;
-    private const double NarrowWeight = 1.2;
     private const double ScopeWeight = 2.4;
     private const double BadgeWeight = 1.4;
     private const string ScopePrefix = "Scope_";
@@ -22,9 +19,7 @@ public sealed class BackupRows(ITexts texts)
         ArgumentNullException.ThrowIfNull(backup);
         return new Table(
             [
-                new(texts.Find(CommonKeys.Choice), ChoiceWeight),
-                new(texts.Find(CommonKeys.TargetAndUser), TargetWeight),
-                new(texts.Find(CommonKeys.Type), NarrowWeight),
+                .. LeadingColumns.Create(texts),
                 new(texts.Find(CommonKeys.Scope), ScopeWeight),
                 new(texts.Find(CommonKeys.State), BadgeWeight),
             ],
@@ -41,9 +36,9 @@ public sealed class BackupRows(ITexts texts)
         };
         row.Cells =
         [
-            EntryTexts.CheckCell(row, ChoiceWeight),
-            _entry.TargetCell(entry.Id, TargetWeight),
-            new(NarrowWeight) { Text = _entry.TypeName(entry.Id.Type) },
+            EntryTexts.CheckCell(row, LeadingColumns.ChoiceWeight),
+            _entry.TargetCell(entry.Id, LeadingColumns.TargetWeight),
+            new(LeadingColumns.NarrowWeight) { Text = _entry.TypeName(entry.Id.Type) },
             new(ScopeWeight) { Text = texts.Find(ScopePrefix + entry.Id.Type.Restorability()) },
             State(entry, outcome),
         ];
