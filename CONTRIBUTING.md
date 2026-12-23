@@ -76,7 +76,7 @@ dotnet run --project tools/CredentialCleaner.Inspect -- --read-store
 ## Release
 
 1. `Version` in `Directory.Build.props` setzen, in `CHANGELOG.md` eine Überschrift `## x.y.z` anlegen und mergen.
-2. Die [Testliste](docs/testliste.md) auf Windows 10 und 11 mit dem ZIP eines Probelaufs durchgehen: Actions → Release → „Run workflow“. Keine offenen schweren Fehler.
+2. Die [Testliste](docs/testliste.md) auf Windows 11 mit dem ZIP eines Probelaufs durchgehen: Actions → Release → „Run workflow“. Keine offenen schweren Fehler.
 3. Danach den Tag `vx.y.z` auf `main` setzen. Der Workflow baut, erzeugt den Build-Nachweis und veröffentlicht.
 
 ## Testdaten

@@ -1,6 +1,8 @@
 # Testliste vor dem Release
 
-Rauchtest vor jedem Release. Er läuft vollständig auf Windows 10 22H2 und auf Windows 11 (beide x64), immer in einer virtuellen Maschine, nie in einem Konto mit echten Einträgen. Ergebnis mit Datum, Windows-Build und Prüfsumme des ZIP im Release-Issue festhalten.
+Rauchtest vor jedem Release. Er läuft vollständig auf Windows 11 (x64), immer in einer virtuellen Maschine, nie in einem Konto mit echten Einträgen. Ergebnis mit Datum, Windows-Build und Prüfsumme des ZIP im Release-Issue festhalten.
+
+Auf Windows 10 wird nicht getestet (entschieden am 23.12.2026), die README sagt das offen.
 
 Getestet wird vor dem Tag mit dem ZIP aus einem Probelauf (Actions → Release → „Run workflow“, mit der Version des Releases). Der Tag baut neu, die Prüfsumme ist dann eine andere. Nach dem Veröffentlichen deshalb den Abschnitt „Erster Start aus dem Download“ mit der Datei vom Release wiederholen.
 
