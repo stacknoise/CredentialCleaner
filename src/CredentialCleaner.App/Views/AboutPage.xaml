@@ -41,7 +41,8 @@
                     SelectionChanged="OnSelected">
             <ListView.ItemTemplate>
               <DataTemplate x:DataType="domain:ThirdPartyNotice" xmlns:domain="using:CredentialCleaner.Domain">
-                <StackPanel Padding="0,6">
+                <!-- Ohne Namen liest ein Vorleser den ganzen Datensatz samt Lizenztext vor. -->
+                <StackPanel Padding="0,6" AutomationProperties.Name="{x:Bind Name}">
                   <TextBlock Style="{StaticResource BodyTextStyle}" Text="{x:Bind Name}" FontWeight="SemiBold" />
                   <StackPanel Orientation="Horizontal" Spacing="12">
                     <TextBlock Style="{StaticResource MutedTextStyle}" Text="{x:Bind Version}" FontSize="13" />

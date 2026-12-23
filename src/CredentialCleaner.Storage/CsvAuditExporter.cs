@@ -17,6 +17,11 @@ public sealed class CsvAuditExporter : IAuditExporter
     private const string EscapedQuote = "\"\"";
     private const string TextMarker = "'";
     private const string TimeFormat = "O";
+    private static readonly CompositeFormat AnalysisScope =
+        CompositeFormat.Parse("Einträge geprüft: {0}, Vorschläge: {1}, Hinweise: {2}, geschützt: {3}");
+
+    private static readonly CompositeFormat BackupScope =
+        CompositeFormat.Parse("Einträge gesichert: {0}, davon ohne Kennwort: {1}");
 
     /// <summary>Beginnt ein Feld so, liest eine Tabellenkalkulation es als Formel.</summary>
     private static readonly SearchValues<char> FormulaStarts = SearchValues.Create('=', '+', '-', '@', '\t', '\r');
@@ -42,8 +47,15 @@ public sealed class CsvAuditExporter : IAuditExporter
                 entry.Error?.ToString() ?? string.Empty,
             }.Select(Field));
 
-    private static string Describe(AuditEntry entry) =>
-        entry.Analysis?.ToString() ?? entry.Backup?.ToString() ?? string.Empty;
+    /// <summary>Analysen und Sicherungen haben kein Ziel, dort steht ihr Umfang.</summary>
+    private static string Describe(AuditEntry entry) => entry switch
+    {
+        { Analysis: { } run } => string.Format(
+            CultureInfo.InvariantCulture, AnalysisScope, run.Checked, run.Suggestions, run.Hints, run.Protected),
+        { Backup: { } backup } => string.Format(
+            CultureInfo.InvariantCulture, BackupScope, backup.Entries, backup.WithoutPassword),
+        _ => string.Empty,
+    };
 
     private static string Field(string value)
     {

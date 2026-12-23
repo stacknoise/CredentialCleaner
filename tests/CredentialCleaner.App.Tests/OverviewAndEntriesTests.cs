@@ -106,6 +106,16 @@ public sealed class OverviewAndEntriesTests
     }
 
     [Fact]
+    public async Task A_row_is_read_out_with_its_content()
+    {
+        using var harness = await Harness.Analyzed();
+
+        var row = harness.Entries().Table.Rows.Single(candidate => candidate.Id == Harness.OldServer.Id);
+
+        Assert.Contains(Harness.OldServer.Id.Target, row.Spoken, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Ticking_a_row_adds_it_to_the_selection()
     {
         using var harness = await Harness.Analyzed();
