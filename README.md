@@ -8,7 +8,7 @@ Windows remembers the passwords you use for network drives, websites and program
 
 *The pictures show the app with made-up example data. The app is in German for now.*
 
-> **Early test version.** Version 0.9.0 is a pre-release. It really deletes the logins you confirm, so keep the backup option on. Version 1.0.0 will follow after testing.
+> **Early test version.** Version 0.9.1 is a pre-release. It really deletes the logins you confirm, so keep the backup option on. Version 1.0.0 will follow after testing.
 
 **Manual:** [English](docs/user-guide.md) · [Deutsch](docs/benutzerhandbuch.md)
 

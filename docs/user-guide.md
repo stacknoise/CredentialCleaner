@@ -1,6 +1,6 @@
 # CredentialCleaner – User Guide
 
-For version 0.9.0 · [Deutsche Fassung](benutzerhandbuch.md)
+For version 0.9.1 · [Deutsche Fassung](benutzerhandbuch.md)
 
 CredentialCleaner tidies up the logins Windows has saved for your user account. The app is in German for now, so this guide shows each German label in **bold** with its meaning. The pictures show made-up example data.
 
