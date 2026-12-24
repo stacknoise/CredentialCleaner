@@ -1,6 +1,6 @@
 # CredentialCleaner – Benutzerhandbuch
 
-Für Version 0.9.0 · [English version](user-guide.md)
+Für Version 0.9.1 · [English version](user-guide.md)
 
 CredentialCleaner räumt die Anmeldeinformationen auf, die Windows für dein Benutzerkonto gespeichert hat. Die Bilder zeigen erfundene Beispieldaten.
 
